@@ -27,6 +27,8 @@
   let allRealmsCategory = 'ALL';
   let activeTier = localStorage.getItem('tyr_active_tier_v2') || 'all';
   let activeServiceType = localStorage.getItem('tyr_active_type_v2') || 'all';
+  let showAllMobileCatalog = false;
+  window.toggleShowAllMobileCatalog = function () { showAllMobileCatalog = !showAllMobileCatalog; renderPage(11); };
   let stripeSubTab = 'RECEIPTS';
   let forensicsSubTab = 'HASHER';
   let growthSubTab = 'QUIZ';
@@ -1104,8 +1106,23 @@ card.style.setProperty('--card-sec', realmColors[1]);
     container.appendChild(empty);
     return;
   }
-
+  const isMobileView = document.documentElement.getAttribute('data-device') === 'mobile' || window.innerWidth <= 859;
+  const isUnfiltered = activeTier === 'all' && activeServiceType === 'all' && !q;
+  if (isMobileView && isUnfiltered && !showAllMobileCatalog && filtered.length > 6) {
+    renderServiceCardsIntoGrid(filtered.slice(0, 6), container);
+    const wrap = document.createElement('div');
+    wrap.className = 'show-all-mobile-wrap';
+    wrap.innerHTML = `<button type="button" class="btn-secondary show-all-mobile-btn" onclick="window.toggleShowAllMobileCatalog()">Show All ${filtered.length} Services</button>`;
+    container.appendChild(wrap);
+  } else {
   renderServiceCardsIntoGrid(filtered, container);
+    if (isMobileView && isUnfiltered && showAllMobileCatalog && filtered.length > 6) {
+      const wrap = document.createElement('div');
+      wrap.className = 'show-all-mobile-wrap';
+      wrap.innerHTML = `<button type="button" class="btn-secondary show-all-mobile-btn" onclick="window.toggleShowAllMobileCatalog()">Show Top 6 Only</button>`;
+      container.appendChild(wrap);
+    }
+  }
   }
 
   window.setAllRealmsSearch = function (val) {
