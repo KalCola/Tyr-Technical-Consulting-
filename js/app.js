@@ -1,6 +1,6 @@
 // File: js/app.js
 /**
- * TYR Protocol — Application Bootstrap, Debug Gate & Accessible Modal Listeners
+ * TYR Protocol — Application Bootstrap, Dual-Filter Bindings & OPSEC Vault
  */
 (function () {
   'use strict';
@@ -22,8 +22,6 @@
     });
   }
 
-  // Touch support is common on laptops and monitors, so it must not by itself
-  // force a desktop browser into the mobile, single-card layout.
   function syncDeviceMode() {
     const userAgent = navigator.userAgent || '';
     const isMobileUserAgent = /Android|iPhone|iPad|iPod|Mobile|TyrProtocolAndroidAPK/i.test(userAgent);
@@ -38,7 +36,7 @@
   syncDeviceMode();
   window.addEventListener('resize', syncDeviceMode, { passive: true });
   window.addEventListener('orientationchange', syncDeviceMode, { passive: true });
-  
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch((err) => {
@@ -47,10 +45,34 @@
     });
   }
 
+  window.switchVaultTab = function (tabName) {
+    const target = tabName === 'internal' ? 'internal' : 'buyer';
+    document.querySelectorAll('.vault-tab-btn').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-vault-tab') === target;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+    const buyerPanel = document.getElementById('vault-panel-buyer');
+    const internalPanel = document.getElementById('vault-panel-internal');
+    if (buyerPanel) {
+      buyerPanel.hidden = target !== 'buyer';
+      buyerPanel.classList.toggle('active', target === 'buyer');
+    }
+    if (internalPanel) {
+      internalPanel.hidden = target !== 'internal';
+      internalPanel.classList.toggle('active', target === 'internal');
+    }
+  };
+
   window.toggleLegalModal = function (show) {
     const modal = document.getElementById('legal-modal');
     if (!modal) return;
-    modal.style.display = show ? 'flex' : 'none';
+    if (show) {
+      window.switchVaultTab('buyer');
+      modal.style.display = 'flex';
+    } else {
+      modal.style.display = 'none';
+    }
   };
 
   function bindHeaderAndToolbarActions() {
@@ -77,47 +99,24 @@
       });
     }
 
-    const sourceBadge = document.getElementById('catalog-source-badge');
-    if (sourceBadge) {
-      sourceBadge.addEventListener('click', () => {
-        if (!isDebugMode()) return;
-        window.openCatalogSyncModal?.();
+    document.querySelectorAll('[data-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tier = btn.getAttribute('data-tier');
+        window.toggleTierFilter?.(tier);
       });
-    }
+    });
 
-    const personalBtn = document.getElementById('mode-btn-personal');
-    if (personalBtn) {
-      personalBtn.addEventListener('click', () => {
-        window.setStorefrontMode?.('personal');
+    document.querySelectorAll('[data-service-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const svcType = btn.getAttribute('data-service-type');
+        window.setServiceTypeFilter?.(svcType);
       });
-    }
-
-    const businessBtn = document.getElementById('mode-btn-business');
-    if (businessBtn) {
-      businessBtn.addEventListener('click', () => {
-        window.setStorefrontMode?.('business');
-      });
-    }
-
-    const compactBtn = document.getElementById('compact-mode-toggle');
-    if (compactBtn) {
-      compactBtn.addEventListener('click', () => {
-        window.toggleCompactMode?.();
-      });
-    }
+    });
 
     const drawerVcardBtn = document.getElementById('drawer-vcard-btn');
     if (drawerVcardBtn) {
       drawerVcardBtn.addEventListener('click', () => {
         window.TyrGrowth?.downloadVCard?.();
-      });
-    }
-
-    const drawerOpsecBtn = document.getElementById('drawer-opsec-btn');
-    if (drawerOpsecBtn) {
-      drawerOpsecBtn.addEventListener('click', () => {
-        window.closeCategoryDrawer?.();
-        window.toggleLegalModal?.(true);
       });
     }
   }
@@ -139,7 +138,6 @@
       'order-modal',
       'legal-modal',
       'intake-modal',
-      'catalog-sync-modal',
       'stripe-checkout-modal'
     ];
     modalIds.forEach((id) => {
@@ -155,7 +153,6 @@
       window.closeOrderModal?.();
       window.toggleLegalModal?.(false);
       window.closeClientIntakeModal?.();
-      window.closeCatalogSyncModal?.();
       window.closeCategoryDrawer?.();
       window.closeStripeCheckoutModal?.();
     }
