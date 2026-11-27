@@ -92,9 +92,9 @@
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="./css/base.css?v=4.16">
-  <link rel="stylesheet" href="./css/deck.css?v=4.16">
-  <link rel="stylesheet" href="./css/responsive.css?v=4.16">
+  <link rel="stylesheet" href="./css/base.css?v=4.17">
+  <link rel="stylesheet" href="./css/deck.css?v=4.17">
+  <link rel="stylesheet" href="./css/responsive.css?v=4.17">
 
   <style>
     .modal-overlay {
@@ -212,8 +212,8 @@
           <button type="button" id="header-drawer-toggle" class="icon-cta" aria-expanded="false" aria-controls="category-drawer-modal" title="Open Nine Realms &amp; Pathways Drawer">
             <span>🧭 Menu</span>
           </button>
-          <button type="button" id="header-intake-btn" class="icon-cta intake-primary-cta" title="Start Async Client Intake (24h Response)">
-            <span>📝 Async Intake</span>
+          <button type="button" id="header-intake-btn" class="icon-cta intake-primary-cta" title="Get Started — Quote, Schedule, or Pay Now">
+            <span>Get Started</span>
           </button>
         </div>
       </div>
@@ -246,8 +246,8 @@
       </div>
     </section>
 
-    <!-- Main Catalog View -->
-    <main class="catalog-container">
+    <section id="welcome-landing" class="welcome-landing" aria-label="Welcome and About Us"><p class="welcome-eyebrow">Northwest Alabama &amp; 100% Remote US • Independent IT &amp; Admin Consulting</p><h2>Flat-Rate Websites, Email Protection &amp; Cost Audits — Zero Monthly Lock-In</h2><p class="welcome-intro">This storefront and our interactive digital business card are live examples of our work: fast, zero-bloat static builds you own outright. Whether you need a 24-hour domain fix, a custom landing page, or a line-by-line billing audit, every engagement has upfront pricing and zero long-term contracts.</p><div class="welcome-highlights"><div class="welcome-highlight-card"><h3>Who We Are</h3><p>CALEB TR HOLCOMB d/b/a TYR — solo technical and administrative consulting built for individuals, trades, and small businesses.</p></div><div class="welcome-highlight-card"><h3>How It Works</h3><p>1. Pick a service below → 2. Choose Quote &amp; Schedule or Pay Now → 3. Receive your finished deliverable in 24–72 hours.</p></div><div class="welcome-highlight-card"><h3>Live Proof</h3><p>No bloated page builders or recurring platform markups. Browse this site or inspect our 3D digital card to see our build quality firsthand.</p></div></div><div class="welcome-actions"><a href="#catalog-start" class="btn-primary">Browse Services (From $65)</a><button type="button" class="btn-secondary" onclick="window.openClientIntakeModal && window.openClientIntakeModal()">Quote, Schedule, or Pay</button><button type="button" class="btn-secondary" onclick="window.navigateToPage && window.navigateToPage(0)">View Digital Business Card</button></div></section> <!-- Main Catalog View -->
+    <main class="catalog-container" id="catalog-start">
       <div class="page-header">
         <h2 id="page-title">Web, Email &amp; QR Foundations</h2>
         <p id="page-subtitle">Hardened static web presence, cryptographic email security, and instant digital intake.</p>
@@ -390,8 +390,8 @@
           </label>
         </div>
         <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
-          <button type="submit" class="btn-primary" style="flex: 1; padding: 10px;">Submit Work Order</button>
-          <button type="button" onclick="handleModalIntakeChain()" class="btn-stripe" style="flex: 1; justify-content: center;">⚡ Submit &amp; Chain SOW + Stripe</button>
+          <button type="submit" class="btn-primary" style="flex: 1; padding: 10px;">📅 Quote &amp; Schedule</button>
+          <button type="button" onclick="window.handleModalIntakePayNow && window.handleModalIntakePayNow()" class="btn-stripe" style="flex: 1; justify-content: center;">💳 Pay Now</button>
         </div>
       </form>
     </div>
@@ -475,10 +475,10 @@
       <button type="button" id="cookie-consent-accept" class="consent-btn-accept" onclick="window.setCookieConsent && window.setCookieConsent('granted')">Accept Telemetry</button>
     </div>
   </aside>
-  <script src="./js/stripe-checkout.js?v=4.16"></script>
-  <script src="./js/forensics.js?v=4.16"></script>
-  <script src="./js/growth-kit.js?v=4.16"></script>
-  <script src="./js/deck.js?v=4.16"></script>
-  <script src="./js/app.js?v=4.16"></script>
+  <script src="./js/stripe-checkout.js?v=4.17"></script>
+  <script src="./js/forensics.js?v=4.17"></script>
+  <script src="./js/growth-kit.js?v=4.17"></script>
+  <script src="./js/deck.js?v=4.17"></script>
+  <script src="./js/app.js?v=4.17"></script>
 </body>
 </html>
