@@ -500,7 +500,7 @@ function isDebugEnabled() {
         : '<span class="mode-tier-badge tier-personal">👤 Personal / Solo</span>';
 
       const card = document.createElement('article');
-      card.className = `card ${index === activeCardIndex ? 'mobile-active' : ''} ${compactMode ? 'compact-mode' : ''} ${modeClass}`;
+      card.className = 'card mobile-active';
       if (highlightedSku && svc.sku === highlightedSku) {
         card.style.borderColor = '#fbbf24';
         card.style.boxShadow = '0 0 24px rgba(251, 191, 36, 0.25)';
@@ -1007,47 +1007,6 @@ card.style.setProperty('--card-sec', realmColors[1]);
   }
 
   function renderAllRealmsPage(container) {
-    const modeBanner = document.createElement('div');
-    modeBanner.className = `mode-banner-bar ${storefrontMode === 'business' ? 'mode-business' : ''}`;
-    modeBanner.innerHTML = `
-      <div>
-        <strong style="color:#fff;">${storefrontMode === 'business' ? '🏢 Business / B2B Focus Active' : '👤 Personal & Solo Operator Focus Active'}</strong>
-        <span style="margin-left:6px;font-size:11px;">${storefrontMode === 'business' ? 'Highlighting B2B governance, MSA suites & monthly retainers.' : 'Highlighting rapid one-time builds, DNS/email armor & personal expense audits.'}</span>
-      </div>
-      <button type="button" class="btn-secondary" style="font-size:11px;padding:5px 10px;" onclick="window.setStorefrontMode('${storefrontMode === 'business' ? 'personal' : 'business'}')">
-        Switch to ${storefrontMode === 'business' ? '👤 Personal' : '🏢 Business'}
-      </button>
-    `;
-    container.appendChild(modeBanner);
-
-    const filterPanel = document.createElement('div');
-    filterPanel.className = 'search-filter-panel';
-    const categories = [
-      ['ALL', 'All (31)'],
-      ['REMOTE', '⚡ Remote (P7)'],
-      ['B2B', '🏢 B2B & Retainers (P8-9)'],
-      ['TECH', '🌐 Web & Shield'],
-      ['LEGAL', '⚖️ Contracts & Admin'],
-      ['FINANCE', '💰 Finance & Dispute'],
-      ['CARE', '🛡️ Care Plans (P4-6)']
-    ];
-
-    filterPanel.innerHTML = `
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <input type="search" id="all-realms-search-input" value="${escapeHtml(allRealmsSearch)}" placeholder="Search all 36 SKUs, realms, deliverables, or tags..." oninput="window.setAllRealmsSearch(this.value)" style="flex:1;min-width:220px;padding:9px 12px;border-radius:var(--radius-sm);background:var(--bg-attr);border:1px solid var(--border-subtle);color:#fff;font-size:13px;">
-        <button class="compact-toggle-pill ${compactMode ? 'active' : ''}" onclick="toggleCompactMode()">${compactMode ? '▤ Compact: ON' : '▤ Compact: OFF'}</button>
-      </div>
-      <div class="filter-pills-row">
-        ${categories
-          .map(
-            ([id, label]) =>
-              `<button class="filter-pill ${allRealmsCategory === id ? 'active' : ''}" onclick="window.setAllRealmsCategory('${id}')">${escapeHtml(label)}</button>`
-          )
-          .join('')}
-      </div>
-    `;
-    container.appendChild(filterPanel);
-
     const all = getAllServices();
   const q = allRealmsSearch.trim().toLowerCase();
   const filtered = all.filter((s) => {
@@ -1068,7 +1027,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
       (allRealmsCategory === 'LEGAL' && /SVC-(CAR|OPS|SOP|DCK|B2B)/.test(s.sku)) ||
       (allRealmsCategory === 'FINANCE' && /SVC-(CMD|VLT|AUD|TAX|BUY)/.test(s.sku)) ||
       (allRealmsCategory === 'CARE' && (s.pageNum === 4 || s.pageNum === 5 || s.pageNum === 6));
-    return matchTier && matchType && matchText && matchCat;
+    return matchTier && matchType && matchText;
   });
 
   function parseLowestPrice(priceStr) {
