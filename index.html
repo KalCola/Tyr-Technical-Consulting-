@@ -92,9 +92,9 @@
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="./css/base.css?v=4.14">
-  <link rel="stylesheet" href="./css/deck.css?v=4.14">
-  <link rel="stylesheet" href="./css/responsive.css?v=4.14">
+  <link rel="stylesheet" href="./css/base.css?v=4.15">
+  <link rel="stylesheet" href="./css/deck.css?v=4.15">
+  <link rel="stylesheet" href="./css/responsive.css?v=4.15">
 
   <style>
     .modal-overlay {
@@ -209,9 +209,6 @@
         </div>
 
         <div class="header-actions">
-          <button type="button" id="catalog-source-badge" class="catalog-source-badge badge-remote" data-debug-only="true" hidden title="Dynamic Catalog JSON Source Status">
-            🟢 Remote JSON
-          </button>
           <button type="button" id="header-drawer-toggle" class="icon-cta" aria-expanded="false" aria-controls="category-drawer-modal" title="Open Nine Realms &amp; Pathways Drawer">
             <span>🧭 Menu</span>
           </button>
@@ -258,12 +255,12 @@
 
       <!-- Pinned Mode Switcher & Compact Toggle -->
       <div class="storefront-toolbar">
-        <div class="mode-switcher" id="storefront-mode-toggle" role="group" aria-label="Personal or Business Storefront Mode">
-          <button type="button" id="mode-btn-personal" class="mode-switch-pill active-personal">👤 Personal</button>
-          <button type="button" id="mode-btn-business" class="mode-switch-pill">🏢 Business</button>
+        <div class="mode-switcher" id="storefront-mode-toggle" role="group" aria-label="Service Tier">
+          <button type="button" id="tier-btn-personal" class="mode-switch-pill" data-tier="personal" aria-pressed="false">Personal</button>
+          <button type="button" id="tier-btn-business" class="mode-switch-pill" data-tier="business" aria-pressed="false">Business</button>
+          <button type="button" id="tier-btn-monthly" class="mode-switch-pill" data-tier="monthly" aria-pressed="false">Monthly Ongoing</button>
         </div>
-        <button type="button" id="compact-mode-toggle" class="compact-toggle-pill" title="Toggle Dense Compact Service Cards">▤ Compact: OFF</button>
-      </div>
+        </div>
 
       <!-- Mobile Stepper Bar (Active on Smartphone Catalog Pages 1-9) -->
       <div class="step-controls" id="mobile-step-controls">
@@ -280,54 +277,21 @@
 
     <!-- Desktop Footer & Statutory Compliance -->
     <footer class="app-footer">
-      <div class="footer-inner">
-        <div class="footer-meta">
-          <div><button type="button" class="icon-cta" data-action="consent-open" onclick="window.openCookieConsentBanner && window.openCookieConsentBanner()">🍪 Cookie &amp; Consent Settings</button></div>
-          <div><strong>Entity:</strong> CALEB TR HOLCOMB d/b/a TYR</div>
-          <div><strong>Trade Name:</strong> TYR Technical Consulting</div>
-          <div id="footer-app-id" data-debug-only="true" hidden><strong>Application ID:</strong> pro.tyrprotocol.storefront</div>
-          <div><strong>NAICS:</strong> 541512 (Computer Systems Design) &amp; 541611 (Admin Consulting)</div>
-          <div><strong>Tax Registration:</strong> EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Engagement)</div>
-          <div><strong>Delivery:</strong> 100% Remote Digital Delivery &amp; Northwest Alabama (United States)</div>
-          <div><strong>Channels:</strong> tyr@tyrprotocol.pro • SMS/Text: (659) 666-9099 (24h async • Voice By Appointment Only)</div>
+        <div class="footer-inner footer-quiet">
+              <span>TYR Technical Consulting • tyr@tyrprotocol.pro • (659) 666-9099</span>
+             <button type="button" id="footer-opsec-btn" class="footer-quiet-link" onclick="toggleLegalModal(true)">OPSEC &amp; Legal</button>
         </div>
-        <div class="footer-disclaimer">
-          <p><strong>Zero-Custody &amp; PCI-DSS SAQ-A Rule:</strong> 0 Raw Financial Data Stored — Raw bank/utility statements are purged immediately (0-Day). All Stripe Checkout flows tokenize externally under PCI-DSS v4.0 SAQ-A with WebCrypto SHA-384 receipts.</p>
-          <p style="margin-top: 6px;"><strong>Statutory Disclaimer:</strong> Tyr Technical Consulting is an independent technical &amp; administrative consulting practice (NAICS 541512 &amp; 541611), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions.</p>
-        </div>
-      </div>
     </footer>
 
     <!-- Pinned 6-Action Quick Dock -->
-    <nav class="pinned-bottom-dock" aria-label="Pinned Quick Workflows">
-      <div class="pinned-dock-inner">
-        <button class="dock-btn" id="dock-btn-card" onclick="navigateToPage(0)">
-          <span class="dock-icon">🪪</span>
-          <span>Card</span>
-        </button>
-        <button class="dock-btn active" id="dock-btn-catalog" onclick="navigateToPage(11)">
-          <span class="dock-icon">🏪</span>
-          <span>Catalog</span>
-        </button>
-        <button class="dock-btn" id="dock-btn-quotes" onclick="navigateToPage(12)">
-          <span class="dock-icon">🧮</span>
-          <span>Quotes</span>
-          <span class="dock-badge" id="dock-cart-badge" style="display: none;">0</span>
-        </button>
-        <button class="dock-btn" id="dock-btn-stripe" onclick="navigateToPage(20)">
-          <span class="dock-icon">💳</span>
-          <span>Stripe</span>
-        </button>
-        <button class="dock-btn" id="dock-btn-forensics" onclick="navigateToPage(21)">
-          <span class="dock-icon">🔬</span>
-          <span>Forensics</span>
-        </button>
-        <button class="dock-btn" id="dock-btn-drawer" onclick="openCategoryDrawer()">
-          <span class="dock-icon">🧭</span>
-          <span>Drawer</span>
-        </button>
-      </div>
-    </nav>
+      <nav class="bottom-service-nav" aria-label="Service Categories">
+        <div class="pinned-dock-inner bottom-filter-grid">
+          <button type="button" id="type-btn-all" class="dock-btn active" data-service-type="all" aria-pressed="true"><span class="dock-icon">◈</span><span>All</span></button>
+                <button type="button" id="type-btn-web" class="dock-btn" data-service-type="web" aria-pressed="false"><span class="dock-icon">🌐</span><span>Web &amp; Intake</span></button>
+                <button type="button" id="type-btn-network" class="dock-btn" data-service-type="network" aria-pressed="false"><span class="dock-icon">🛡️</span><span>Network &amp; Security</span></button>
+                <button type="button" id="type-btn-admin" class="dock-btn" data-service-type="admin" aria-pressed="false"><span class="dock-icon">📋</span><span>Admin &amp; Finance</span></button>
+        </div>
+      </nav>
   </div>
 
   <!-- Order Dispatch Modal -->
@@ -561,10 +525,10 @@
       <button type="button" id="cookie-consent-accept" class="consent-btn-accept" onclick="window.setCookieConsent && window.setCookieConsent('granted')">Accept Telemetry</button>
     </div>
   </aside>
-  <script src="./js/stripe-checkout.js?v=4.14"></script>
-  <script src="./js/forensics.js?v=4.14"></script>
-  <script src="./js/growth-kit.js?v=4.14"></script>
-  <script src="./js/deck.js?v=4.14"></script>
-  <script src="./js/app.js?v=4.14"></script>
+  <script src="./js/stripe-checkout.js?v=4.15"></script>
+  <script src="./js/forensics.js?v=4.15"></script>
+  <script src="./js/growth-kit.js?v=4.15"></script>
+  <script src="./js/deck.js?v=4.15"></script>
+  <script src="./js/app.js?v=4.15"></script>
 </body>
 </html>
