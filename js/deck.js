@@ -572,7 +572,11 @@ card.style.setProperty('--card-sec', realmColors[1]);
 
   function renderPage(pageNumber) {
     if (!catalogData) return;
-
+    const activePageObj = catalogData.pages?.find((p) => p.page === pageNumber);
+    const firstRealm = activePageObj?.services?.[0]?.realm;
+    const realmMatch = String(firstRealm || '').match(/^(\d{2})\b/);
+    const activeRealm = realmMatch ? realmMatch[1] : (pageNumber === 10 || pageNumber === 11 ? '10' : '01');
+    document.documentElement.setAttribute('data-active-realm', activeRealm);
     document.querySelectorAll('.step-tab[data-page]').forEach((tab) => {
       const p = parseInt(tab.getAttribute('data-page'), 10);
       tab.classList.toggle('active', p === pageNumber);
@@ -843,7 +847,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
                 <button type="button" class="btn-primary" style="font-size:11px;padding:6px 10px;background:#059669;" onclick="window.TyrGrowth && window.TyrGrowth.downloadVCard()">⬇ Save .vcf</button>
                 <button type="button" class="btn-secondary" style="font-size:11px;padding:6px 10px;" onclick="window.shareEmbeddedCard()">🔗 Share</button>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="https://github.com/kalcola" target="_blank" rel="noopener noreferrer">⌘ GitHub</a>
-                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="tel:+16592578043">📞 (659) 257-8043</a>
+                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="sms:+16596669099">💬 Text (659) 666-9099</a>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="mailto:colacal43@gmail.com">✉ Personal</a>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="mailto:tyr@tyrprotocol.pro">✉ Work</a>
               </div>
@@ -889,7 +893,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
             <div class="card-footer" style="flex-wrap:wrap;gap:6px;padding-top:10px;">
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-primary" style="font-size:11px;padding:6px 10px;background:#059669;" onclick="window.TyrGrowth && window.TyrGrowth.downloadVCard()">⬇ Save .vcf</button>
-                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;border-color:#fbbf24;color:#fde68a;" href="sms:+16592578043?body=Hi%20Caleb%20(TYR%20Technical%20Consulting)%2C%20here%20is%20my%20contact%20info%3A%20">📲 Send Info</a>
+                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;border-color:#fbbf24;color:#fde68a;" href="sms:+16596669099?body=Hi%20Caleb%20(TYR%20Technical%20Consulting)%2C%20here%20is%20my%20contact%20info%3A%20">📲 Send Info</a>
                 <button type="button" class="btn-primary" style="font-size:11px;padding:6px 10px;" onclick="navigateToPage(8)">🏢 B2B Suite</button>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="https://www.linkedin.com/company/tyrs-technical-consulting" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="mailto:tyr@tyrprotocol.pro">✉ Work</a>
@@ -1017,7 +1021,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button onclick="openClientIntakeModal()" class="btn-primary">📝 Launch Client Intake</button>
         <button onclick="navigateToPage(20)" class="btn-stripe">💳 Open Stripe &amp; Receipts</button>
-        <a href="tel:+16592578043" class="btn-primary btn-call">Direct Call (659) 257-8043</a>
+        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text (659) 666-9099 (24h Async • Voice By Appt)</a>
       </div>
     `;
     container.appendChild(zeroBox);
@@ -1786,7 +1790,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
               <div style="font-size:10px;color:var(--text-gold);font-weight:800;">PREVIEW • ${flyerMode === 'CARD' ? '3.5×2 LEAVE-BEHIND' : '8.5×11 FLYER'}</div>
               <div style="font-size:14px;font-weight:800;color:#fff;margin-top:4px;">${flyerTargetType === 'SKU' && selectedSvc ? escapeHtml(selectedSvc.title + ' — ' + selectedSvc.price) : 'TYR Technical Consulting (NW Alabama & Remote)'}</div>
               <div style="font-family:var(--font-mono);font-size:10px;color:#38bdf8;margin-top:6px;word-break:break-all;">${escapeHtml(targetUrl)}</div>
-              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">📞 (659) 257-8043 • ✉️ tyr@tyrprotocol.pro</div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24h Async • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
             </div>
             <div style="background:#fff;padding:8px;border-radius:8px;text-align:center;">
               ${qrSvg}
