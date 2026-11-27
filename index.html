@@ -314,21 +314,10 @@
 
   <!-- Legal OPSEC Modal -->
   <div class="modal-overlay" id="legal-modal" role="dialog" aria-modal="true">
-    <div class="modal-card">
+    <div class="modal-card vault-modal-card">
       <button class="close-btn" onclick="toggleLegalModal(false)" aria-label="Close">✕</button>
-      <h3>⚖️ OPSEC &amp; Entity Governance</h3>
-      <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
-        <p><strong>Legal Entity:</strong> CALEB TR HOLCOMB d/b/a TYR</p>
-        <p><strong>NAICS Codes:</strong> 541512 (Systems Design) &amp; 541611 (Management Consulting)</p>
-        <p><strong>Tax ID Display:</strong> EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Executed Engagement)</p>
-        <p><strong>Zero-Address Policy:</strong> 100% Remote Digital Delivery &amp; Northwest Alabama (United States).</p>
-        <p><strong>Zero-Custody Covenant:</strong> 0 Raw Financial Data Stored. Bank/utility statements purged immediately (0-Day).</p>
-        <p><strong>Crypto Baseline:</strong> WebCrypto SHA-384 + Argon2id (m=512MB, t=3, p=4). Non-lockout AES-256 only (VeraCrypt / 7-Zip).</p>
-        <p style="font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 8px;">
-          Tyr Technical Consulting is an independent consulting practice (NAICS 541512 &amp; 541611), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions.
-        </p>
-      </div>
-    </div>
+      <h3>⚖️ OPSEC &amp; Legal Vault</h3>
+<div class="vault-tabs" role="tablist"><button type="button" class="vault-tab active" data-vault-tab="buyer" onclick="switchVaultTab('buyer')" role="tab" aria-selected="true">Standards &amp; Entity</button><button type="button" class="vault-tab" data-vault-tab="internal" onclick="switchVaultTab('internal')" role="tab" aria-selected="false">Catalog &amp; Diagnostics</button></div><div id="vault-panel-buyer" class="vault-panel"><div class="vault-section"><h4>1. Zero-Custody &amp; Data Handling</h4><p>0-Day raw statement purge; 0 raw financial data stored. Raw statements are purged immediately upon completion.</p><p>Payments are processed via Stripe Hosted Checkout (PCI-DSS v4.0 SAQ-A). Analytics consent defaults to denied.</p></div><div class="vault-section"><h4>2. Security &amp; Cryptographic Baselines</h4><p>WebCrypto SHA-384 integrity receipts, Argon2id (m=512MB, t=3, p=4), and non-lockout AES-256 (VeraCrypt / 7-Zip).</p></div><div class="vault-section"><h4>3. Entity &amp; Tax Disclosures</h4><p><strong>Legal Entity:</strong> CALEB TR HOLCOMB d/b/a TYR / TYR Technical Consulting</p><p><strong>Tax ID:</strong> EIN: 42-XXX-X843 (CP 575 G — W-9 upon engagement)</p><p><strong>NAICS:</strong> 541512 &amp; 541611</p><p><strong>Delivery:</strong> 100% Remote Digital Delivery &amp; Northwest Alabama</p><p class="vault-scope-notice">TYR Technical Consulting is not a law firm, CPA firm, or licensed insurance adjuster.</p></div></div><div id="vault-panel-internal" class="vault-panel" hidden><div class="vault-section"><h4>4. Catalog &amp; Diagnostic Controls</h4><form onsubmit="applyCatalogEndpoint(event)"><div style="margin-bottom: 12px;"><label style="font-size: 10px; text-transform: uppercase; color: var(--text-gold); font-weight: 700; display: block; margin-bottom: 4px;">Active JSON Endpoint URL</label><input type="url" id="custom-endpoint-input" placeholder="catalog.json URL" required style="width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-attr); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 12px; font-family: monospace;"></div><div style="margin-bottom: 14px;"><label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Quick Presets</label><div style="display: flex; gap: 8px; flex-wrap: wrap;"><button type="button" class="btn-secondary" style="font-size: 11px; padding: 5px 8px;" onclick="document.getElementById('custom-endpoint-input').value='https://'+'raw.githubusercontent'+'.com/kalcola/tyrs-technical-consultation-/main/data/catalog.json'">GitHub Raw</button><button type="button" class="btn-secondary" style="font-size: 11px; padding: 5px 8px;" onclick="document.getElementById('custom-endpoint-input').value='./data/catalog.json'">Dynamic Local</button></div></div><div style="display: flex; gap: 8px; margin-top: 16px;"><button type="submit" class="btn-primary" style="flex: 1; padding: 9px;">Apply &amp; Sync Catalog</button><button type="button" class="btn-secondary" onclick="resetCatalogEndpoint()" style="font-size: 12px;">Reset Default</button></div></form><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;"><button type="button" class="btn-secondary" onclick="const b = document.getElementById('cookie-consent-banner'); if (b) b.hidden = false; toggleLegalModal(false);">Cookie &amp; Consent Settings</button><button type="button" class="btn-secondary" onclick="toggleLegalModal(false); navigateToPage(21);">Field Forensics</button></div></div></div></div>
   </div>
 
   <!-- Client Intake & Work Order Modal -->
@@ -397,7 +386,7 @@
         <div style="background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.25); padding: 8px; border-radius: var(--radius-sm);">
           <label style="display: flex; align-items: flex-start; gap: 6px; font-size: 10px; color: var(--text-secondary); cursor: pointer;">
             <input type="checkbox" checked required style="margin-top: 2px;">
-            <span>Zero-Custody Covenant: 0 Raw Financial Data Stored; raw statements purged (0-Day) upon completion.</span>
+            <span>I agree to the Zero-Custody &amp; 0-Day statement purge terms. <button type="button" class="inline-vault-link" onclick="toggleLegalModal(true)">Verify OPSEC &amp; Legal</button></span>
           </label>
         </div>
         <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
@@ -408,44 +397,6 @@
     </div>
   </div>
 
-  <!-- Catalog Source & Sync Modal -->
-  <div id="catalog-sync-modal" class="modal-overlay" role="dialog" aria-modal="true" data-debug-only="true" hidden>
-    <div class="modal-card">
-      <button class="close-btn" onclick="closeCatalogSyncModal()" aria-label="Close">&times;</button>
-      <h3>🔄 Catalog JSON Data Source</h3>
-      <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.5;">
-        Configure whether the service catalog is fetched live from the GitHub Pages repository or dynamic local JSON.
-      </p>
-      <form onsubmit="applyCatalogEndpoint(event)">
-        <div style="margin-bottom: 12px;">
-          <label style="font-size: 10px; text-transform: uppercase; color: var(--text-gold); font-weight: 700; display: block; margin-bottom: 4px;">
-            Active JSON Endpoint URL
-          </label>
-          <input type="url" id="custom-endpoint-input" placeholder="https://.../catalog.json" required
-            style="width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-attr); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 12px; font-family: monospace;">
-        </div>
-        <div style="margin-bottom: 14px;">
-          <label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">
-            Quick Presets
-          </label>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-secondary" style="font-size: 11px; padding: 5px 8px;"
-              onclick="document.getElementById('custom-endpoint-input').value='https://raw.githubusercontent.com/kalcola/tyrs-technical-consultation-/main/data/catalog.json'">
-              🌐 GitHub Raw (kalcola)
-            </button>
-            <button type="button" class="btn-secondary" style="font-size: 11px; padding: 5px 8px;"
-              onclick="document.getElementById('custom-endpoint-input').value='./data/catalog.json'">
-              ⚡ Dynamic Local
-            </button>
-          </div>
-        </div>
-        <div style="display: flex; gap: 8px; margin-top: 16px;">
-          <button type="submit" class="btn-primary" style="flex: 1; padding: 9px;">Apply &amp; Sync Catalog</button>
-          <button type="button" class="btn-secondary" onclick="resetCatalogEndpoint()" style="font-size: 12px;">Reset Default</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Grouped Category Navigation Drawer Modal -->
   <div id="category-drawer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-modal-title">
@@ -461,7 +412,6 @@
       <div class="drawer-quick-actions" id="drawer-quick-actions">
         <button type="button" id="drawer-vcard-btn" class="icon-cta"><span>⬇ Save .vcf</span></button>
       <a href="sms:+16596669099" class="icon-cta call-direct"><span>💬 Text (659) 666-9099</span></a>
-      <button type="button" id="drawer-opsec-btn" class="icon-cta"><span>⚖️ OPSEC &amp; Legal</span></button>
       </div>
       
       <div id="drawer-recent-container" class="drawer-recent-strip"></div>
@@ -477,7 +427,7 @@
         <span class="rune-pill" style="background: #635bff; color: #fff;">💳</span>
         <div>
           <h3 style="margin: 0;">Stripe Hosted Checkout</h3>
-          <p style="font-size: 11px; color: #a5b4fc; margin: 0;">PCI-DSS v4.0 SAQ-A • Plan chkplan_61VkmY...</p>
+          <p style="font-size: 11px; color: #a5b4fc; margin: 0;">External hosted checkout • <button type="button" class="inline-vault-link" onclick="toggleLegalModal(true)">Verify OPSEC &amp; Legal</button></p>
         </div>
       </div>
 
