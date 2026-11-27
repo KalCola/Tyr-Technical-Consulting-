@@ -85,29 +85,29 @@
   }
 
   const PAGE_DIRECTORY = [
-    { page: 0, title: 'P0: 🪪 Personal & Business 3D Card', group: 'Storefront Realms' },
-    { page: 1, title: 'P1: Web & Shield', group: 'Storefront Realms' },
-    { page: 2, title: 'P2: Contracts & Dossiers', group: 'Storefront Realms' },
-    { page: 3, title: 'P3: Budgets & Disputes', group: 'Storefront Realms' },
-    { page: 4, title: 'P4: Tactical Kits', group: 'Storefront Realms' },
-    { page: 7, title: 'P7: Remote Deliverables', group: 'Storefront Realms' },
-    { page: 11, title: 'P11: 🌐 All Realms Search', group: 'Storefront Realms' },
-    { page: 5, title: 'P5: Tech Retainers', group: 'Retainers & B2B' },
-    { page: 6, title: 'P6: Expense & Yggdrasil', group: 'Retainers & B2B' },
-    { page: 8, title: 'P8: 🏢 B2B Governance', group: 'Retainers & B2B' },
-    { page: 9, title: 'P9: 🔄 B2B Retainers', group: 'Retainers & B2B' },
-    { page: 12, title: 'P12: 🧮 Estimate Cart', group: 'Client Workflows & Stripe' },
-    { page: 13, title: 'P13: 📝 Client Intake', group: 'Client Workflows & Stripe' },
-    { page: 14, title: 'P14: 📋 Work Orders', group: 'Client Workflows & Stripe' },
-    { page: 17, title: 'P17: ✍️ Digital E-Sign', group: 'Client Workflows & Stripe' },
-    { page: 19, title: 'P19: 📅 Strategy Call', group: 'Client Workflows & Stripe' },
-    { page: 20, title: 'P20: 💳 Stripe & Receipts', group: 'Client Workflows & Stripe' },
-    { page: 10, title: 'P10: Bifröst Workflow', group: 'Field Forensics & Security' },
-    { page: 15, title: 'P15: 🎨 Image Forge', group: 'Field Forensics & Security' },
-    { page: 16, title: 'P16: 📡 Chat Relay', group: 'Field Forensics & Security' },
-    { page: 18, title: 'P18: 🛡️ Zero-Custody Vault', group: 'Field Forensics & Security' },
-    { page: 21, title: 'P21: 🔬 Field Forensics', group: 'Field Forensics & Security' },
-    { page: 22, title: 'P22: 🚀 Growth & Self-Audit', group: 'Client Workflows & Stripe' }
+    { page: 0, title: 'P0: 🪪 Personal & Business 3D Card', group: 'Storefront Realms', rune: 'ᛏ', color: '#dc2626' },
+    { page: 1, title: 'P1: Web & Shield', group: 'Storefront Realms', rune: 'ᛗ', color: '#dc2626' },
+    { page: 2, title: 'P2: Contracts & Dossiers', group: 'Storefront Realms', rune: 'ᚨ', color: '#0284c7' },
+    { page: 3, title: 'P3: Budgets & Disputes', group: 'Storefront Realms', rune: 'ᚠ', color: '#9333ea' },
+    { page: 4, title: 'P4: Tactical Kits', group: 'Storefront Realms', rune: 'ᚲ', color: '#e11d48' },
+    { page: 7, title: 'P7: Remote Deliverables', group: 'Storefront Realms', rune: 'ᛊ', color: '#d97706' },
+    { page: 11, title: 'P11: 🌐 All Realms Search', group: 'Storefront Realms', rune: 'ᛇ', color: '#d97706' },
+    { page: 5, title: 'P5: Tech Retainers', group: 'Retainers & B2B', rune: 'ᚷ', color: '#ea580c' },
+    { page: 6, title: 'P6: Expense & Yggdrasil', group: 'Retainers & B2B', rune: 'ᛇ', color: '#d97706' },
+    { page: 8, title: 'P8: 🏢 B2B Governance', group: 'Retainers & B2B', rune: 'ᛉ', color: '#d97706' },
+    { page: 9, title: 'P9: 🔄 B2B Retainers', group: 'Retainers & B2B', rune: 'ᛟ', color: '#0d9488' },
+    { page: 12, title: 'P12: 🧮 Estimate Cart', group: 'Client Workflows & Stripe', rune: 'ᚠ', color: '#fbbf24' },
+    { page: 13, title: 'P13: 📝 Client Intake', group: 'Client Workflows & Stripe', rune: 'ᚱ', color: '#059669' },
+    { page: 14, title: 'P14: 📋 Work Orders', group: 'Client Workflows & Stripe', rune: 'ᚷ', color: '#ea580c' },
+    { page: 17, title: 'P17: ✍️ Digital E-Sign', group: 'Client Workflows & Stripe', rune: 'ᛏ', color: '#dc2626' },
+    { page: 19, title: 'P19: 📅 Strategy Call', group: 'Client Workflows & Stripe', rune: 'ᚦ', color: '#4f46e5' },
+    { page: 20, title: 'P20: 💳 Stripe & Receipts', group: 'Client Workflows & Stripe', rune: 'ᚠ', color: '#635bff' },
+    { page: 22, title: 'P22: 🚀 Growth & Self-Audit', group: 'Client Workflows & Stripe', rune: 'ᚱ', color: '#10b981' },
+    { page: 10, title: 'P10: Bifröst Workflow', group: 'Field Forensics & Security', rune: 'ᛇ', color: '#d97706' },
+    { page: 15, title: 'P15: 🎨 Image Forge', group: 'Field Forensics & Security', rune: 'ᚲ', color: '#e11d48' },
+    { page: 16, title: 'P16: 📡 Chat Relay', group: 'Field Forensics & Security', rune: 'ᚨ', color: '#0284c7' },
+    { page: 18, title: 'P18: 🛡️ Zero-Custody Vault', group: 'Field Forensics & Security', rune: 'ᛟ', color: '#0d9488' },
+    { page: 21, title: 'P21: 🔬 Field Forensics', group: 'Field Forensics & Security', rune: 'ᛉ', color: '#38bdf8' }
   ];
 
   function updateModeSwitcherUi() {
@@ -362,11 +362,22 @@ function isDebugEnabled() {
     window.closeCatalogSyncModal();
   };
 
-  window.openCategoryDrawer = function () {
+  let lastDrawerTrigger = null;
+
+  function setDrawerAriaExpanded(expanded) {
+    const headerToggle = document.getElementById('header-drawer-toggle');
+    if (headerToggle) headerToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    const dockToggle = document.getElementById('dock-btn-drawer');
+    if (dockToggle) dockToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  }
+
+  window.openCategoryDrawer = function (triggerEl) {
     const modal = document.getElementById('category-drawer-modal');
     const recentEl = document.getElementById('drawer-recent-container');
     const groupsEl = document.getElementById('drawer-groups-container');
     if (!modal || !recentEl || !groupsEl) return;
+
+    lastDrawerTrigger = triggerEl || document.getElementById('header-drawer-toggle') || document.activeElement;
 
     const recents = getRecentTabs();
     recentEl.innerHTML =
@@ -375,27 +386,22 @@ function isDebugEnabled() {
         .map((pg) => {
           const entry = PAGE_DIRECTORY.find((d) => d.page === pg);
           if (!entry) return '';
-          return `<button class="filter-pill ${pg === currentPage ? 'active' : ''}" onclick="window.navigateFromDrawer(${pg})">${escapeHtml(entry.title)}</button>`;
+          return `<button type="button" class="filter-pill ${pg === currentPage ? 'active' : ''}" data-drawer-page="${pg}">${escapeHtml(entry.rune || '')} ${escapeHtml(entry.title)}</button>`;
         })
         .join('');
 
-    const groups = [
-      'Storefront Realms',
-      'Retainers & B2B',
-      'Client Workflows & Stripe',
-      'Field Forensics & Security'
-    ];
+    const groups = ['Storefront Realms', 'Retainers & B2B', 'Client Workflows & Stripe', 'Field Forensics & Security'];
     groupsEl.innerHTML = groups
-      .map((g) => {
-        const items = PAGE_DIRECTORY.filter((d) => d.group === g);
+      .map((grp) => {
+        const items = PAGE_DIRECTORY.filter((d) => d.group === grp);
         return `
           <div class="drawer-group">
-            <div class="drawer-group-title">${escapeHtml(g)}</div>
+            <div class="drawer-group-title">${escapeHtml(grp)}</div>
             <div class="drawer-grid">
               ${items
                 .map(
                   (d) =>
-                    `<button class="drawer-item-btn ${d.page === currentPage ? 'active' : ''}" onclick="window.navigateFromDrawer(${d.page})">${escapeHtml(d.title)}</button>`
+                    `<button type="button" class="drawer-item-btn ${d.page === currentPage ? 'active' : ''}" data-drawer-page="${d.page}" style="--drawer-realm-color:${escapeHtml(d.color || '#dc2626')};"><span class="drawer-item-rune">${escapeHtml(d.rune || 'ᛏ')}</span><span>${escapeHtml(d.title)}</span></button>`
                 )
                 .join('')}
             </div>
@@ -404,12 +410,35 @@ function isDebugEnabled() {
       })
       .join('');
 
+    modal.querySelectorAll('[data-drawer-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pg = parseInt(btn.getAttribute('data-drawer-page'), 10);
+        if (!Number.isNaN(pg)) window.navigateFromDrawer(pg);
+      });
+    });
+
     modal.style.display = 'flex';
+    setDrawerAriaExpanded(true);
+    const closeBtn = document.getElementById('drawer-close-btn');
+    if (closeBtn && typeof closeBtn.focus === 'function') {
+      closeBtn.focus();
+    }
   };
 
   window.closeCategoryDrawer = function () {
     const modal = document.getElementById('category-drawer-modal');
+    const wasOpen = modal && modal.style.display === 'flex';
     if (modal) modal.style.display = 'none';
+    setDrawerAriaExpanded(false);
+    if (wasOpen) {
+      const target = (lastDrawerTrigger && document.contains(lastDrawerTrigger))
+        ? lastDrawerTrigger
+        : document.getElementById('header-drawer-toggle');
+      if (target && typeof target.focus === 'function') {
+        target.focus();
+      }
+      lastDrawerTrigger = null;
+    }
   };
 
   window.navigateFromDrawer = function (pg) {
