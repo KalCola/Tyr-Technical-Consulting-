@@ -580,7 +580,9 @@
 
 /* Pinned 6-Action Bottom Dock */
 .pinned-bottom-dock {
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   bottom: 0;
   z-index: 90;
   background: rgba(7, 8, 13, 0.96);
@@ -594,7 +596,7 @@
   max-width: 1100px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
 }
 .dock-btn {
@@ -1109,4 +1111,191 @@
   font-weight: 700;
   color: var(--drawer-realm-color, var(--text-gold));
   flex-shrink: 0;
+}
+
+/* --- Plan v5: Dual-Filter Navigation, De-Cluttered Cards & OPSEC Vault --- */
+.app-wrapper {
+  padding-bottom: 88px;
+}
+
+.top-tier-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mode-switch-pill.active-monthly {
+  background: rgba(217, 119, 6, 0.22);
+  border-color: #d97706;
+  color: #fde047;
+}
+
+.turnaround-val {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.card-outcome {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.card-primary-cta {
+  width: 100%;
+  justify-content: center;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.filter-status-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 2px 2px 6px;
+}
+
+.filter-reset-link {
+  background: transparent;
+  border: none;
+  color: #f87171;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px 6px;
+}
+
+.empty-filter-card {
+  text-align: center;
+  align-items: center;
+  padding: 28px 20px;
+}
+
+.empty-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.footer-quiet {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-brand-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-quiet-link {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.footer-quiet-link:hover {
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.inline-vault-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #f87171;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.vault-modal-card {
+  max-width: 580px;
+}
+
+.vault-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.vault-tab-btn {
+  background: var(--bg-attr);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.vault-tab-btn.active {
+  background: rgba(220, 38, 38, 0.18);
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.vault-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vault-panel[hidden] {
+  display: none !important;
+}
+
+.vault-section {
+  background: var(--bg-attr);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vault-section h4 {
+  font-size: 13px;
+  color: var(--text-gold);
+  margin: 0;
+}
+
+.vault-section p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.vault-scope-notice {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 6px;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
 }
