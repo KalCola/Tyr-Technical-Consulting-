@@ -926,7 +926,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     const applyTransform = (rx, ry) => {
       cardEl.dataset.rx = String(rx);
       cardEl.dataset.ry = String(ry);
-      cardEl.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      cardEl.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`; const gx = Math.max(10, Math.min(90, 50 + (ry % 360) * 0.45)); const gy = Math.max(10, Math.min(90, 35 - rx * 0.9)); const ang = (135 + ry * 1.4 - rx * 1.2).toFixed(1); cardEl.style.setProperty('--glint-x', `${gx.toFixed(1)}%`); cardEl.style.setProperty('--glint-y', `${gy.toFixed(1)}%`); cardEl.style.setProperty('--sheen-angle', `${ang}deg`);
     };
 
     const isInteractive = (t) => Boolean(t && t.closest && t.closest('a, button'));
@@ -941,7 +941,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
       persp.classList.add('dragging');
       cardEl.classList.add('no-transition');
     });
-
+  persp.addEventListener('mousemove', (e) => { if (dragging) return; const rect = persp.getBoundingClientRect(); if (!rect.width || !rect.height) return; const px = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100)); const py = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100)); cardEl.style.setProperty('--glint-x', `${px.toFixed(1)}%`); cardEl.style.setProperty('--glint-y', `${py.toFixed(1)}%`); });
+    
     window.addEventListener('mousemove', (e) => {
       if (!dragging) return;
       const ry = sry + (e.clientX - sx) * 0.5;
