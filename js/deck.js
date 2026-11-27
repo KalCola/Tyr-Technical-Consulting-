@@ -170,7 +170,24 @@
     renderPage(11);
   };
 
-  window.setStorefrontMode = function (mode) {
+  window.setStorefrontMode = function (mode)  
+  {
+    if (currentPage === 0) {
+      storefrontMode = mode === 'business' ? 'business' : 'personal';
+      localStorage.setItem('tyr_storefront_mode_v1', storefrontMode);
+      document.documentElement.setAttribute('data-storefront-mode', storefrontMode);
+      const brandLogo = document.getElementById('header-brand-logo');
+      if (brandLogo) brandLogo.src = storefrontMode === 'personal' ? './assets/patron-triad-emblem.svg' : './assets/logo-240.webp';
+      const cardEl = document.getElementById('omni-embed-3d');
+      if (cardEl) {
+        const ry = storefrontMode === 'business' ? '180' : '0';
+        const rx = '3';
+        cardEl.dataset.ry = ry;
+        cardEl.dataset.rx = rx;
+        cardEl.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+      return;
+    }
     window.toggleTierFilter(mode === 'business' ? 'business' : 'personal');
   };
 
@@ -898,6 +915,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     const cardEl = document.getElementById('omni-embed-3d');
     if (!persp || !cardEl || persp.dataset.dragBound === '1') return;
     persp.dataset.dragBound = '1';
+    persp.style.touchAction = 'none';
 
     let dragging = false;
     let sx = 0;
@@ -937,6 +955,36 @@ card.style.setProperty('--card-sec', realmColors[1]);
       persp.classList.remove('dragging');
       cardEl.classList.remove('no-transition');
     });
+
+    persp.addEventListener('touchstart', (e) => {
+      if (isInteractive(e.target) || !e.touches || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      dragging = true;
+      sx = touch.clientX;
+      sy = touch.clientY;
+      srx = parseFloat(cardEl.dataset.rx || '3');
+      sry = parseFloat(cardEl.dataset.ry || '0');
+      persp.classList.add('dragging');
+      cardEl.classList.add('no-transition');
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!dragging || !e.touches || e.touches.length !== 1) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+      const ry = sry + (touch.clientX - sx) * 0.5;
+      const rx = Math.max(-55, Math.min(55, srx - (touch.clientY - sy) * 0.4));
+      applyTransform(rx, ry);
+    }, { passive: false });
+
+    const endTouchDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      persp.classList.remove('dragging');
+      cardEl.classList.remove('no-transition');
+    };
+    window.addEventListener('touchend', endTouchDrag);
+    window.addEventListener('touchcancel', endTouchDrag);
 
     persp.addEventListener('dblclick', (e) => {
       if (!isInteractive(e.target)) window.flipEmbeddedCard();
