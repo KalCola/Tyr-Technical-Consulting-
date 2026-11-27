@@ -996,13 +996,35 @@ card.style.setProperty('--card-sec', realmColors[1]);
   };
 
   window.selectEmbeddedTriad = function (key) {
+    const prev = document.getElementById('omni-embed-3d');
+    const prevRx = prev ? prev.dataset.rx : null;
+    const prevRy = prev ? prev.dataset.ry : null;
     cardTriadKey = key;
     renderPage(0);
+    const next = document.getElementById('omni-embed-3d');
+    if (next && prevRx !== null && prevRy !== null) {
+      next.classList.add('no-transition');
+      next.dataset.rx = prevRx;
+      next.dataset.ry = prevRy;
+      next.style.transform = `rotateX(${parseFloat(prevRx).toFixed(1)}deg) rotateY(${parseFloat(prevRy).toFixed(1)}deg)`;
+      requestAnimationFrame(() => next.classList.remove('no-transition'));
+    }
   };
 
   window.toggleEmbeddedCardQr = function () {
+    const prev = document.getElementById('omni-embed-3d');
+    const prevRx = prev ? prev.dataset.rx : null;
+    const prevRy = prev ? prev.dataset.ry : null;
     cardQrMode = cardQrMode === 'url' ? 'vcard' : 'url';
     renderPage(0);
+    const next = document.getElementById('omni-embed-3d');
+    if (next && prevRx !== null && prevRy !== null) {
+      next.classList.add('no-transition');
+      next.dataset.rx = prevRx;
+      next.dataset.ry = prevRy;
+      next.style.transform = `rotateX(${parseFloat(prevRx).toFixed(1)}deg) rotateY(${parseFloat(prevRy).toFixed(1)}deg)`;
+      requestAnimationFrame(() => next.classList.remove('no-transition'));
+    }
   };
 
   window.shareEmbeddedCard = async function () {
