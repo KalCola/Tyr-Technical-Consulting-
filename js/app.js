@@ -36,7 +36,9 @@
 
   syncDebugMode();
   syncDeviceMode();
-
+  window.addEventListener('resize', syncDeviceMode, { passive: true });
+  window.addEventListener('orientationchange', syncDeviceMode, { passive: true });
+  
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch((err) => {
