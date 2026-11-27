@@ -60,7 +60,7 @@
       "subtitle": "Hardened static web presence, cryptographic email security, and instant digital intake.",
       "services": [
         {
-          "sku": "SVC-WEB-01",
+          "sku": "SVC-WEB-01", "tier": "personal", "serviceType": "web", "outcomeSummary": "Replaces slow, fee-heavy website builders with a fast, custom-built site you own outright. You receive a live, mobile-ready website connected to your domain with zero monthly platform fees.", "deliverables": ["Custom responsive website tailored to your brand", "Custom domain connection and search-ready page setup", "Full source files handed over to you"],
           "title": "Midgard Website Launch",
           "realm": "01. Midgard",
           "rune": "ᛗ",
@@ -77,7 +77,7 @@
           "spec": "HTML5 / Vanilla CSS / JS"
         },
         {
-          "sku": "SVC-DOM-02",
+          "sku": "SVC-DOM-02", "tier": "personal", "serviceType": "network", "outcomeSummary": "Stops your emails from landing in spam and blocks outsiders from spoofing your domain name. You receive verified domain email routing and locked DNS records.", "deliverables": ["Authenticated domain email delivery setup", "Custom email forwarding to your existing inbox", "Post-setup verification report"],
           "title": "Asgard Domain & Email Shield",
           "realm": "02. Asgard",
           "rune": "ᛉ",
@@ -94,7 +94,7 @@
           "spec": "SPF / DKIM / DMARC / DNSSEC"
         },
         {
-          "sku": "SVC-KIT-03",
+          "sku": "SVC-KIT-03", "tier": "personal", "serviceType": "web", "outcomeSummary": "Turns physical flyers, signage, or business cards into instant customer lead capture. You receive print-ready QR codes paired with a working online inquiry form.", "deliverables": ["High-resolution QR code files for print and digital use", "Custom online intake form routed to your inbox", "Spam-protected submission setup"],
           "title": "Vanaheim QR & Form Kit",
           "realm": "03. Vanaheim",
           "rune": "ᚱ",
@@ -118,7 +118,7 @@
       "subtitle": "Professional bid positioning, ironclad binding agreements, and thorough purchasing analyses.",
       "services": [
         {
-          "sku": "SVC-CAR-04",
+          "sku": "SVC-CAR-04", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Eliminates formatting issues and weak phrasing that cause resumes or project bids to get filtered out. You receive a polished, ready-to-send document package.", "deliverables": ["Rewritten resume or project bid with clear impact metrics", "Print-ready PDF and editable text master", "Tailored keyword alignment for your target role or bid"],
           "title": "Alfheim Resume & Bid Overhaul",
           "realm": "04. Alfheim",
           "rune": "ᚨ",
@@ -135,7 +135,7 @@
           "spec": "ATS Compliant / Clean Typography"
         },
         {
-          "sku": "SVC-OPS-05",
+          "sku": "SVC-OPS-05", "tier": "business", "serviceType": "admin", "outcomeSummary": "Protects your business from verbal misunderstandings and scope creep before work begins. You receive three ready-to-sign client agreement templates.", "deliverables": ["Master Services Agreement template", "Project Statement of Work template", "Mutual Non-Disclosure Agreement template"],
           "title": "Nidavellir 3-Doc E-Sign Kit",
           "realm": "05. Nidavellir",
           "rune": "ᚷ",
@@ -152,7 +152,7 @@
           "spec": "MSA / SOW / Mutual NDA"
         },
         {
-          "sku": "SVC-BUY-06",
+          "sku": "SVC-BUY-06", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Prevents costly surprises before you buy a vehicle, equipment, or major asset. You receive a clear side-by-side comparison and negotiation brief.", "deliverables": ["Recall, defect, and reliability history check", "Fair-market price comparison across options", "Negotiation checklist highlighting cost leverage"],
           "title": "Muspelheim Buyer's Dossier",
           "realm": "06. Muspelheim",
           "rune": "ᚲ",
@@ -176,7 +176,7 @@
       "subtitle": "Sanitized expense ledgers, encrypted emergency vaults, and aggressive dispute recovery.",
       "services": [
         {
-          "sku": "SVC-CMD-07",
+          "sku": "SVC-CMD-07", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Ends scattered receipts and guesswork when tracking household or solo business finances. You receive an offline-ready workbook that organizes income and expenses automatically.", "deliverables": ["Pre-built income and expense tracking workbook", "Automated quarterly tax reserve estimates", "Clean category summaries ready for year-end review"],
           "title": "Svartalfheim Budget & Schedule C Hub",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
@@ -193,7 +193,7 @@
           "spec": "Excel / Sheets / Schedule C"
         },
         {
-          "sku": "SVC-VLT-08",
+          "sku": "SVC-VLT-08", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Keeps critical policies, titles, and emergency instructions organized so your family is never scrambling during a crisis. You receive a private offline inventory and claim guide.", "deliverables": ["Structured inventory of policies, deeds, and accounts", "Next-of-kin emergency access guide", "Step-by-step insurance claim checklist"],
           "title": "Niflheim Insurance & Legacy Vault",
           "realm": "08. Niflheim",
           "rune": "ᛟ",
@@ -210,7 +210,7 @@
           "spec": "AES-256 / KeePassXC / Air-Gap"
         },
         {
-          "sku": "SVC-AUD-09",
+          "sku": "SVC-AUD-09", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Challenges unfair telecom, utility, or medical billing charges with documented proof. You receive a formal dispute packet and step-by-step escalation guide.", "deliverables": ["Line-by-line audit of disputed charges and fees", "Formal written dispute and demand letter packet", "Agency escalation roadmap with filing steps"],
           "title": "Jotunheim Billing & ISP Dispute Kit",
           "realm": "09. Jotunheim",
           "rune": "ᚦ",
