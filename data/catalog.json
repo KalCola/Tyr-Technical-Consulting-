@@ -425,7 +425,7 @@
       "subtitle": "100% asynchronous digital deliverables with zero regulatory hurdles, zero vendor certifications, and complete client master ownership.",
       "services": [
         {
-          "sku": "SVC-SOP-11",
+          "sku": "SVC-SOP-11", "tier": "business", "serviceType": "admin", "outcomeSummary": "Turns tribal knowledge into clear, repeatable procedures your team or contractors can follow immediately. You receive a structured operational playbook with zero monthly fees.", "deliverables": ["Client onboarding and handoff checklists", "Escalation tree and delivery runbooks", "Portable Markdown and PDF playbook files"],
           "title": "SOP & Knowledge Base Blueprint",
           "realm": "05. Nidavellir",
           "rune": "ᛏ",
@@ -442,7 +442,7 @@
           "spec": "Obsidian/Notion • SOP • 0 License"
         },
         {
-          "sku": "SVC-SEC-12",
+          "sku": "SVC-SEC-12", "tier": "personal", "serviceType": "network", "outcomeSummary": "Hardens your laptop or workstation against phishing links, tracking, and password theft. You receive ready-to-apply security profiles and a passkey setup guide.", "deliverables": ["Protected DNS profile for safer browsing", "Browser privacy and anti-tracking checklist", "Passkey and account lock-down walkthrough"],
           "title": "Remote Workstation Hardening & DNS Profile",
           "realm": "02. Asgard",
           "rune": "ᛉ",
@@ -459,7 +459,7 @@
           "spec": "Quad9 • DoH • Passkeys • 0 Cert"
         },
         {
-          "sku": "SVC-TAX-13",
+          "sku": "SVC-TAX-13", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Simplifies solo contractor bookkeeping without linking your bank accounts to third-party apps. You receive an automated tracking workbook and W-9 billing template.", "deliverables": ["Expense and mileage tracking spreadsheet", "Quarterly estimated tax reserve calculator", "Ready-to-send contractor billing template"],
           "title": "1099 Contractor Schedule C Ledger",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
@@ -476,7 +476,7 @@
           "spec": ".XLSX • Schedule C • Tax Reserve"
         },
         {
-          "sku": "SVC-BCK-14",
+          "sku": "SVC-BCK-14", "tier": "personal", "serviceType": "network", "outcomeSummary": "Protects your critical files from drive failure, theft, or ransomware with a proven three-copy strategy. You receive automated sync scripts and a recovery drill guide.", "deliverables": ["Three-copy local and offsite backup blueprint", "Ready-to-run folder sync scripts", "Step-by-step restore verification checklist"],
           "title": "Cold-Storage 3-2-1 Backup Runbook",
           "realm": "08. Niflheim",
           "rune": "ᛟ",
@@ -493,7 +493,7 @@
           "spec": "3-2-1 Backup • Rclone • Zero-SaaS"
         },
         {
-          "sku": "SVC-DCK-15",
+          "sku": "SVC-DCK-15", "tier": "business", "serviceType": "admin", "outcomeSummary": "Helps contractors and consultants win larger jobs with polished proposals instead of plain text emails. You receive a 10-slide pitch deck and matching quote template.", "deliverables": ["10-slide customizable presentation deck", "Structured client proposal and quote template", "Clear scope-boundary and pricing layout"],
           "title": "Executive Proposal & Pitch Deck Kit",
           "realm": "06. Muspelheim",
           "rune": "ᚲ",
@@ -517,7 +517,7 @@
       "subtitle": "Enterprise-grade vendor documentation and cyber defense protocols with editable source documents.",
       "services": [
         {
-          "sku": "SVC-B2B-16",
+          "sku": "SVC-B2B-16", "tier": "business", "serviceType": "admin", "outcomeSummary": "Equips your company to onboard enterprise vendors and clients without expensive legal bottlenecks. You receive a complete four-document commercial agreement suite.", "deliverables": ["Master Services Agreement and SOW templates", "Mutual Non-Disclosure Agreement template", "Fillable vendor packet and billing ledger"],
           "title": "B2B Vendor Onboarding & Master MSA Suite",
           "realm": "05. Nidavellir",
           "rune": "ᚷ",
@@ -534,7 +534,7 @@
           "spec": "MSA • SOW • NDA • Fillable PDF"
         },
         {
-          "sku": "SVC-B2B-17",
+          "sku": "SVC-B2B-17", "tier": "business", "serviceType": "network", "outcomeSummary": "Protects your company against invoice fraud, fake wire requests, and executive email impersonation. You receive a practical staff verification protocol and mail filter guide.", "deliverables": ["Out-of-band wire and payment verification SOP", "Executive inbox anti-spoofing filter rules", "Staff fraud-response quick-reference sheet"],
           "title": "Corporate Anti-Phishing & Wire Protocol",
           "realm": "02. Asgard",
           "rune": "ᛉ",
@@ -558,7 +558,7 @@
       "subtitle": "Automated surveillance, synthetic uptime monitoring, and proactive contract defense contracts.",
       "services": [
         {
-          "sku": "B2B-SEC-01",
+          "sku": "B2B-SEC-01", "tier": "monthly", "serviceType": "network", "outcomeSummary": "Monitors your company perimeter every month for exposed ports, expiring certificates, and leaked logins. You receive a clear one-page risk scorecard with prioritized fixes.", "deliverables": ["Monthly external port and certificate check", "Domain credential exposure monitoring", "One-page executive pass/fail scorecard"],
           "title": "B2B Monthly Cyber Hygiene Retainer",
           "realm": "02. Asgard",
           "rune": "ᛉ",
@@ -575,7 +575,7 @@
           "spec": "External Recon • SSL • Dark Web Check"
         },
         {
-          "sku": "B2B-SLA-02",
+          "sku": "B2B-SLA-02", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Eliminates wasted cloud storage, unused software seats, and silent vendor rate increases. You receive a monthly savings report with exact rightsizing steps.", "deliverables": ["Monthly cloud and software seat audit", "Orphaned resource and rate-creep report", "Actionable cancellation and savings checklist"],
           "title": "Cloud & SaaS Spend Drift Watchdog",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
@@ -592,7 +592,7 @@
           "spec": "AWS/GCP • SaaS Seats • Drift Audit"
         },
         {
-          "sku": "B2B-LGL-03",
+          "sku": "B2B-LGL-03", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Stops unwanted auto-renewals on software, leases, and vendor contracts before deadlines lock you in. You receive advance 90/60/30-day alerts and ready-to-send notices.", "deliverables": ["Centralized vendor contract renewal calendar", "90, 60, and 30-day advance expiration alerts", "Pre-written non-renewal and rate counter-letters"],
           "title": "Vendor Contract Renewal Sentinel",
           "realm": "09. Jotunheim",
           "rune": "ᚦ",
@@ -609,7 +609,7 @@
           "spec": "Auto-Renewal Defense • SOW Tracker"
         },
         {
-          "sku": "B2B-SEO-04",
+          "sku": "B2B-SEO-04", "tier": "monthly", "serviceType": "web", "outcomeSummary": "Catches website downtime, broken links, and certificate issues before customers notice. You receive continuous uptime alerts and a monthly site health report.", "deliverables": ["24/7 uptime monitoring with rapid alerts", "Monthly broken-link and page-health crawl", "Monthly site speed and reliability summary"],
           "title": "B2B Synthetic Uptime & Link Health",
           "realm": "01. Midgard",
           "rune": "ᛗ",
@@ -626,7 +626,7 @@
           "spec": "Synthetic Uptime • 404 Crawl • SLA"
         },
         {
-          "sku": "B2B-SOP-05",
+          "sku": "B2B-SOP-05", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Keeps your company procedures and onboarding forms accurate as staff and workflows change. You receive up to two custom document updates or new forms every month.", "deliverables": ["Ongoing version control for company SOPs", "Up to 2 custom form or guide updates monthly", "24-hour turnaround on included document edits"],
           "title": "Quarterly SOP Maintenance & Onboarding Desk",
           "realm": "04. Alfheim",
           "rune": "ᚨ",
