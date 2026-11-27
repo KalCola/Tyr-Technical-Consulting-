@@ -1069,6 +1069,11 @@ card.style.setProperty('--card-sec', realmColors[1]);
     return matchTier && matchType && matchText && matchCat;
   });
 
+  function parseLowestPrice(priceStr) {
+    const m = String(priceStr || '').match(/\$(\d[\d,]*)/);
+    return m ? parseInt(m[1].replace(/,/g, ''), 10) : 999999;
+  }
+  filtered.sort((a, b) => parseLowestPrice(a.price) - parseLowestPrice(b.price));
   const filterLabels = [
     `Tier: ${activeTier === 'all' ? 'All' : escapeHtml(activeTier)}`,
     `Service Type: ${activeServiceType === 'all' ? 'All' : escapeHtml(activeServiceType)}`
@@ -2209,6 +2214,19 @@ card.style.setProperty('--card-sec', realmColors[1]);
     chainedWorkOrder = order;
     window.closeClientIntakeModal();
     window.navigateToPage(17);
+  };
+
+  window.handleModalIntakePayNow = function () {
+    const skuEl = document.getElementById('modal-intake-service');
+    const sku = skuEl ? skuEl.value : 'SVC-WEB-01';
+    const name = document.getElementById('modal-intake-name')?.value?.trim() || '';
+    const email = document.getElementById('modal-intake-email')?.value?.trim() || '';
+    const biz = document.getElementById('modal-intake-business')?.value?.trim() || '';
+    window.closeClientIntakeModal?.();
+    window.openStripeForSku?.(sku);
+    if (name && document.getElementById('stripe-modal-name')) document.getElementById('stripe-modal-name').value = name;
+    if (email && document.getElementById('stripe-modal-email')) document.getElementById('stripe-modal-email').value = email;
+    if (biz && document.getElementById('stripe-modal-business')) document.getElementById('stripe-modal-business').value = biz;
   };
 
   function renderTrackerPage(container) {
