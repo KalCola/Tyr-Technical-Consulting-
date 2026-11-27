@@ -1070,3 +1070,43 @@
 .card[data-realm] .btn-primary:hover {
   box-shadow: 0 4px 14px color-mix(in srgb, var(--card-pri, #dc2626) 35%, transparent);
 }
+/* Collapsed Header Intake CTA & Pinned Toolbar */
+.icon-cta.intake-primary-cta {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.25) 0%, rgba(153, 27, 27, 0.35) 100%);
+  border-color: #dc2626;
+  color: #ffffff;
+}
+.icon-cta.intake-primary-cta:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+}
+.storefront-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.drawer-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.drawer-card {
+  width: min(720px, calc(100vw - 32px));
+}
+.drawer-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 3px solid var(--drawer-realm-color, var(--border-subtle));
+  min-height: 44px;
+}
+.drawer-item-rune {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--drawer-realm-color, var(--text-gold));
+  flex-shrink: 0;
+}
