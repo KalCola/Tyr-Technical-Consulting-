@@ -38,10 +38,18 @@
     "url": "https://tyrprotocol.pro/",
     "logo": "https://tyrprotocol.pro/assets/logo-512.jpg",
     "image": "https://tyrprotocol.pro/assets/logo-512.jpg",
-    "telephone": "+1-659-257-8043",
+    "telephone": "+1-659-666-9099",
     "email": "tyr@tyrprotocol.pro",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-659-666-9099",
+      "email": "tyr@tyrprotocol.pro",
+      "contactType": "customer service",
+      "availableLanguage": "English",
+      "description": "Async SMS/Text & Email primary intake (24h response window); voice calls by appointment only."
+    },
     "naics": "541512",
-    "priceRange": "$55 - $495",
+    "priceRange": "$65 - $545",
     "areaServed": [
       { "@type": "Place", "name": "Northwest Alabama" },
       { "@type": "Country", "name": "United States" }
@@ -84,9 +92,9 @@
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="./css/base.css?v=4.7">
-  <link rel="stylesheet" href="./css/deck.css?v=4.7">
-  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/base.css?v=4.14">
+  <link rel="stylesheet" href="./css/deck.css?v=4.14">
+  <link rel="stylesheet" href="./css/responsive.css?v=4.14">
 
   <style>
     .modal-overlay {
@@ -180,6 +188,9 @@
       border-color: rgba(245, 158, 11, 0.4);
       color: #fbbf24;
     }
+    [data-debug-only="true"][hidden] {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -198,71 +209,18 @@
         </div>
 
         <div class="header-actions">
-          <div class="mode-switcher" id="storefront-mode-toggle" role="group" aria-label="Personal or Business Storefront Mode">
-            <button type="button" id="mode-btn-personal" class="mode-switch-pill active-personal" onclick="window.setStorefrontMode && window.setStorefrontMode('personal')">👤 Personal</button>
-            <button type="button" id="mode-btn-business" class="mode-switch-pill" onclick="window.setStorefrontMode && window.setStorefrontMode('business')">🏢 Business</button>
-          </div>
-          <button id="catalog-source-badge" class="catalog-source-badge badge-remote" onclick="openCatalogSyncModal()" title="Dynamic Catalog JSON Source Status">
+          <button type="button" id="catalog-source-badge" class="catalog-source-badge badge-remote" data-debug-only="true" hidden title="Dynamic Catalog JSON Source Status">
             🟢 Remote JSON
           </button>
-          <button class="icon-cta" onclick="navigateToPage(0)" title="Personal &amp; Business 3D Interactive Card">
-            <span>🪪 3D Card</span>
+          <button type="button" id="header-drawer-toggle" class="icon-cta" aria-expanded="false" aria-controls="category-drawer-modal" title="Open Nine Realms &amp; Pathways Drawer">
+            <span>🧭 Menu</span>
           </button>
-          <button class="icon-cta" onclick="navigateToPage(22)" title="Zero-Cost Growth, 60s Quick Audit &amp; QR Flyer Studio">
-            <span>🚀 Growth</span>
-          </button>
-          <button class="icon-cta" onclick="window.TyrGrowth && window.TyrGrowth.downloadVCard()" title="Save Contact (.vcf) Directly">
-            <span>⬇ .vcf</span>
-          </button>
-          <button class="icon-cta" onclick="openCategoryDrawer()" title="Open Grouped Category Drawer &amp; Recent Tabs">
-            <span>🧭 Drawer</span>
-          </button>
-          <button class="icon-cta" onclick="navigateToPage(20)" title="Stripe Hosted Checkout &amp; SHA-384 Receipts">
-            <span>💳 Stripe</span>
-          </button>
-          <button class="icon-cta" onclick="navigateToPage(21)" title="SHA-384 Field Forensics &amp; EXIF Scrubber">
-            <span>🔬 Forensics</span>
-          </button>
-          <a href="tel:+16592578043" class="icon-cta call-direct" title="Call (659) 257-8043">
-            <span>📞</span> <span>(659) 257-8043</span>
-          </a>
-          <button class="icon-cta" onclick="toggleLegalModal(true)" title="Statutory &amp; Entity Info">
-            <span>⚖️ OPSEC</span>
+          <button type="button" id="header-intake-btn" class="icon-cta intake-primary-cta" title="Start Async Client Intake (24h Response)">
+            <span>📝 Async Intake</span>
           </button>
         </div>
       </div>
     </header>
-
-    <!-- Page Stepper Navigation -->
-    <nav class="stepper-nav" aria-label="Catalog &amp; Workflow Pages">
-      <div class="stepper-inner">
-        <button class="step-tab" onclick="openCategoryDrawer()" title="Category Navigation Drawer">🧭 Categories</button>
-        <button id="compact-mode-toggle" class="compact-toggle-pill" onclick="toggleCompactMode()" title="Toggle Dense Compact Service Cards">▤ Compact: OFF</button>
-        <button class="step-tab" data-page="0"><span class="tab-num">P0</span> 🪪 3D Card</button>
-        <button class="step-tab active" data-page="1"><span class="tab-num">P1</span> Web &amp; Shield</button>
-        <button class="step-tab" data-page="2"><span class="tab-num">P2</span> Contracts &amp; Dossiers</button>
-        <button class="step-tab" data-page="3"><span class="tab-num">P3</span> Budgets &amp; Disputes</button>
-        <button class="step-tab" data-page="4"><span class="tab-num">P4</span> Tactical Kits</button>
-        <button class="step-tab" data-page="5"><span class="tab-num">P5</span> Tech Retainers</button>
-        <button class="step-tab" data-page="6"><span class="tab-num">P6</span> Expense &amp; Yggdrasil</button>
-        <button class="step-tab" data-page="7"><span class="tab-num">P7</span> ⚡ Remote SKUs</button>
-        <button class="step-tab" data-page="8"><span class="tab-num">P8</span> 🏢 B2B Suite</button>
-        <button class="step-tab" data-page="9"><span class="tab-num">P9</span> 🔄 B2B Retainers</button>
-        <button class="step-tab" data-page="10"><span class="tab-num">P10</span> Bifröst Workflow</button>
-        <button class="step-tab" data-page="11"><span class="tab-num">P11</span> 🌐 All Realms</button>
-        <button class="step-tab" data-page="12"><span class="tab-num">P12</span> 🧮 Estimate Cart</button>
-        <button class="step-tab" data-page="13"><span class="tab-num">P13</span> 📝 Intake</button>
-        <button class="step-tab" data-page="14"><span class="tab-num">P14</span> 📋 Tracker</button>
-        <button class="step-tab" data-page="15"><span class="tab-num">P15</span> 🎨 Image Forge</button>
-        <button class="step-tab" data-page="16"><span class="tab-num">P16</span> 📡 Chat Relay</button>
-        <button class="step-tab" data-page="17"><span class="tab-num">P17</span> ✍️ E-Sign</button>
-        <button class="step-tab" data-page="18"><span class="tab-num">P18</span> 🛡️ Vault</button>
-        <button class="step-tab" data-page="19"><span class="tab-num">P19</span> 📅 Booking</button>
-        <button class="step-tab" data-page="20"><span class="tab-num">P20</span> 💳 Stripe &amp; Receipts</button>
-        <button class="step-tab" data-page="21"><span class="tab-num">P21</span> 🔬 Field Forensics</button>
-        <button class="step-tab" data-page="22"><span class="tab-num">P22</span> 🚀 Growth &amp; Audit</button>
-      </div>
-    </nav>
 
     <!-- Return / Referral Attribution Toast -->
     <div id="return-reconcile-banner" class="banner-toast" style="display: none;">
@@ -298,6 +256,15 @@
         <p id="page-subtitle">Hardened static web presence, cryptographic email security, and instant digital intake.</p>
       </div>
 
+      <!-- Pinned Mode Switcher & Compact Toggle -->
+      <div class="storefront-toolbar">
+        <div class="mode-switcher" id="storefront-mode-toggle" role="group" aria-label="Personal or Business Storefront Mode">
+          <button type="button" id="mode-btn-personal" class="mode-switch-pill active-personal">👤 Personal</button>
+          <button type="button" id="mode-btn-business" class="mode-switch-pill">🏢 Business</button>
+        </div>
+        <button type="button" id="compact-mode-toggle" class="compact-toggle-pill" title="Toggle Dense Compact Service Cards">▤ Compact: OFF</button>
+      </div>
+
       <!-- Mobile Stepper Bar (Active on Smartphone Catalog Pages 1-9) -->
       <div class="step-controls" id="mobile-step-controls">
         <button class="step-btn" onclick="stepCard(-1)">◀ Prev</button>
@@ -318,11 +285,11 @@
           <div><button type="button" class="icon-cta" data-action="consent-open" onclick="window.openCookieConsentBanner && window.openCookieConsentBanner()">🍪 Cookie &amp; Consent Settings</button></div>
           <div><strong>Entity:</strong> CALEB TR HOLCOMB d/b/a TYR</div>
           <div><strong>Trade Name:</strong> TYR Technical Consulting</div>
-          <div><strong>Application ID:</strong> pro.tyrprotocol.storefront</div>
+          <div id="footer-app-id" data-debug-only="true" hidden><strong>Application ID:</strong> pro.tyrprotocol.storefront</div>
           <div><strong>NAICS:</strong> 541512 (Computer Systems Design) &amp; 541611 (Admin Consulting)</div>
           <div><strong>Tax Registration:</strong> EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Engagement)</div>
           <div><strong>Delivery:</strong> 100% Remote Digital Delivery &amp; Northwest Alabama (United States)</div>
-          <div><strong>Channels:</strong> tyr@tyrprotocol.pro • +1-659-257-8043</div>
+          <div><strong>Channels:</strong> tyr@tyrprotocol.pro • SMS/Text: (659) 666-9099 (24h async • Voice By Appointment Only)</div>
         </div>
         <div class="footer-disclaimer">
           <p><strong>Zero-Custody &amp; PCI-DSS SAQ-A Rule:</strong> 0 Raw Financial Data Stored — Raw bank/utility statements are purged immediately (0-Day). All Stripe Checkout flows tokenize externally under PCI-DSS v4.0 SAQ-A with WebCrypto SHA-384 receipts.</p>
@@ -376,7 +343,7 @@
       <div class="modal-actions">
         <a id="modal-email-btn" href="#" class="btn-primary">✉️ Dispatch Order Brief via Email</a>
         <a id="modal-sms-btn" href="#" class="btn-secondary">💬 Send Text / SMS Brief</a>
-        <a href="tel:+16592578043" class="btn-primary btn-call">📞 Direct Phone Consultation: (659) 257-8043</a>
+        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text / SMS: (659) 666-9099 (24h Async • Voice By Appt)</a>
       </div>
     </div>
   </div>
@@ -478,7 +445,7 @@
   </div>
 
   <!-- Catalog Source & Sync Modal -->
-  <div id="catalog-sync-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="catalog-sync-modal" class="modal-overlay" role="dialog" aria-modal="true" data-debug-only="true" hidden>
     <div class="modal-card">
       <button class="close-btn" onclick="closeCatalogSyncModal()" aria-label="Close">&times;</button>
       <h3>🔄 Catalog JSON Data Source</h3>
@@ -517,17 +484,22 @@
   </div>
 
   <!-- Grouped Category Navigation Drawer Modal -->
-  <div id="category-drawer-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="category-drawer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-modal-title">
     <div class="modal-card drawer-card">
-      <button class="close-btn" onclick="closeCategoryDrawer()" aria-label="Close">✕</button>
+      <button type="button" id="drawer-close-btn" class="close-btn" aria-label="Close navigation drawer">✕</button>
       <div style="display: flex; align-items: center; gap: 8px;">
         <span class="rune-pill">🧭</span>
         <div>
-          <h3 style="margin: 0;">Category Navigation &amp; Quick Switcher</h3>
-          <p style="font-size: 11px; color: var(--text-secondary); margin: 0;">All 23 storefront views grouped by realm &amp; operational function</p>
+          <h3 id="drawer-modal-title" style="margin: 0;">Nine Realms &amp; Client Pathways</h3>
+          <p style="font-size: 11px; color: var(--text-secondary); margin: 0;">All 23 storefront views grouped by realm &amp; operational pathway</p>
         </div>
       </div>
-
+      <div class="drawer-quick-actions" id="drawer-quick-actions">
+        <button type="button" id="drawer-vcard-btn" class="icon-cta"><span>⬇ Save .vcf</span></button>
+      <a href="sms:+16596669099" class="icon-cta call-direct"><span>💬 Text (659) 666-9099</span></a>
+      <button type="button" id="drawer-opsec-btn" class="icon-cta"><span>⚖️ OPSEC &amp; Legal</span></button>
+      </div>
+      
       <div id="drawer-recent-container" class="drawer-recent-strip"></div>
       <div id="drawer-groups-container"></div>
     </div>
@@ -589,10 +561,10 @@
       <button type="button" id="cookie-consent-accept" class="consent-btn-accept" onclick="window.setCookieConsent && window.setCookieConsent('granted')">Accept Telemetry</button>
     </div>
   </aside>
-  <script src="./js/stripe-checkout.js"></script>
-  <script src="./js/forensics.js"></script>
-  <script src="./js/growth-kit.js"></script>
-  <script src="./js/deck.js?v=4.7"></script>
-  <script src="./js/app.js"></script>
+  <script src="./js/stripe-checkout.js?v=4.14"></script>
+  <script src="./js/forensics.js?v=4.14"></script>
+  <script src="./js/growth-kit.js?v=4.14"></script>
+  <script src="./js/deck.js?v=4.14"></script>
+  <script src="./js/app.js?v=4.14"></script>
 </body>
 </html>
