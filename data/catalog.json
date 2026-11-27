@@ -292,7 +292,7 @@
       "subtitle": "Continuous proactive stewardship ensuring websites, domains, and operational vaults stay flawless.",
       "services": [
         {
-          "sku": "SUB-WEB-01",
+          "sku": "SUB-WEB-01", "tier": "monthly", "serviceType": "web", "outcomeSummary": "Keeps your website and QR links accurate, fast, and online without you having to touch code. You receive monthly content updates and continuous uptime monitoring.", "deliverables": ["Monthly text, price, and announcement updates", "Continuous uptime monitoring and outage alerts", "Annual domain renewal coordination"],
           "title": "Web & QR Care Retainer",
           "realm": "01. Midgard",
           "rune": "ᛗ",
@@ -309,7 +309,7 @@
           "spec": "Uptime SLA / Monthly Updates"
         },
         {
-          "sku": "SUB-DOM-02",
+          "sku": "SUB-DOM-02", "tier": "monthly", "serviceType": "network", "outcomeSummary": "Watches your domain and email health every month so spoofing or delivery drops are caught early. You receive ongoing mail-record audits and rapid remediation.", "deliverables": ["Monthly email deliverability and spoofing review", "Quarterly domain record health check", "Priority fix if delivery reputation dips"],
           "title": "Domain & Email Shield Retainer",
           "realm": "02. Asgard",
           "rune": "ᛉ",
@@ -326,7 +326,7 @@
           "spec": "DMARC Analysis / DNS Sentinel"
         },
         {
-          "sku": "SUB-OPS-03",
+          "sku": "SUB-OPS-03", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Keeps your client contracts, rate sheets, and operational templates current as your business evolves. You receive scheduled document updates and verified backups.", "deliverables": ["Quarterly updates to contracts, rates, and forms", "Versioned master document backups", "On-demand PDF re-exports when terms change"],
           "title": "Document & Vault Caretaker",
           "realm": "05. Nidavellir",
           "rune": "ᚷ",
@@ -350,7 +350,7 @@
       "subtitle": "Ongoing financial leak detection, bill renegotiation, back-office triage, and the sovereign Yggdrasil bundle.",
       "services": [
         {
-          "sku": "SUB-FIN-04",
+          "sku": "SUB-FIN-04", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Catches silent subscription hikes and redundant tools before they drain your cashflow. You receive a monthly expense audit and clear cancellation action list.", "deliverables": ["Monthly statement review for rate creeps", "Clean business expense categorization", "Step-by-step cancellation list for unused tools"],
           "title": "Expense Optimizer Retainer",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
@@ -367,7 +367,7 @@
           "spec": "Monthly Expense Audit"
         },
         {
-          "sku": "SUB-BIL-05",
+          "sku": "SUB-BIL-05", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Keeps your internet, phone, and vendor bills from creeping up after promotional periods end. You receive regular rate-defense reviews and dispute scripts.", "deliverables": ["Quarterly utility and vendor rate review", "Fee-clawback and retention scripts", "Ongoing promotional rate tracking"],
           "title": "Bill Watchdog Retainer",
           "realm": "09. Jotunheim",
           "rune": "ᚦ",
@@ -384,7 +384,7 @@
           "spec": "Utility & Telecom Defense"
         },
         {
-          "sku": "SUB-ADM-06",
+          "sku": "SUB-ADM-06", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Takes repetitive paperwork, inbox sorting, and vendor follow-ups off your plate each month. You receive consistent back-office administrative support.", "deliverables": ["Routine document drafting and vendor follow-ups", "Inbox filtering and contact organization", "Monthly admin task summary"],
           "title": "Back-Office Admin Concierge",
           "realm": "04. Alfheim",
           "rune": "ᚨ",
@@ -401,7 +401,7 @@
           "spec": "Administrative Automation"
         },
         {
-          "sku": "RET-ALL-07",
+          "sku": "RET-ALL-07", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Combines web upkeep, domain protection, expense auditing, and document caretaking into one unified plan. You receive full coverage with priority 12-hour response.", "deliverables": ["All-in-one web, security, finance, and doc care", "Initial launch setup with waived onboarding fees", "Priority direct dispatch for urgent requests"],
           "title": "Yggdrasil Complete Retainer",
           "realm": "10. Yggdrasil",
           "rune": "ᛇ",
