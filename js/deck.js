@@ -480,7 +480,7 @@ function isDebugEnabled() {
     return /SVC-B2B|RET-|DCK/.test(svc.sku || '') || svc.pageNum === 8 || svc.pageNum === 9;
   }
 
-  function function renderAllRealmsPage(services, deckGrid) {
+  function renderServiceCardsIntoGrid(services, deckGrid) {
     const cart = window.TyrStripe.getCart();
     services.forEach((svc, index) => {
       const inCart = cart.some((c) => c.sku === svc.sku);
