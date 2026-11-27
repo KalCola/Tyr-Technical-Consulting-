@@ -43,7 +43,7 @@
   let stripeModalServices = [];
   let selectedSplitId = 'FULL_100';
 
-  const isMobileScreen = window.innerWidth <= 768 || navigator.maxTouchPoints > 0;
+  const isMobileScreen = window.innerWidth <= 859;
   const isAndroidAPK = navigator.userAgent.includes('TyrProtocolAndroidAPK');
   if (isMobileScreen || isAndroidAPK) {
     document.documentElement.setAttribute('data-device', 'mobile');
@@ -294,10 +294,22 @@
 
     renderPage(currentPage);
   }
-
+function isDebugEnabled() {
+  try {
+    return new URLSearchParams(window.location.search).get('debug') === '1';
+    } catch (_) {
+    return false;
+  }
+}
+  
   function updateCatalogSourceBadge() {
     const badge = document.getElementById('catalog-source-badge');
     if (!badge) return;
+    if (!isDebugEnabled()) {
+      badge.hidden = true;
+      return;
+    }
+    badge.hidden = false;
     if (currentSourceType === 'remote') {
       badge.innerHTML = '🟢 Remote JSON';
       badge.className = 'catalog-source-badge badge-remote';
@@ -317,6 +329,7 @@
   }
 
   window.openCatalogSyncModal = function () {
+    if (!isDebugEnabled()) return;
     const modal = document.getElementById('catalog-sync-modal');
     if (modal) {
       const input = document.getElementById('custom-endpoint-input');
