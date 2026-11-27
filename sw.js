@@ -1,5 +1,5 @@
 // File: sw.js
-const CACHE_NAME = 'tyr-protocol-v4.18';
+const CACHE_NAME = 'tyr-protocol-v4.19';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
