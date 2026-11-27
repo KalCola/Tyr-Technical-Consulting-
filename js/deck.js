@@ -12,7 +12,7 @@
   const LOCAL_DYNAMIC_ENDPOINT = './data/catalog.json';
 
   let catalogData = null;
-  let currentPage = 1;
+  let currentPage = 11;
   let activeCardIndex = 0;
   let touchStartX = 0;
   let touchStartY = 0;
@@ -25,6 +25,8 @@
   let cardQrMode = 'url';
   let allRealmsSearch = '';
   let allRealmsCategory = 'ALL';
+  let activeTier = localStorage.getItem('tyr_active_tier_v2') || 'all';
+  let activeServiceType = localStorage.getItem('tyr_active_type_v2') || 'all';
   let stripeSubTab = 'RECEIPTS';
   let forensicsSubTab = 'HASHER';
   let growthSubTab = 'QUIZ';
@@ -111,55 +113,67 @@
   ];
 
   function updateModeSwitcherUi() {
-    const pBtn = document.getElementById('mode-btn-personal');
-    const bBtn = document.getElementById('mode-btn-business');
-    if (pBtn) pBtn.className = `mode-switch-pill ${storefrontMode === 'personal' ? 'active-personal' : ''}`;
-    if (bBtn) bBtn.className = `mode-switch-pill ${storefrontMode === 'business' ? 'active-business' : ''}`;
+    document.querySelectorAll('[data-tier]').forEach(btn => {
+      const tier = btn.dataset.tier;
+      const isActive = activeTier === tier;
+      btn.classList.toggle('active', isActive);
+      btn.classList.toggle('active-personal', isActive && tier === 'personal');
+      btn.classList.toggle('active-business', isActive && tier === 'business');
+      btn.classList.toggle('active-monthly', isActive && tier === 'monthly');
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-service-type]').forEach(btn => {
+      const sType = btn.dataset.serviceType;
+      const isActive = activeServiceType === sType;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
   }
 
-  window.setStorefrontMode = function (mode) {
-    storefrontMode = mode === 'business' ? 'business' : 'personal';
-    localStorage.setItem('tyr_storefront_mode_v1', storefrontMode); 
-    document.documentElement.setAttribute('data-storefront-mode', storefrontMode);
-    const brandLogo = document.getElementById('header-brand-logo');
-    if (brandLogo) brandLogo.src = storefrontMode === 'personal' ? './assets/patron-triad-emblem.svg' : './assets/logo-240.webp';
-    updateModeSwitcherUi();
-    if (currentPage === 0) {
-      const cardEl = document.getElementById('omni-embed-3d');
-      if (cardEl) {
-        cardEl.dataset.ry = storefrontMode === 'business' ? '180' : '0';
-        cardEl.dataset.rx = '3';
-        cardEl.style.transform = `rotateX(3deg) rotateY(${cardEl.dataset.ry}deg)`;
-        return;
+  window.toggleTierFilter = function (tier) {
+    if (!['personal', 'business', 'monthly'].includes(tier)) return;
+    activeTier = activeTier === tier ? 'all' : tier;
+    localStorage.setItem('tyr_active_tier_v2', activeTier);
+    if (activeTier === 'personal' || activeTier === 'business') {
+      storefrontMode = activeTier;
+      localStorage.setItem('tyr_storefront_mode_v2', storefrontMode);
+      const brandLogo = document.getElementById('header-brand-logo');
+      if (brandLogo) {
+        brandLogo.src = storefrontMode === 'personal' ? './assets/patron-triad-emblem.svg' : './assets/logo-240.webp';
       }
     }
-    renderPage(currentPage);
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.setServiceTypeFilter = function (serviceType) {
+    if (!['all', 'web', 'network', 'admin'].includes(serviceType)) return;
+    activeServiceType = serviceType;
+    localStorage.setItem('tyr_active_type_v2', activeServiceType);
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.resetTierFilter = function () {
+    activeTier = 'all';
+    localStorage.setItem('tyr_active_tier_v2', 'all');
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.resetServiceTypeFilter = function () {
+    activeServiceType = 'all';
+    localStorage.setItem('tyr_active_type_v2', 'all');
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.setStorefrontMode = function (mode) {
+    window.toggleTierFilter(mode === 'business' ? 'business' : 'personal');
   };
 
   function updateDockAndCompactUi() {
-    const cart = window.TyrStripe.getCart();
-    const badge = document.getElementById('dock-cart-badge');
-    if (badge) {
-      if (cart.length > 0) {
-        badge.textContent = String(cart.length);
-        badge.style.display = 'inline-block';
-      } else {
-        badge.style.display = 'none';
-      }
-    }
-
-    const compactBtn = document.getElementById('compact-mode-toggle');
-    if (compactBtn) {
-      compactBtn.classList.toggle('active', compactMode);
-      compactBtn.textContent = compactMode ? '▤ Compact: ON' : '▤ Compact: OFF';
-    }
-
     updateModeSwitcherUi();
-    document.getElementById('dock-btn-card')?.classList.toggle('active', currentPage === 0);
-    document.getElementById('dock-btn-catalog')?.classList.toggle('active', currentPage >= 1 && currentPage <= 11);
-    document.getElementById('dock-btn-quotes')?.classList.toggle('active', currentPage === 12);
-    document.getElementById('dock-btn-stripe')?.classList.toggle('active', currentPage === 20);
-    document.getElementById('dock-btn-forensics')?.classList.toggle('active', currentPage === 21);
   }
 
   window.toggleCompactMode = function () {
@@ -329,13 +343,8 @@ function isDebugEnabled() {
   }
 
   window.openCatalogSyncModal = function () {
-    if (!isDebugEnabled()) return;
-    const modal = document.getElementById('catalog-sync-modal');
-    if (modal) {
-      const input = document.getElementById('custom-endpoint-input');
-      if (input) input.value = currentSourceUrl || DEFAULT_REMOTE_ENDPOINT;
-      modal.style.display = 'flex';
-    }
+    window.toggleLegalModal?.(true);
+    window.switchVaultTab?.('internal');
   };
 
   window.closeCatalogSyncModal = function () {
@@ -471,7 +480,7 @@ function isDebugEnabled() {
     return /SVC-B2B|RET-|DCK/.test(svc.sku || '') || svc.pageNum === 8 || svc.pageNum === 9;
   }
 
-  function renderServiceCardsIntoGrid(services, deckGrid) {
+  function function renderAllRealmsPage(services, deckGrid) {
     const cart = window.TyrStripe.getCart();
     services.forEach((svc, index) => {
       const inCart = cart.some((c) => c.sku === svc.sku);
@@ -500,66 +509,34 @@ const realmMatch = String(svc.realm || '').match(/^(\d{2})\b/);
 const realmNum = realmMatch ? realmMatch[1] : '01';
 const realmColors = realmThemeMap[realmNum] || realmThemeMap['01'];
 card.setAttribute('data-realm', realmNum);
+    card.setAttribute('data-tier', svc.tier || '');
+    card.setAttribute('data-service-type', svc.serviceType || '');
 card.style.setProperty('--card-pri', realmColors[0]);
 card.style.setProperty('--card-sec', realmColors[1]);
 
-      const bulletsHtml = (svc.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('');
-      const compactBtnHtml = compactMode
-        ? `<button type="button" class="btn-secondary" style="padding:4px 8px;font-size:10px;" onclick="this.closest('.card').classList.toggle('expanded'); this.textContent = this.closest('.card').classList.contains('expanded') ? 'Hide ▴' : 'Details ▾';">Details ▾</button>`
-        : '';
+      const bulletsHtml = (svc.deliverables || svc.bullets || []).slice(0, 3).map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+    const outcomeHtml = svc.outcomeSummary ? `<p class="card-outcome">${escapeHtml(svc.outcomeSummary)}</p>` : '';
 
-      card.innerHTML = `
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="rune-pill">${escapeHtml(svc.rune)}</span>
-            <span class="code-tag">${escapeHtml(svc.sku)}</span>
-            <span class="realm-meaning">${escapeHtml(svc.realm)}</span>
-            ${tierBadge}
-          </div>
-          <div class="price-box">
-            <div class="price-val">${escapeHtml(svc.price)}</div>
-          </div>
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-top-left">
+          <span class="rune-pill">${escapeHtml(svc.rune)}</span>
+          <span class="realm-meaning">${escapeHtml(svc.realm)}</span>
         </div>
-        <div class="card-top-titles">
-          <h3>${escapeHtml(svc.title)}</h3>
+        <div class="price-box">
+          <div class="price-val">${escapeHtml(svc.price)}</div>
+          <div class="turnaround-val">${escapeHtml(svc.turnaround)}</div>
         </div>
-        <div class="attr-strip">
-          <div class="attr-item">
-            <span class="attr-label">Realm</span>
-            <span class="attr-value">${escapeHtml(svc.realmMeaning)}</span>
-          </div>
-          <div class="attr-item">
-            <span class="attr-label">Hosting/Tier</span>
-            <span class="attr-value">${escapeHtml(svc.hosting)}</span>
-          </div>
-          <div class="attr-item">
-            <span class="attr-label">Turnaround</span>
-            <span class="attr-value">${escapeHtml(svc.turnaround)}</span>
-          </div>
-        </div>
-        <ul class="card-bullets">${bulletsHtml}</ul>
-        <div class="card-footer" style="flex-wrap:wrap;gap:6px;">
-          <div class="badge-group">
-            <span class="badge">${escapeHtml(svc.badge)}</span>
-            <span class="spec-tag">${escapeHtml(svc.spec)}</span>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            ${compactBtnHtml}
-            <button type="button" class="btn-secondary" style="padding:6px 8px;font-size:11px;" onclick="window.shareServiceSku('${escapeHtml(svc.sku)}')" title="Share SKU Deep-Link &amp; Pitch">
-              ↗ Share
-            </button>
-            <button type="button" class="btn-secondary" style="padding:6px 9px;font-size:11px;" onclick="window.toggleCartSku('${escapeHtml(svc.sku)}')">
-              ${inCart ? '✓ In Quote' : '+ Quote'}
-            </button>
-            <button type="button" class="btn-stripe" onclick="window.openStripeForSku('${escapeHtml(svc.sku)}')">
-              💳 Stripe Pay
-            </button>
-            <button type="button" class="btn-primary order-trigger" data-sku="${escapeHtml(svc.sku)}" style="padding:6px 10px;font-size:11px;">
-              Intake
-            </button>
-          </div>
-        </div>
-      `;
+      </div>
+      <div class="card-top-titles">
+        <h3>${escapeHtml(svc.title)}</h3>
+      </div>
+      ${outcomeHtml}
+      <ul class="card-bullets">${bulletsHtml}</ul>
+      <div class="card-footer">
+        <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Select &amp; Start Intake</button>
+      </div>
+    `;
       deckGrid.appendChild(card);
     });
 
@@ -616,8 +593,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
       return;
     }
     if (pageNumber === 11) {
-      if (pageHeaderTitle) pageHeaderTitle.textContent = '🌐 All Realms Catalog (36 SKUs)';
-      if (pageHeaderSub) pageHeaderSub.textContent = 'Search all technical, remote, B2B governance, and monthly retainer SKUs.';
+      if (pageHeaderTitle) pageHeaderTitle.textContent = 'Service Catalog';
+      if (pageHeaderSub) pageHeaderSub.textContent = 'Select a tier above and narrow by service type below.';
       renderAllRealmsPage(deckGrid);
       return;
     }
@@ -1070,35 +1047,60 @@ card.style.setProperty('--card-sec', realmColors[1]);
     container.appendChild(filterPanel);
 
     const all = getAllServices();
-    const q = allRealmsSearch.trim().toLowerCase();
-    const filtered = all.filter((s) => {
-      const matchText =
-        !q ||
-        s.title.toLowerCase().includes(q) ||
-        s.sku.toLowerCase().includes(q) ||
-        s.realm.toLowerCase().includes(q) ||
-        (s.bullets || []).some((b) => b.toLowerCase().includes(q));
-      const matchCat =
-        allRealmsCategory === 'ALL' ||
-        (allRealmsCategory === 'REMOTE' && s.pageNum === 7) ||
-        (allRealmsCategory === 'B2B' && (s.pageNum === 8 || s.pageNum === 9)) ||
-        (allRealmsCategory === 'TECH' && /SVC-(WEB|DOM|KIT|SEC|BCK)/.test(s.sku)) ||
-        (allRealmsCategory === 'LEGAL' && /SVC-(CAR|OPS|SOP|DCK|B2B)/.test(s.sku)) ||
-        (allRealmsCategory === 'FINANCE' && /SVC-(CMD|VLT|AUD|TAX|BUY)/.test(s.sku)) ||
-        (allRealmsCategory === 'CARE' && (s.pageNum === 4 || s.pageNum === 5 || s.pageNum === 6));
-      return matchText && matchCat;
-    });
+  const q = allRealmsSearch.trim().toLowerCase();
+  const filtered = all.filter((s) => {
+    const matchTier = activeTier === 'all' || s.tier === activeTier;
+    const matchType = activeServiceType === 'all' || s.serviceType === activeServiceType;
+    const matchText =
+      !q ||
+      s.title.toLowerCase().includes(q) ||
+      s.sku.toLowerCase().includes(q) ||
+      s.realm.toLowerCase().includes(q) ||
+      (s.outcomeSummary && s.outcomeSummary.toLowerCase().includes(q)) ||
+      (s.deliverables || s.bullets || []).some((b) => b.toLowerCase().includes(q));
+    const matchCat =
+      allRealmsCategory === 'ALL' ||
+      (allRealmsCategory === 'REMOTE' && s.pageNum === 7) ||
+      (allRealmsCategory === 'B2B' && (s.pageNum === 8 || s.pageNum === 9)) ||
+      (allRealmsCategory === 'TECH' && /SVC-(WEB|DOM|KIT|SEC|BCK)/.test(s.sku)) ||
+      (allRealmsCategory === 'LEGAL' && /SVC-(CAR|OPS|SOP|DCK|B2B)/.test(s.sku)) ||
+      (allRealmsCategory === 'FINANCE' && /SVC-(CMD|VLT|AUD|TAX|BUY)/.test(s.sku)) ||
+      (allRealmsCategory === 'CARE' && (s.pageNum === 4 || s.pageNum === 5 || s.pageNum === 6));
+    return matchTier && matchType && matchText && matchCat;
+  });
 
-    if (filtered.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'card';
-      empty.style.gridColumn = '1 / -1';
-      empty.innerHTML = '<p style="color:var(--text-muted);margin:0;">No catalog SKUs matched your filter.</p>';
-      container.appendChild(empty);
-      return;
-    }
+  const filterLabels = [
+    `Tier: ${activeTier === 'all' ? 'All' : escapeHtml(activeTier)}`,
+    `Service Type: ${activeServiceType === 'all' ? 'All' : escapeHtml(activeServiceType)}`
+  ];
+  if (q) filterLabels.push(`Search: "${escapeHtml(allRealmsSearch.trim())}"`);
 
-    renderServiceCardsIntoGrid(filtered, container);
+  const statusStrip = document.createElement('div');
+  statusStrip.className = 'filter-status-strip';
+  statusStrip.innerHTML = `
+    <span class="filter-status-count">${filtered.length} of ${all.length} services</span>
+    <span class="filter-status-labels">${filterLabels.join(' · ')}</span>
+    <a href="#" class="filter-reset-link" onclick="event.preventDefault();window.resetTierFilter();window.resetServiceTypeFilter();window.setAllRealmsSearch('');">Reset filters</a>
+  `;
+  container.appendChild(statusStrip);
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'card empty-filter-card';
+    empty.style.gridColumn = '1 / -1';
+    empty.innerHTML = `
+      <p style="color:var(--text-muted);margin:0 0 12px;">No services matched your current filters.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-secondary" onclick="window.resetTierFilter()">Show All Tiers</button>
+        <button type="button" class="btn-secondary" onclick="window.resetServiceTypeFilter()">Show All Service Types</button>
+        <button type="button" class="btn-secondary" onclick="window.setAllRealmsSearch('')">Clear Search</button>
+      </div>
+    `;
+    container.appendChild(empty);
+    return;
+  }
+
+  renderServiceCardsIntoGrid(filtered, container);
   }
 
   window.setAllRealmsSearch = function (val) {
