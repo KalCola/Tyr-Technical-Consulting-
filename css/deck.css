@@ -1299,3 +1299,13 @@
   color: var(--text-muted) !important;
   font-size: 11px !important;
 }
+#legal-modal {
+  z-index: 260;
+}
+.price-box {
+  max-width: 48%;
+}
+.price-box .price-val {
+  white-space: normal;
+  word-break: break-word;
+}
