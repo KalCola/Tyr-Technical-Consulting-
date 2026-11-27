@@ -20,18 +20,18 @@
     'FN:Caleb Holcomb — TYR Technical Consulting',
     'ORG:TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR)',
     'TITLE:Principal Systems Engineer & Expense Auditor',
-    'TEL;TYPE=WORK,VOICE,CELL,MSG:+16592578043',
+    'TEL;TYPE=WORK,CELL,MSG:+16596669099',
     'EMAIL;TYPE=WORK,PREF,INTERNET:tyr@tyrprotocol.pro',
     'EMAIL;TYPE=HOME,INTERNET:colacal43@gmail.com',
     'URL;TYPE=WORK:https://tyrprotocol.pro',
     'URL;TYPE=GitHub:https://github.com/kalcola/tyrs-technical-consultation-',
     'ADR;TYPE=WORK:;;;Northwest Alabama;AL;;United States',
-    'NOTE:NAICS 541512 & 541611. 100% Remote & Northwest Alabama. Zero-Custody 0-Day Data Purge.',
+    'NOTE:NAICS 541512 & 541611. 100% Remote & Northwest Alabama. 24h Async SMS/Email; Voice By Appointment Only. Zero-Custody 0-Day Data Purge.',
     'END:VCARD'
   ].join('\r\n');
 
   const MECARD_QR_STRING =
-    'MECARD:N:Holcomb,Caleb;TEL:+16592578043;EMAIL:tyr@tyrprotocol.pro;URL:https://tyrprotocol.pro;NOTE:TYR Technical Consulting;;';
+    'MECARD:N:Holcomb,Caleb;TEL:+16596669099;EMAIL:tyr@tyrprotocol.pro;URL:https://tyrprotocol.pro;NOTE:TYR Technical Consulting;;';
 
   // --- Minimal Pure-Client ISO/IEC 18004 QR Code Encoder (Versions 1–6, ECC-L, Byte Mode) ---
   const QR_CAPACITY_L = [
@@ -362,16 +362,16 @@
     const refSnippet = includeRef ? `Use referral code ${getOwnReferralCode()} for a 10% Welcome Credit.` : '';
 
     if (channel === 'NEXTDOOR') {
-      return `Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or bloated vendor bills, I run TYR Technical Consulting (NAICS 541512 & 541611).\n\nFeatured offer: ${title} (${price}) — zero recurring platform hostage fees and 100% master code ownership.\n${refSnippet}\n\nInspect full transparent pricing & run a free 60s audit here: ${link} or call/text (659) 257-8043.`;
+      return `Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or bloated vendor bills, I run TYR Technical Consulting (NAICS 541512 & 541611).\n\nFeatured offer: ${title} (${price}) — zero recurring platform hostage fees and 100% master code ownership.\n${refSnippet}\n\nInspect full transparent pricing & run a free 60s audit here: ${link} or text (659) 666-9099 (24h async; voice by appt).`;
     }
     if (channel === 'FACEBOOK') {
-      return `[Northwest Alabama & Remote] Hardened Technical & Admin Deliverables — Zero Monthly Hostage Fees\n\n⚡ ${title} — ${price}\n✓ 100% client ownership of code & master files\n✓ Zero-Custody guarantee (0-day raw statement purge)\n✓ Optional 50% deposit / milestone split via Stripe\n${refSnippet ? '✓ ' + refSnippet + '\n' : ''}\nTap to view specs, instant quote cart, or 60s self-audit: ${link}\n📞 (659) 257-8043`;
+      return `[Northwest Alabama & Remote] Hardened Technical & Admin Deliverables — Zero Monthly Hostage Fees\n\n⚡ ${title} — ${price}\n✓ 100% client ownership of code & master files\n✓ Zero-Custody guarantee (0-day raw statement purge)\n✓ Optional 50% deposit / milestone split via Stripe\n${refSnippet ? '✓ ' + refSnippet + '\n' : ''}\nTap to view specs, instant quote cart, or 60s self-audit: ${link}\n💬 Text (659) 666-9099 (24h Async • Voice By Appt)`;
     }
     if (channel === 'EMAIL') {
-      return `Subject: TYR Technical Consulting — ${title} (${price})\n\nHello,\n\nSharing a direct brief for ${title} (${price}, NAICS 541512 / 541611). Every deliverable ships with 100% client master ownership, SHA-384 integrity receipts, and zero mandatory recurring platform fees.\n\n${refSnippet ? refSnippet + '\n\n' : ''}Review scope & schedule directly: ${link}\nDirect Line: (659) 257-8043 | tyr@tyrprotocol.pro`;
+      return `Subject: TYR Technical Consulting — ${title} (${price})\n\nHello,\n\nSharing a direct brief for ${title} (${price}, NAICS 541512 / 541611). Every deliverable ships with 100% client master ownership, SHA-384 integrity receipts, and zero mandatory recurring platform fees.\n\n${refSnippet ? refSnippet + '\n\n' : ''}Review scope & schedule directly: ${link}\nAsync SMS/Text: (659) 666-9099 (Voice By Appt) | tyr@tyrprotocol.pro`;
     }
     // SMS default
-    return `TYR Technical Consulting (NW Alabama & Remote): ${title} is ${price} with $0/mo hosting lock-in. ${refSnippet} View specs & self-audit: ${link} or call (659) 257-8043.`;
+    return `TYR Technical Consulting (NW Alabama & Remote): ${title} is ${price} with $0/mo hosting lock-in. ${refSnippet} View specs & self-audit: ${link} or text (659) 666-9099 (24h async).`;
   }
 
   // --- 60-Second Quick Audit Quiz ---
@@ -496,7 +496,7 @@
       id: 'apple_connect',
       title: 'Apple Business Connect (Siri, Apple Maps & Spotlight)',
       cost: '$0',
-      detail: 'Register CALEB TR HOLCOMB d/b/a TYR with Service-Area posture, tyrprotocol.pro URL, and +1-659-257-8043.'
+      detail: 'Register CALEB TR HOLCOMB d/b/a TYR with Service-Area posture, tyrprotocol.pro URL, and +1-659-666-9099.'
     },
     {
       id: 'bing_places',
@@ -514,7 +514,7 @@
       id: 'nap_audit',
       title: 'NAP + GitHub Link Consistency Check',
       cost: '$0',
-      detail: 'Ensure exact match everywhere: "TYR Technical Consulting", "(659) 257-8043", "tyr@tyrprotocol.pro", "https://tyrprotocol.pro".'
+      detail: 'Ensure exact match everywhere: "TYR Technical Consulting", "(659) 666-9099", "tyr@tyrprotocol.pro", "https://tyrprotocol.pro".'
     },
     {
       id: 'review_qr',
@@ -585,7 +585,7 @@
     </div>
   </div>
   <div class="foot">
-    <span>📞 (659) 257-8043</span>
+    <span>💬 Text (659) 666-9099 (24h Async • Voice By Appt)</span>
     <span>✉️ tyr@tyrprotocol.pro</span>
     <span>🌐 tyrprotocol.pro</span>
   </div>
