@@ -231,3 +231,64 @@
     transform: translateY(0);
   }
 }
+@media (max-width: 859px) {
+  .welcome-landing {
+    margin: 10px 10px 4px;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .welcome-highlights {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .welcome-highlight-card {
+    padding: 9px 10px;
+  }
+
+  html[data-device="mobile"] .card {
+    padding: 14px;
+    gap: 8px;
+    min-height: auto;
+    max-height: none;
+  }
+
+  .pinned-bottom-dock .dock-btn {
+    font-size: 9.5px;
+    padding: 6px 2px;
+    min-height: 46px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .show-all-mobile-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding: 4px 0 10px;
+  }
+
+  .show-all-mobile-btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 639px) {
+  .modal-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-card {
+    max-width: 100% !important;
+    border-radius: 16px 16px 0 0 !important;
+    max-height: 88dvh !important;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
