@@ -5,6 +5,28 @@
     var KEY = "tyr_gtag_consent";
     var banner = document.getElementById("cookie-consent-banner");
     var SEND_TO = "AW-18518856067/dUg4CNiWnKAdEIOjvf5E";
+  var UTM_KEY = "tyr_utm_attribution";
+  var UTM_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid"];
+  function captureUtm() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var data = {};
+      var found = false;
+      for (var i = 0; i < UTM_PARAMS.length; i++) {
+        var k = UTM_PARAMS[i];
+        var val = params.get(k);
+        if (val) { data[k] = val; found = true; }
+      }
+      if (found) window.sessionStorage.setItem(UTM_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function getUtm() {
+    try {
+      var raw = window.sessionStorage.getItem(UTM_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  captureUtm();
 
     function read() {
         try {
@@ -53,12 +75,17 @@
             }
         }
         try {
-            gtag("event", "conversion", {
-                send_to: SEND_TO,
-                value: 1.0,
-                currency: "USD",
-                event_callback: go,
-            });
+            var utm = getUtm();
+      var convParams = {
+        send_to: SEND_TO,
+        value: 1.0,
+        currency: "USD",
+        event_callback: go,
+      };
+      if (utm.utm_source) convParams.campaign_source = utm.utm_source;
+      if (utm.utm_medium) convParams.campaign_medium = utm.utm_medium;
+      if (utm.utm_campaign) convParams.campaign_name = utm.utm_campaign;
+      gtag("event", "conversion", convParams);
         } catch (err) {
             go();
         }
