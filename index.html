@@ -40,14 +40,24 @@
     "image": "https://tyrprotocol.pro/assets/logo-512.jpg",
     "telephone": "+1-659-666-9099",
     "email": "tyr@tyrprotocol.pro",
-    "contactPoint": {
+    "contactPoint": [
+      {
       "@type": "ContactPoint",
       "telephone": "+1-659-666-9099",
       "email": "tyr@tyrprotocol.pro",
       "contactType": "customer service",
       "availableLanguage": "English",
-      "description": "Async SMS/Text & Email primary intake (24h response window); voice calls by appointment only."
-    },
+      "description": "Primary Google Voice — Async SMS/Text & Email primary intake (24h response window); voice calls by appointment only."
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+1-659-257-8043",
+        "email": "tyr@tyrprotocol.pro",
+        "contactType": "customer service",
+        "availableLanguage": "English",
+        "description": "Secondary direct line"
+      }
+    ],
     "naics": "541512",
     "priceRange": "$65 - $545",
     "areaServed": [
@@ -278,7 +288,7 @@
     <!-- Desktop Footer & Statutory Compliance -->
     <footer class="app-footer">
         <div class="footer-inner footer-quiet">
-              <span>TYR Technical Consulting • tyr@tyrprotocol.pro • (659) 666-9099</span>
+              <span>TYR Technical Consulting • tyr@tyrprotocol.pro • Primary: (659) 666-9099 • Secondary: (659) 257-8043</span>
              <button type="button" id="footer-opsec-btn" class="footer-quiet-link" onclick="toggleLegalModal(true)">OPSEC &amp; Legal</button>
         </div>
     </footer>
@@ -307,7 +317,8 @@
       <div class="modal-actions">
         <a id="modal-email-btn" href="#" class="btn-primary">✉️ Dispatch Order Brief via Email</a>
         <a id="modal-sms-btn" href="#" class="btn-secondary">💬 Send Text / SMS Brief</a>
-        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text / SMS: (659) 666-9099 (24h Async • Voice By Appt)</a>
+        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Primary Text / SMS: (659) 666-9099 (24h Async • Voice By Appt)</a>
+        <a href="tel:+16592578043" class="btn-secondary btn-call">📞 Secondary Direct Line: (659) 257-8043</a>
       </div>
     </div>
   </div>
@@ -411,7 +422,8 @@
       </div>
       <div class="drawer-quick-actions" id="drawer-quick-actions">
         <button type="button" id="drawer-vcard-btn" class="icon-cta"><span>⬇ Save .vcf</span></button>
-      <a href="sms:+16596669099" class="icon-cta call-direct"><span>💬 Text (659) 666-9099</span></a>
+      <a href="sms:+16596669099" class="icon-cta call-direct"><span>💬 Primary: (659) 666-9099</span></a>
+          <a href="tel:+16592578043" class="icon-cta call-direct"><span>📞 Secondary: (659) 257-8043</span></a>
       </div>
       
       <div id="drawer-recent-container" class="drawer-recent-strip"></div>
