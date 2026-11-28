@@ -11,8 +11,10 @@
     ],
     "einDisplay": "EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Executed Engagement)",
     "geography": "100% Remote Digital Delivery & Northwest Alabama (Lamar County, AL | Marion County, AL | United States)",
-    "phone": "+1-659-257-8043",
-    "phoneDisplay": "(659) 257-8043",
+    "phone": "+1-659-666-9099",
+    "phoneDisplay": "(659) 666-9099",
+    "secondaryPhone": "+1-659-257-8043",
+    "secondaryPhoneDisplay": "(659) 257-8043",
     "email": "tyr@tyrprotocol.pro",
     "webUrl": "https://tyrprotocol.pro/",
     "githubUrl": "https://github.com/kalcola/tyrs-technical-consultation-",
@@ -652,7 +654,7 @@
         {
           "step": "Step 01",
           "title": "Select SKU & Dispatch Brief",
-          "desc": "Tap any service card or call (659) 257-8043. Transmit your project requirements via encrypted email or phone consultation. We verify exact scope and timeline within 2 business hours."
+          "desc": "Tap any service card or text (659) 666-9099 (or call secondary (659) 257-8043). Transmit your project requirements via encrypted email or phone consultation. We verify exact scope and timeline within 2 business hours."
         },
         {
           "step": "Step 02",
