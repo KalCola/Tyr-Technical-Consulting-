@@ -192,15 +192,46 @@
       position: absolute;
       inset: 0;
       border-radius: 16px;
-      background: radial-gradient(
-        circle 240px at var(--glint-x) var(--glint-y),
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(251, 191, 36, 0.06) 35%,
-        rgba(220, 38, 38, 0.05) 65%,
-        transparent 95%
-      );
+      background:
+        radial-gradient(
+          circle 260px at var(--glint-x) var(--glint-y),
+          rgba(255, 255, 255, 0.20) 0%,
+          rgba(251, 191, 36, 0.14) 34%,
+          rgba(220, 38, 38, 0.12) 64%,
+          transparent 94%
+        ),
+        linear-gradient(
+          115deg,
+          transparent 28%,
+          rgba(255, 255, 255, 0.11) 48%,
+          rgba(220, 38, 38, 0.09) 52%,
+          transparent 72%
+        );
+      background-size: 100% 100%, 220% 220%;
+      background-position: 0 0, var(--glint-x) var(--glint-y);
+      mix-blend-mode: screen;
       pointer-events: none;
-      z-index: 1;
+      z-index: 6;
+    }
+
+    .omni-face-back::after {
+      background:
+        radial-gradient(
+          circle 280px at var(--glint-back-x, 50%) var(--glint-y, 45%),
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(251, 191, 36, 0.18) 32%,
+          rgba(34, 211, 238, 0.14) 62%,
+          transparent 92%
+        ),
+        linear-gradient(
+          115deg,
+          transparent 28%,
+          rgba(255, 255, 255, 0.12) 48%,
+          rgba(251, 191, 36, 0.10) 52%,
+          transparent 72%
+        );
+      background-size: 100% 100%, 220% 220%;
+      background-position: 0 0, var(--glint-back-x, 50%) var(--glint-y, 45%);
     }
 
     .runic-top-bar {
@@ -959,6 +990,7 @@
         var gx = 50 + Math.sin((rotY * Math.PI) / 180) * 35;
         var gy = 45 - Math.sin((rotX * Math.PI) / 180) * 35;
         card3d.style.setProperty("--glint-x", Math.round(gx) + "%");
+        card3d.style.setProperty("--glint-back-x", Math.round(100 - gx) + "%");
         card3d.style.setProperty("--glint-y", Math.round(gy) + "%");
       }
 
