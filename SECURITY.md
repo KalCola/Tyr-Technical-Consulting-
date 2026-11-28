@@ -27,7 +27,7 @@ We take the security and integrity of our codebase seriously. If you identify a 
 
 1. **Do NOT open a public GitHub issue.**
 2. Email full technical details and reproduction steps directly to:
-   **colacal43@gmail.com**
+   **tyr@tyrprotocol.pro**
 3. Include:
    - Affected file, component, or endpoint
    - Step-by-step reproduction instructions or proof-of-concept
