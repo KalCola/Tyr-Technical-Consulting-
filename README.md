@@ -13,7 +13,7 @@
 - **Live Storefront**: [https://tyrprotocol.pro](https://tyrprotocol.pro)
 - **Email**: [tyr@tyrprotocol.pro](mailto:tyr@tyrprotocol.pro)
 - **Text / SMS**: `(659) 666-9099` *(24h async; voice by appointment)*
-- **NAICS Codes**: `541512` (Computer Systems Design Services) & `541611` (Administrative Management & General Management Consulting)
+- **NAICS Codes**: `541511` (Primary), `541512`, `541519`, `811210`
 
 ---
 
