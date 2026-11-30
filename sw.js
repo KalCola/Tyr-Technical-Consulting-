@@ -1,5 +1,5 @@
 // File: sw.js
-const CACHE_NAME = 'tyr-protocol-v4.24';
+const CACHE_NAME = 'tyr-protocol-v4.25';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const ASSETS_TO_CACHE = [
   './js/growth-kit.js',
   './js/deck.js',
   './js/app.js',
+  './js/analytics.js',
   './data/catalog.json',
   './assets/3d_card.html',
   './assets/apple-touch-icon.png',

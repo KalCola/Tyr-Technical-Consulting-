@@ -11,7 +11,27 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tyrprotocol.pro; font-src 'self' data:; connect-src 'self' https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com; form-action 'self' https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tyrprotocol.pro https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com; font-src 'self' data:; connect-src 'self' https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net; form-action 'self' https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com; object-src 'none'; base-uri 'self';">
+
+  <!-- Google Tag (Consent Mode v2 defaults to denied; updated by js/analytics.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var _savedConsent = null;
+    try { _savedConsent = window.localStorage.getItem('tyr_gtag_consent'); } catch (e) {}
+    var _defaultState = _savedConsent === 'granted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: _defaultState,
+      analytics_storage: _defaultState,
+      ad_user_data: _defaultState,
+      ad_personalization: _defaultState,
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-15V05RL7XF', { send_page_view: true });
+    gtag('config', 'AW-18518856067');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-15V05RL7XF"></script>
 
   <!-- OpenGraph & Social Rich Previews ($0 Organic Sharing) -->
   <meta property="og:type" content="website">
@@ -492,5 +512,6 @@
   <script src="./js/growth-kit.js?v=4.24"></script>
   <script src="./js/deck.js?v=4.24"></script>
   <script src="./js/app.js?v=4.24"></script>
+  <script src="./js/analytics.js?v=4.25"></script>
 </body>
 </html>
