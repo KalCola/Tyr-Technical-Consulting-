@@ -111,6 +111,23 @@
           ],
           "badge": "Digital Intake",
           "spec": "SVG QR / Formspree / Webhook"
+        },
+        {
+          "sku": "WEB-CARD-03", "tier": "personal", "serviceType": "web", "outcomeSummary": "Gives you an interactive 3D digital business card like the one on tyrprotocol.pro — your name, links, and QR code on a card people can flip, tap, and save. Add it to any website build or order it on its own. There is no set price: the cost depends on how much content and customization the card carries, so inquire first and you get a clear quote before any work starts.", "deliverables": ["Interactive 3D card with your details, links, and QR code", "Personal and business faces, or a layout matched to your content", "Full source files handed over to you — no monthly platform fee"],
+          "title": "Custom 3D Business Card",
+          "realm": "13. Ívaldi's Workshop",
+          "rune": "ᛟ",
+          "realmMeaning": "Ívaldi's Workshop • Interactive 3D Card Craft",
+          "price": "Inquire",
+          "hosting": "$0/Mo Static",
+          "turnaround": "Quoted After Inquiry",
+          "bullets": [
+            "Built like the live card on tyrprotocol.pro: flip between faces, with tap-to-text, tap-to-email, and save-contact actions.",
+            "Works as an add-on to a website build (Midgard, Skíðblaðnir, or Gullinbursti), or as a standalone card hosted free on GitHub Pages or Cloudflare Pages ($0/mo hosting).",
+            "Priced by inquiry only — the quote depends on the card's complexity and the content attached to it, and is agreed in plain terms before work begins."
+          ],
+          "badge": "Add-On or Standalone",
+          "spec": "HTML5 • 3D Card • QR"
         }
       ]
     },
