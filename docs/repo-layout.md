@@ -24,14 +24,13 @@
   - `js/stripe-checkout.js` — byte-identical to root as of 2026-12-02.
   - `assets/3d_card.html` — identical to root except two documented app media
     adaptations: the inline SVG emblem and the base64 logo.
-  - `js/deck.js` — single file in both places. The app copy is an older, drifted
-    version (132,501 B vs root 141,699 B) and still needs reconciliation. A split
-    of root `deck.js` was attempted on 2026-12-02 and aborted: 99% of the file is
-    one IIFE, so it cannot be split into independently loadable parts without
-    rewriting it.
-- `data/skus/*.json` are per-SKU files generated from `data/catalog.json`. Note:
-  the 16 legacy files predate the current catalog and carry older deck data —
-  flagged for the owner.
+  - `js/deck.js` — single file in both places; the app copy is byte-identical
+    to root as of 2026-12-02 (both 141,699 B). A split of root `deck.js` was
+    attempted on 2026-12-02 and aborted: 99% of the file is one IIFE, so it
+    cannot be split into independently loadable parts without rewriting it.
+- `data/skus/*.json` are per-SKU files generated from `data/catalog.json` — all
+  37 files, including the 16 legacy ones, which were regenerated on 2026-12-02
+  to match the live catalog.
 
 ## Archived / historical
 
