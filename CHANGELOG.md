@@ -12,6 +12,8 @@ Newest first, short bullets — the TL;DR of what changed in this repo.
 - Data: data/skus/ completed and regenerated from catalog.json — 37 of 37 SKUs
 - CI: pages-verify now guards the Pages deploy file list against drift
 - Docs: added docs/repo-layout.md (repo map) and this changelog; README SKU count corrected to 37
+- Restored the android/ WebView app (removed in error during cleanup) — tree verified byte-identical to its pre-deletion state; APK build green again
+- CI: Build Android APK workflow now skips docs-only changes
 
 ## Earlier
 
