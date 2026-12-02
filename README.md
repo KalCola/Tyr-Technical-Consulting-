@@ -76,3 +76,12 @@ cd Tyr-Technical-Consulting-
 - **Service Area**: Northwest Alabama & 100% Remote US
 - **License**: [Apache License 2.0](LICENSE)
 - **Security & Compliance**: [SECURITY.md](SECURITY.md) | [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
+
+---
+
+## Repository overview
+
+- **What this repo is:** the source for [tyrprotocol.pro](https://tyrprotocol.pro) (TYR Technical Consulting) plus its Android companion app.
+- **What ships:** the live website is the root-level plain HTML/CSS/JS, deployed to GitHub Pages by `.github/workflows/jekyll-gh-pages.yml` from an explicit file list. The Android app is `app/` plus the root Gradle files, built by the APK workflow (`.github/workflows/build-android-apk.yml`).
+- **Source of truth:** `data/catalog.json` is the canonical catalog. The app embeds mirrors of site files under `app/src/main/assets/` — those copies must be re-copied/reconciled whenever the root files change. `data/skus/*.json` are per-SKU files generated from `data/catalog.json`.
+- **Pointers:** `docs/repo-layout.md` has the full repo map and mirror rules; `CHANGELOG.md` has the recent-changes TL;DR.
