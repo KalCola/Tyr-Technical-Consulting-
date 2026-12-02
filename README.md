@@ -6,6 +6,8 @@
 
 **TYR Technical Consulting** (`CALEB TR HOLCOMB d/b/a TYR`, Northwest Alabama & 100% Remote US) delivers flat-rate static websites, domain/email protection, billing/expense audits, and ongoing retainers starting at **$65** with **24–72h** delivery and **$0/mo** platform lock-in.
 
+A React prototype of a future client-ops portal is archived under the tag `archive/react-prototype-v3.1` — see docs/archive-react-prototype.md.
+
 ---
 
 ## Live Links & Contact
@@ -22,7 +24,7 @@
 1. **Welcome & About Us Landing (`#welcome-landing`)**:
    - Plain-English storefront introduction detailing flat-rate deliverables, zero-lock-in ownership, and service coverage.
 2. **Dual-Filter Catalog**:
-   - Top tier bar (`Personal`, `Business`, `Monthly Ongoing`) paired with a static category bottom bar (`All`, `Web & Intake`, `Network & Security`, `Admin & Finance`), displaying **36 SKUs** sorted **$65–$545** low-to-high.
+   - Top tier bar (`Personal`, `Business`, `Monthly Ongoing`) paired with a static category bottom bar (`All`, `Web & Intake`, `Network & Security`, `Admin & Finance`), displaying **37 SKUs** sorted **$65–$545** low-to-high.
 3. **Streamlined Intake & Checkout**:
    - Direct **Quote & Schedule** intake or **Pay Now** via Stripe Hosted Checkout.
 4. **Consolidated OPSEC & Legal Vault**:
