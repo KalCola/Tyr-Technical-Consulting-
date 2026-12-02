@@ -358,6 +358,17 @@ metadata: { sku: svc.sku, realm: svc.realm || '' }
     paymentMethodLabel = 'Stripe Hosted Checkout (PCI-DSS v4.0 SAQ-A)'
   }) {
     const list = services && services.length ? services : [];
+    const inquireSvc = list.find((s) => /inquire/i.test(String(s?.price || '')));
+    if (inquireSvc) {
+      // Inquiry-priced services have no fixed amount: never build a checkout
+      // session, floor price, or fallback payment link for them.
+      return {
+        hostedCheckoutUrl: '',
+        inquireOnly: true,
+        message: `"${inquireSvc.title}" is priced by inquiry \u2014 no online payment is taken for this service. Please submit the intake form or text (659) 666-9099 for details and a quote.`,
+        record: { receiptNumber: 'INQUIRY-ONLY' }
+      };
+    }
     const clampedSplit = Math.min(100, Math.max(10, Math.round(Number(splitPercent) || 100)));
     const activeRef =
       String(referralCode || (window.TyrGrowth ? window.TyrGrowth.getActiveReferralCode() : '') || '')
