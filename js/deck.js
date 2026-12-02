@@ -901,7 +901,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
       </div>
 
       <div style="width:100%;max-width:720px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-        <button type="button" class="btn-secondary" onclick="navigateToPage(11)">🌐 Browse All 36 SKUs (${storefrontMode === 'business' ? 'Business Focus' : 'Personal Focus'})</button>
+        <button type="button" class="btn-secondary" onclick="navigateToPage(11)">🌐 Browse All 37 SKUs (${storefrontMode === 'business' ? 'Business Focus' : 'Personal Focus'})</button>
         <button type="button" class="btn-stripe" onclick="navigateToPage(22)">🚀 Run 60s Free Audit &amp; Print QR Flyers</button>
       </div>
     `;
@@ -1195,7 +1195,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           <h3 style="margin-bottom:8px;">Your Estimate Cart is Empty</h3>
           <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Browse the Nine Realms catalog and tap "+ Quote" on any service SKU, or run the 60s Quick Audit.</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn-primary" onclick="navigateToPage(11)">🌐 Browse All 36 SKUs</button>
+            <button class="btn-primary" onclick="navigateToPage(11)">🌐 Browse All 37 SKUs</button>
             <button class="btn-secondary" onclick="navigateToPage(22)">🚀 Run 60s Quick Audit</button>
           </div>
         </div>
@@ -1253,6 +1253,11 @@ card.style.setProperty('--card-sec', realmColors[1]);
   };
 
   window.openStripeCheckoutModal = function (services) {
+    const inquireSvc = (services || []).find((s) => /inquire/i.test(String(s.price || '')));
+    if (inquireSvc) {
+      alert(`"${inquireSvc.title}" is priced by inquiry \u2014 there is no online checkout for it. Please use "Select & Start Intake" (Quote & Schedule) or text (659) 666-9099, and you will get a clear quote before any work starts.`);
+      return;
+    }
     stripeModalServices = services && services.length ? services : [];
     selectedSplitId = 'FULL_100';
     const modal = document.getElementById('stripe-checkout-modal');
@@ -1354,6 +1359,11 @@ card.style.setProperty('--card-sec', realmColors[1]);
     });
 
     window.closeStripeCheckoutModal();
+
+    if (res.inquireOnly) {
+      alert(res.message || 'This service is priced by inquiry \u2014 please submit the intake form for a quote.');
+      return;
+    }
 
     if (res.hostedCheckoutUrl) {
       window.location.href = res.hostedCheckoutUrl;
