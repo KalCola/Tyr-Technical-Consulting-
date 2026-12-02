@@ -8,11 +8,11 @@
   'use strict';
 
   const DEFAULT_REMOTE_ENDPOINT =
-    'https://raw.githubusercontent.com/kalcola/tyrs-technical-consultation-/main/data/catalog.json';
+    'https://raw.githubusercontent.com/KalCola/Tyr-Technical-Consulting-/main/data/catalog.json';
   const LOCAL_DYNAMIC_ENDPOINT = './data/catalog.json';
 
   let catalogData = null;
-  let currentPage = 1;
+  let currentPage = 11;
   let activeCardIndex = 0;
   let touchStartX = 0;
   let touchStartY = 0;
@@ -25,6 +25,10 @@
   let cardQrMode = 'url';
   let allRealmsSearch = '';
   let allRealmsCategory = 'ALL';
+  let activeTier = localStorage.getItem('tyr_active_tier_v2') || 'all';
+  let activeServiceType = localStorage.getItem('tyr_active_type_v2') || 'all';
+  let showAllMobileCatalog = false;
+  window.toggleShowAllMobileCatalog = function () { showAllMobileCatalog = !showAllMobileCatalog; renderPage(11); };
   let stripeSubTab = 'RECEIPTS';
   let forensicsSubTab = 'HASHER';
   let growthSubTab = 'QUIZ';
@@ -43,11 +47,12 @@
   let stripeModalServices = [];
   let selectedSplitId = 'FULL_100';
 
-  const isMobileScreen = window.innerWidth <= 768 || navigator.maxTouchPoints > 0;
+  const isMobileScreen = window.innerWidth <= 859;
   const isAndroidAPK = navigator.userAgent.includes('TyrProtocolAndroidAPK');
   if (isMobileScreen || isAndroidAPK) {
     document.documentElement.setAttribute('data-device', 'mobile');
-  }
+  }  document.documentElement.setAttribute('data-storefront-mode', storefrontMode);
+  
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -84,78 +89,110 @@
   }
 
   const PAGE_DIRECTORY = [
-    { page: 0, title: 'P0: 🪪 Personal & Business 3D Card', group: 'Storefront Realms' },
-    { page: 1, title: 'P1: Web & Shield', group: 'Storefront Realms' },
-    { page: 2, title: 'P2: Contracts & Dossiers', group: 'Storefront Realms' },
-    { page: 3, title: 'P3: Budgets & Disputes', group: 'Storefront Realms' },
-    { page: 4, title: 'P4: Tactical Kits', group: 'Storefront Realms' },
-    { page: 7, title: 'P7: Remote Deliverables', group: 'Storefront Realms' },
-    { page: 11, title: 'P11: 🌐 All Realms Search', group: 'Storefront Realms' },
-    { page: 5, title: 'P5: Tech Retainers', group: 'Retainers & B2B' },
-    { page: 6, title: 'P6: Expense & Yggdrasil', group: 'Retainers & B2B' },
-    { page: 8, title: 'P8: 🏢 B2B Governance', group: 'Retainers & B2B' },
-    { page: 9, title: 'P9: 🔄 B2B Retainers', group: 'Retainers & B2B' },
-    { page: 12, title: 'P12: 🧮 Estimate Cart', group: 'Client Workflows & Stripe' },
-    { page: 13, title: 'P13: 📝 Client Intake', group: 'Client Workflows & Stripe' },
-    { page: 14, title: 'P14: 📋 Work Orders', group: 'Client Workflows & Stripe' },
-    { page: 17, title: 'P17: ✍️ Digital E-Sign', group: 'Client Workflows & Stripe' },
-    { page: 19, title: 'P19: 📅 Strategy Call', group: 'Client Workflows & Stripe' },
-    { page: 20, title: 'P20: 💳 Stripe & Receipts', group: 'Client Workflows & Stripe' },
-    { page: 10, title: 'P10: Bifröst Workflow', group: 'Field Forensics & Security' },
-    { page: 15, title: 'P15: 🎨 Image Forge', group: 'Field Forensics & Security' },
-    { page: 16, title: 'P16: 📡 Chat Relay', group: 'Field Forensics & Security' },
-    { page: 18, title: 'P18: 🛡️ Zero-Custody Vault', group: 'Field Forensics & Security' },
-    { page: 21, title: 'P21: 🔬 Field Forensics', group: 'Field Forensics & Security' },
-    { page: 22, title: 'P22: 🚀 Growth & Self-Audit', group: 'Client Workflows & Stripe' }
+    { page: 0, title: 'P0: 🪪 Personal & Business 3D Card', group: 'Storefront Realms', rune: 'ᛏ', color: '#dc2626' },
+    { page: 1, title: 'P1: Web & Shield', group: 'Storefront Realms', rune: 'ᛗ', color: '#dc2626' },
+    { page: 2, title: 'P2: Contracts & Dossiers', group: 'Storefront Realms', rune: 'ᚨ', color: '#0284c7' },
+    { page: 3, title: 'P3: Budgets & Disputes', group: 'Storefront Realms', rune: 'ᚠ', color: '#9333ea' },
+    { page: 4, title: 'P4: Tactical Kits', group: 'Storefront Realms', rune: 'ᚲ', color: '#e11d48' },
+    { page: 7, title: 'P7: Remote Deliverables', group: 'Storefront Realms', rune: 'ᛊ', color: '#d97706' },
+    { page: 11, title: 'P11: 🌐 All Realms Search', group: 'Storefront Realms', rune: 'ᛇ', color: '#d97706' },
+    { page: 5, title: 'P5: Tech Retainers', group: 'Retainers & B2B', rune: 'ᚷ', color: '#ea580c' },
+    { page: 6, title: 'P6: Expense & Yggdrasil', group: 'Retainers & B2B', rune: 'ᛇ', color: '#d97706' },
+    { page: 8, title: 'P8: 🏢 B2B Governance', group: 'Retainers & B2B', rune: 'ᛉ', color: '#d97706' },
+    { page: 9, title: 'P9: 🔄 B2B Retainers', group: 'Retainers & B2B', rune: 'ᛟ', color: '#0d9488' },
+    { page: 12, title: 'P12: 🧮 Estimate Cart', group: 'Client Workflows & Stripe', rune: 'ᚠ', color: '#fbbf24' },
+    { page: 13, title: 'P13: 📝 Client Intake', group: 'Client Workflows & Stripe', rune: 'ᚱ', color: '#059669' },
+    { page: 14, title: 'P14: 📋 Work Orders', group: 'Client Workflows & Stripe', rune: 'ᚷ', color: '#ea580c' },
+    { page: 17, title: 'P17: ✍️ Digital E-Sign', group: 'Client Workflows & Stripe', rune: 'ᛏ', color: '#dc2626' },
+    { page: 19, title: 'P19: 📅 Strategy Call', group: 'Client Workflows & Stripe', rune: 'ᚦ', color: '#4f46e5' },
+    { page: 20, title: 'P20: 💳 Stripe & Receipts', group: 'Client Workflows & Stripe', rune: 'ᚠ', color: '#635bff' },
+    { page: 22, title: 'P22: 🚀 Growth & Self-Audit', group: 'Client Workflows & Stripe', rune: 'ᚱ', color: '#10b981' },
+    { page: 10, title: 'P10: Bifröst Workflow', group: 'Field Forensics & Security', rune: 'ᛇ', color: '#d97706' },
+    { page: 15, title: 'P15: 🎨 Image Forge', group: 'Field Forensics & Security', rune: 'ᚲ', color: '#e11d48' },
+    { page: 16, title: 'P16: 📡 Chat Relay', group: 'Field Forensics & Security', rune: 'ᚨ', color: '#0284c7' },
+    { page: 18, title: 'P18: 🛡️ Zero-Custody Vault', group: 'Field Forensics & Security', rune: 'ᛟ', color: '#0d9488' },
+    { page: 21, title: 'P21: 🔬 Field Forensics', group: 'Field Forensics & Security', rune: 'ᛉ', color: '#38bdf8' }
   ];
 
   function updateModeSwitcherUi() {
-    const pBtn = document.getElementById('mode-btn-personal');
-    const bBtn = document.getElementById('mode-btn-business');
-    if (pBtn) pBtn.className = `mode-switch-pill ${storefrontMode === 'personal' ? 'active-personal' : ''}`;
-    if (bBtn) bBtn.className = `mode-switch-pill ${storefrontMode === 'business' ? 'active-business' : ''}`;
+    document.querySelectorAll('[data-tier]').forEach(btn => {
+      const tier = btn.dataset.tier;
+      const isActive = activeTier === tier;
+      btn.classList.toggle('active', isActive);
+      btn.classList.toggle('active-personal', isActive && tier === 'personal');
+      btn.classList.toggle('active-business', isActive && tier === 'business');
+      btn.classList.toggle('active-monthly', isActive && tier === 'monthly');
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-service-type]').forEach(btn => {
+      const sType = btn.dataset.serviceType;
+      const isActive = activeServiceType === sType;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
   }
 
-  window.setStorefrontMode = function (mode) {
-    storefrontMode = mode === 'business' ? 'business' : 'personal';
-    localStorage.setItem('tyr_storefront_mode_v1', storefrontMode);
-    updateModeSwitcherUi();
-    if (currentPage === 0) {
-      const cardEl = document.getElementById('omni-embed-3d');
-      if (cardEl) {
-        cardEl.dataset.ry = storefrontMode === 'business' ? '180' : '0';
-        cardEl.dataset.rx = '3';
-        cardEl.style.transform = `rotateX(3deg) rotateY(${cardEl.dataset.ry}deg)`;
-        return;
+  window.toggleTierFilter = function (tier) {
+    if (!['personal', 'business', 'monthly'].includes(tier)) return;
+    activeTier = activeTier === tier ? 'all' : tier;
+    localStorage.setItem('tyr_active_tier_v2', activeTier);
+    if (activeTier === 'personal' || activeTier === 'business') {
+      storefrontMode = activeTier;
+      localStorage.setItem('tyr_storefront_mode_v2', storefrontMode);
+      const brandLogo = document.getElementById('header-brand-logo');
+      if (brandLogo) {
+        brandLogo.src = storefrontMode === 'personal' ? './assets/patron-triad-emblem.svg' : './assets/logo-240.webp';
       }
     }
-    renderPage(currentPage);
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.setServiceTypeFilter = function (serviceType) {
+    if (!['all', 'web', 'network', 'admin'].includes(serviceType)) return;
+    activeServiceType = serviceType;
+    localStorage.setItem('tyr_active_type_v2', activeServiceType);
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.resetTierFilter = function () {
+    activeTier = 'all';
+    localStorage.setItem('tyr_active_tier_v2', 'all');
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.resetServiceTypeFilter = function () {
+    activeServiceType = 'all';
+    localStorage.setItem('tyr_active_type_v2', 'all');
+    currentPage = 11;
+    renderPage(11);
+  };
+
+  window.setStorefrontMode = function (mode)  
+  {
+    if (currentPage === 0) {
+      storefrontMode = mode === 'business' ? 'business' : 'personal';
+      localStorage.setItem('tyr_storefront_mode_v1', storefrontMode);
+      document.documentElement.setAttribute('data-storefront-mode', storefrontMode);
+      const brandLogo = document.getElementById('header-brand-logo');
+      if (brandLogo) brandLogo.src = storefrontMode === 'personal' ? './assets/patron-triad-emblem.svg' : './assets/logo-240.webp';
+      const cardEl = document.getElementById('omni-embed-3d');
+      if (cardEl) {
+        const ry = storefrontMode === 'business' ? '180' : '0';
+        const rx = '3';
+        cardEl.dataset.ry = ry;
+        cardEl.dataset.rx = rx;
+        cardEl.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+      return;
+    }
+    window.toggleTierFilter(mode === 'business' ? 'business' : 'personal');
   };
 
   function updateDockAndCompactUi() {
-    const cart = window.TyrStripe.getCart();
-    const badge = document.getElementById('dock-cart-badge');
-    if (badge) {
-      if (cart.length > 0) {
-        badge.textContent = String(cart.length);
-        badge.style.display = 'inline-block';
-      } else {
-        badge.style.display = 'none';
-      }
-    }
-
-    const compactBtn = document.getElementById('compact-mode-toggle');
-    if (compactBtn) {
-      compactBtn.classList.toggle('active', compactMode);
-      compactBtn.textContent = compactMode ? '▤ Compact: ON' : '▤ Compact: OFF';
-    }
-
     updateModeSwitcherUi();
-    document.getElementById('dock-btn-card')?.classList.toggle('active', currentPage === 0);
-    document.getElementById('dock-btn-catalog')?.classList.toggle('active', currentPage >= 1 && currentPage <= 11);
-    document.getElementById('dock-btn-quotes')?.classList.toggle('active', currentPage === 12);
-    document.getElementById('dock-btn-stripe')?.classList.toggle('active', currentPage === 20);
-    document.getElementById('dock-btn-forensics')?.classList.toggle('active', currentPage === 21);
   }
 
   window.toggleCompactMode = function () {
@@ -180,12 +217,12 @@
     renderPage(currentPage);
   };
 
-  async function loadCatalog(overrideUrl = null) {
+  function isTrustedCatalogUrl(url) { if (!url || typeof url !== 'string') return false; try { const p = new URL(url, window.location.href); return p.origin === window.location.origin || (p.protocol === 'https:' && p.origin === 'https://raw.githubusercontent.com' && p.pathname.startsWith('/KalCola/Tyr-Technical-Consulting-/')); } catch (_) { return false; } } async function loadCatalog(overrideUrl = null) {
     const urlParams = new URLSearchParams(window.location.search);
     const paramUrl = urlParams.get('catalog_url') || urlParams.get('endpoint');
     const storedUrl = localStorage.getItem('tyr_catalog_endpoint');
 
-    const targetUrl = overrideUrl || paramUrl || storedUrl || LOCAL_DYNAMIC_ENDPOINT;
+    const candidateUrl = overrideUrl || paramUrl || storedUrl; const targetUrl = (candidateUrl && isTrustedCatalogUrl(candidateUrl)) ? candidateUrl : LOCAL_DYNAMIC_ENDPOINT;
     let fetched = false;
 
     async function tryFetch(url) {
@@ -290,10 +327,22 @@
 
     renderPage(currentPage);
   }
-
+function isDebugEnabled() {
+  try {
+    return new URLSearchParams(window.location.search).get('debug') === '1';
+    } catch (_) {
+    return false;
+  }
+}
+  
   function updateCatalogSourceBadge() {
     const badge = document.getElementById('catalog-source-badge');
     if (!badge) return;
+    if (!isDebugEnabled()) {
+      badge.hidden = true;
+      return;
+    }
+    badge.hidden = false;
     if (currentSourceType === 'remote') {
       badge.innerHTML = '🟢 Remote JSON';
       badge.className = 'catalog-source-badge badge-remote';
@@ -313,12 +362,8 @@
   }
 
   window.openCatalogSyncModal = function () {
-    const modal = document.getElementById('catalog-sync-modal');
-    if (modal) {
-      const input = document.getElementById('custom-endpoint-input');
-      if (input) input.value = currentSourceUrl || DEFAULT_REMOTE_ENDPOINT;
-      modal.style.display = 'flex';
-    }
+    window.toggleLegalModal?.(true);
+    window.switchVaultTab?.('internal');
   };
 
   window.closeCatalogSyncModal = function () {
@@ -345,11 +390,22 @@
     window.closeCatalogSyncModal();
   };
 
-  window.openCategoryDrawer = function () {
+  let lastDrawerTrigger = null;
+
+  function setDrawerAriaExpanded(expanded) {
+    const headerToggle = document.getElementById('header-drawer-toggle');
+    if (headerToggle) headerToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    const dockToggle = document.getElementById('dock-btn-drawer');
+    if (dockToggle) dockToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  }
+
+  window.openCategoryDrawer = function (triggerEl) {
     const modal = document.getElementById('category-drawer-modal');
     const recentEl = document.getElementById('drawer-recent-container');
     const groupsEl = document.getElementById('drawer-groups-container');
     if (!modal || !recentEl || !groupsEl) return;
+
+    lastDrawerTrigger = triggerEl || document.getElementById('header-drawer-toggle') || document.activeElement;
 
     const recents = getRecentTabs();
     recentEl.innerHTML =
@@ -358,27 +414,22 @@
         .map((pg) => {
           const entry = PAGE_DIRECTORY.find((d) => d.page === pg);
           if (!entry) return '';
-          return `<button class="filter-pill ${pg === currentPage ? 'active' : ''}" onclick="window.navigateFromDrawer(${pg})">${escapeHtml(entry.title)}</button>`;
+          return `<button type="button" class="filter-pill ${pg === currentPage ? 'active' : ''}" data-drawer-page="${pg}">${escapeHtml(entry.rune || '')} ${escapeHtml(entry.title)}</button>`;
         })
         .join('');
 
-    const groups = [
-      'Storefront Realms',
-      'Retainers & B2B',
-      'Client Workflows & Stripe',
-      'Field Forensics & Security'
-    ];
+    const groups = ['Storefront Realms', 'Retainers & B2B', 'Client Workflows & Stripe', 'Field Forensics & Security'];
     groupsEl.innerHTML = groups
-      .map((g) => {
-        const items = PAGE_DIRECTORY.filter((d) => d.group === g);
+      .map((grp) => {
+        const items = PAGE_DIRECTORY.filter((d) => d.group === grp);
         return `
           <div class="drawer-group">
-            <div class="drawer-group-title">${escapeHtml(g)}</div>
+            <div class="drawer-group-title">${escapeHtml(grp)}</div>
             <div class="drawer-grid">
               ${items
                 .map(
                   (d) =>
-                    `<button class="drawer-item-btn ${d.page === currentPage ? 'active' : ''}" onclick="window.navigateFromDrawer(${d.page})">${escapeHtml(d.title)}</button>`
+                    `<button type="button" class="drawer-item-btn ${d.page === currentPage ? 'active' : ''}" data-drawer-page="${d.page}" style="--drawer-realm-color:${escapeHtml(d.color || '#dc2626')};"><span class="drawer-item-rune">${escapeHtml(d.rune || 'ᛏ')}</span><span>${escapeHtml(d.title)}</span></button>`
                 )
                 .join('')}
             </div>
@@ -387,12 +438,35 @@
       })
       .join('');
 
+    modal.querySelectorAll('[data-drawer-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pg = parseInt(btn.getAttribute('data-drawer-page'), 10);
+        if (!Number.isNaN(pg)) window.navigateFromDrawer(pg);
+      });
+    });
+
     modal.style.display = 'flex';
+    setDrawerAriaExpanded(true);
+    const closeBtn = document.getElementById('drawer-close-btn');
+    if (closeBtn && typeof closeBtn.focus === 'function') {
+      closeBtn.focus();
+    }
   };
 
   window.closeCategoryDrawer = function () {
     const modal = document.getElementById('category-drawer-modal');
+    const wasOpen = modal && modal.style.display === 'flex';
     if (modal) modal.style.display = 'none';
+    setDrawerAriaExpanded(false);
+    if (wasOpen) {
+      const target = (lastDrawerTrigger && document.contains(lastDrawerTrigger))
+        ? lastDrawerTrigger
+        : document.getElementById('header-drawer-toggle');
+      if (target && typeof target.focus === 'function') {
+        target.focus();
+      }
+      lastDrawerTrigger = null;
+    }
   };
 
   window.navigateFromDrawer = function (pg) {
@@ -443,70 +517,45 @@
         : '<span class="mode-tier-badge tier-personal">👤 Personal / Solo</span>';
 
       const card = document.createElement('article');
-      card.className = `card ${index === activeCardIndex ? 'mobile-active' : ''} ${compactMode ? 'compact-mode' : ''} ${modeClass}`;
+      card.className = 'card mobile-active';
       if (highlightedSku && svc.sku === highlightedSku) {
         card.style.borderColor = '#fbbf24';
         card.style.boxShadow = '0 0 24px rgba(251, 191, 36, 0.25)';
       }
       card.setAttribute('data-sku', svc.sku);
+const realmThemeMap = { '01': ['#dc2626', '#f87171'], '02': ['#d97706', '#fbbf24'], '03': ['#059669', '#34d399'], '04': ['#0284c7', '#38bdf8'], '05': ['#ea580c', '#fb923c'], '06': ['#e11d48', '#fb7185'], '07': ['#9333ea', '#c084fc'], '08': ['#0d9488', '#2dd4bf'], '09': ['#4f46e5', '#818cf8'], '10': ['#d97706', '#fde047'], '11': ['#d97706', '#fbbf24'], '12': ['#c2410c', '#fb923c'], '13': ['#0891b2', '#22d3ee'], '14': ['#7c3aed', '#a78bfa'] };
+const realmMatch = String(svc.realm || '').match(/^(\d{2})\b/);
+const realmNum = realmMatch ? realmMatch[1] : '01';
+const realmColors = realmThemeMap[realmNum] || realmThemeMap['01'];
+card.setAttribute('data-realm', realmNum);
+    card.setAttribute('data-tier', svc.tier || '');
+    card.setAttribute('data-service-type', svc.serviceType || '');
+card.style.setProperty('--card-pri', realmColors[0]);
+card.style.setProperty('--card-sec', realmColors[1]);
 
-      const bulletsHtml = (svc.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('');
-      const compactBtnHtml = compactMode
-        ? `<button type="button" class="btn-secondary" style="padding:4px 8px;font-size:10px;" onclick="this.closest('.card').classList.toggle('expanded'); this.textContent = this.closest('.card').classList.contains('expanded') ? 'Hide ▴' : 'Details ▾';">Details ▾</button>`
-        : '';
+      const bulletsHtml = (svc.deliverables || svc.bullets || []).slice(0, 3).map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+    const outcomeHtml = svc.outcomeSummary ? `<p class="card-outcome">${escapeHtml(svc.outcomeSummary)}</p>` : '';
 
-      card.innerHTML = `
-        <div class="card-top">
-          <div class="card-top-left">
-            <span class="rune-pill">${escapeHtml(svc.rune)}</span>
-            <span class="code-tag">${escapeHtml(svc.sku)}</span>
-            <span class="realm-meaning">${escapeHtml(svc.realm)}</span>
-            ${tierBadge}
-          </div>
-          <div class="price-box">
-            <div class="price-val">${escapeHtml(svc.price)}</div>
-          </div>
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-top-left">
+          <span class="rune-pill">${escapeHtml(svc.rune)}</span>
+          <span class="realm-meaning">${escapeHtml(svc.realm)}</span>
         </div>
-        <div class="card-top-titles">
-          <h3>${escapeHtml(svc.title)}</h3>
+        <div class="price-box">
+          <div class="price-val">${escapeHtml(svc.price)}</div>
+          <div class="turnaround-val">${escapeHtml(svc.turnaround)}</div>
         </div>
-        <div class="attr-strip">
-          <div class="attr-item">
-            <span class="attr-label">Realm</span>
-            <span class="attr-value">${escapeHtml(svc.realmMeaning)}</span>
-          </div>
-          <div class="attr-item">
-            <span class="attr-label">Hosting/Tier</span>
-            <span class="attr-value">${escapeHtml(svc.hosting)}</span>
-          </div>
-          <div class="attr-item">
-            <span class="attr-label">Turnaround</span>
-            <span class="attr-value">${escapeHtml(svc.turnaround)}</span>
-          </div>
-        </div>
-        <ul class="card-bullets">${bulletsHtml}</ul>
-        <div class="card-footer" style="flex-wrap:wrap;gap:6px;">
-          <div class="badge-group">
-            <span class="badge">${escapeHtml(svc.badge)}</span>
-            <span class="spec-tag">${escapeHtml(svc.spec)}</span>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            ${compactBtnHtml}
-            <button type="button" class="btn-secondary" style="padding:6px 8px;font-size:11px;" onclick="window.shareServiceSku('${escapeHtml(svc.sku)}')" title="Share SKU Deep-Link &amp; Pitch">
-              ↗ Share
-            </button>
-            <button type="button" class="btn-secondary" style="padding:6px 9px;font-size:11px;" onclick="window.toggleCartSku('${escapeHtml(svc.sku)}')">
-              ${inCart ? '✓ In Quote' : '+ Quote'}
-            </button>
-            <button type="button" class="btn-stripe" onclick="window.openStripeForSku('${escapeHtml(svc.sku)}')">
-              💳 Stripe Pay
-            </button>
-            <button type="button" class="btn-primary order-trigger" data-sku="${escapeHtml(svc.sku)}" style="padding:6px 10px;font-size:11px;">
-              Intake
-            </button>
-          </div>
-        </div>
-      `;
+      </div>
+      <div class="card-top-titles">
+        <h3>${escapeHtml(svc.title)}</h3>
+      </div>
+      ${outcomeHtml}
+      <ul class="card-bullets">${bulletsHtml}</ul>
+      <div class="card-footer">
+        <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Select &amp; Start Intake</button>
+      </div>
+    `;
       deckGrid.appendChild(card);
     });
 
@@ -519,7 +568,11 @@
 
   function renderPage(pageNumber) {
     if (!catalogData) return;
-
+    const activePageObj = catalogData.pages?.find((p) => p.page === pageNumber);
+    const firstRealm = activePageObj?.services?.[0]?.realm;
+    const realmMatch = String(firstRealm || '').match(/^(\d{2})\b/);
+    const activeRealm = realmMatch ? realmMatch[1] : (pageNumber === 10 || pageNumber === 11 ? '10' : '01');
+    document.documentElement.setAttribute('data-active-realm', activeRealm);
     document.querySelectorAll('.step-tab[data-page]').forEach((tab) => {
       const p = parseInt(tab.getAttribute('data-page'), 10);
       tab.classList.toggle('active', p === pageNumber);
@@ -559,8 +612,8 @@
       return;
     }
     if (pageNumber === 11) {
-      if (pageHeaderTitle) pageHeaderTitle.textContent = '🌐 All Realms Catalog (31 SKUs)';
-      if (pageHeaderSub) pageHeaderSub.textContent = 'Search all technical, remote, B2B governance, and monthly retainer SKUs.';
+      if (pageHeaderTitle) pageHeaderTitle.textContent = 'Service Catalog';
+      if (pageHeaderSub) pageHeaderSub.textContent = 'Select a tier above and narrow by service type below.';
       renderAllRealmsPage(deckGrid);
       return;
     }
@@ -763,7 +816,7 @@
             <div class="omni-embed-grid">
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <div style="display:flex;align-items:center;gap:12px;">
-                  <div style="width:58px;height:58px;border-radius:10px;border:1.5px solid #dc2626;background:#090a0f;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fbbf24;font-weight:800;flex-shrink:0;box-shadow:0 0 16px rgba(220,38,38,0.32);">ᛏ</div>
+                  <img src="./assets/patron-triad-emblem.svg" alt="Patron Triad Neon Bind-Rune Emblem" style="width:58px;height:58px;border-radius:10px;border:1.5px solid #fde047;background:#090a0f;object-fit:cover;flex-shrink:0;box-shadow:0 0 16px rgba(236,72,153,0.42);">
                   <div>
                     <h3 style="margin:0;font-size:17px;color:#fff;">CALEB TR HOLCOMB</h3>
                     <div style="font-size:12px;font-weight:700;color:#fbbf24;">Principal Systems Engineer &amp; Developer</div>
@@ -790,7 +843,7 @@
                 <button type="button" class="btn-primary" style="font-size:11px;padding:6px 10px;background:#059669;" onclick="window.TyrGrowth && window.TyrGrowth.downloadVCard()">⬇ Save .vcf</button>
                 <button type="button" class="btn-secondary" style="font-size:11px;padding:6px 10px;" onclick="window.shareEmbeddedCard()">🔗 Share</button>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="https://github.com/kalcola" target="_blank" rel="noopener noreferrer">⌘ GitHub</a>
-                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="tel:+16592578043">📞 (659) 257-8043</a>
+                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="sms:+16596669099">💬 Text (659) 666-9099</a>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="mailto:colacal43@gmail.com">✉ Personal</a>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="mailto:tyr@tyrprotocol.pro">✉ Work</a>
               </div>
@@ -811,7 +864,7 @@
             <div class="omni-embed-grid">
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <div style="display:flex;align-items:center;gap:12px;">
-                  <img src="./assets/logo-512.jpg" alt="TYR Technical Consulting Shield" style="width:58px;height:58px;border-radius:10px;border:1.5px solid #fbbf24;object-fit:cover;flex-shrink:0;box-shadow:0 0 16px rgba(251,191,36,0.3);">
+                  <img src="./assets/logo-240.webp" alt="TYR Technical Consulting Shield" style="width:58px;height:58px;border-radius:10px;border:1.5px solid #fbbf24;object-fit:cover;flex-shrink:0;box-shadow:0 0 16px rgba(251,191,36,0.3);">
                   <div>
                     <h3 style="margin:0;font-size:17px;color:#fff;">TYR TECHNICAL CONSULTING</h3>
                     <div style="font-size:12px;font-weight:700;color:#34d399;">CALEB TR HOLCOMB d/b/a TYR • Verified Practice</div>
@@ -836,7 +889,7 @@
             <div class="card-footer" style="flex-wrap:wrap;gap:6px;padding-top:10px;">
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-primary" style="font-size:11px;padding:6px 10px;background:#059669;" onclick="window.TyrGrowth && window.TyrGrowth.downloadVCard()">⬇ Save .vcf</button>
-                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;border-color:#fbbf24;color:#fde68a;" href="sms:+16592578043?body=Hi%20Caleb%20(TYR%20Technical%20Consulting)%2C%20here%20is%20my%20contact%20info%3A%20">📲 Send Info</a>
+                <a class="btn-secondary" style="font-size:11px;padding:6px 9px;border-color:#fbbf24;color:#fde68a;" href="sms:+16596669099?body=Hi%20Caleb%20(TYR%20Technical%20Consulting)%2C%20here%20is%20my%20contact%20info%3A%20">📲 Send Info</a>
                 <button type="button" class="btn-primary" style="font-size:11px;padding:6px 10px;" onclick="navigateToPage(8)">🏢 B2B Suite</button>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="https://www.linkedin.com/company/tyrs-technical-consulting" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
                 <a class="btn-secondary" style="font-size:11px;padding:6px 9px;" href="mailto:tyr@tyrprotocol.pro">✉ Work</a>
@@ -848,7 +901,7 @@
       </div>
 
       <div style="width:100%;max-width:720px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-        <button type="button" class="btn-secondary" onclick="navigateToPage(11)">🌐 Browse All 31 SKUs (${storefrontMode === 'business' ? 'Business Focus' : 'Personal Focus'})</button>
+        <button type="button" class="btn-secondary" onclick="navigateToPage(11)">🌐 Browse All 37 SKUs (${storefrontMode === 'business' ? 'Business Focus' : 'Personal Focus'})</button>
         <button type="button" class="btn-stripe" onclick="navigateToPage(22)">🚀 Run 60s Free Audit &amp; Print QR Flyers</button>
       </div>
     `;
@@ -862,6 +915,7 @@
     const cardEl = document.getElementById('omni-embed-3d');
     if (!persp || !cardEl || persp.dataset.dragBound === '1') return;
     persp.dataset.dragBound = '1';
+    persp.style.touchAction = 'none';
 
     let dragging = false;
     let sx = 0;
@@ -872,7 +926,7 @@
     const applyTransform = (rx, ry) => {
       cardEl.dataset.rx = String(rx);
       cardEl.dataset.ry = String(ry);
-      cardEl.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      cardEl.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`; const gx = Math.max(10, Math.min(90, 50 + (ry % 360) * 0.45)); const gy = Math.max(10, Math.min(90, 35 - rx * 0.9)); const ang = (135 + ry * 1.4 - rx * 1.2).toFixed(1); cardEl.style.setProperty('--glint-x', `${gx.toFixed(1)}%`); cardEl.style.setProperty('--glint-y', `${gy.toFixed(1)}%`); cardEl.style.setProperty('--sheen-angle', `${ang}deg`);
     };
 
     const isInteractive = (t) => Boolean(t && t.closest && t.closest('a, button'));
@@ -887,7 +941,8 @@
       persp.classList.add('dragging');
       cardEl.classList.add('no-transition');
     });
-
+  persp.addEventListener('mousemove', (e) => { if (dragging) return; const rect = persp.getBoundingClientRect(); if (!rect.width || !rect.height) return; const px = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100)); const py = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100)); cardEl.style.setProperty('--glint-x', `${px.toFixed(1)}%`); cardEl.style.setProperty('--glint-y', `${py.toFixed(1)}%`); });
+    
     window.addEventListener('mousemove', (e) => {
       if (!dragging) return;
       const ry = sry + (e.clientX - sx) * 0.5;
@@ -902,6 +957,36 @@
       cardEl.classList.remove('no-transition');
     });
 
+    persp.addEventListener('touchstart', (e) => {
+      if (isInteractive(e.target) || !e.touches || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      dragging = true;
+      sx = touch.clientX;
+      sy = touch.clientY;
+      srx = parseFloat(cardEl.dataset.rx || '3');
+      sry = parseFloat(cardEl.dataset.ry || '0');
+      persp.classList.add('dragging');
+      cardEl.classList.add('no-transition');
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!dragging || !e.touches || e.touches.length !== 1) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+      const ry = sry + (touch.clientX - sx) * 0.5;
+      const rx = Math.max(-55, Math.min(55, srx - (touch.clientY - sy) * 0.4));
+      applyTransform(rx, ry);
+    }, { passive: false });
+
+    const endTouchDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      persp.classList.remove('dragging');
+      cardEl.classList.remove('no-transition');
+    };
+    window.addEventListener('touchend', endTouchDrag);
+    window.addEventListener('touchcancel', endTouchDrag);
+
     persp.addEventListener('dblclick', (e) => {
       if (!isInteractive(e.target)) window.flipEmbeddedCard();
     });
@@ -912,13 +997,35 @@
   };
 
   window.selectEmbeddedTriad = function (key) {
+    const prev = document.getElementById('omni-embed-3d');
+    const prevRx = prev ? prev.dataset.rx : null;
+    const prevRy = prev ? prev.dataset.ry : null;
     cardTriadKey = key;
     renderPage(0);
+    const next = document.getElementById('omni-embed-3d');
+    if (next && prevRx !== null && prevRy !== null) {
+      next.classList.add('no-transition');
+      next.dataset.rx = prevRx;
+      next.dataset.ry = prevRy;
+      next.style.transform = `rotateX(${parseFloat(prevRx).toFixed(1)}deg) rotateY(${parseFloat(prevRy).toFixed(1)}deg)`;
+      requestAnimationFrame(() => next.classList.remove('no-transition'));
+    }
   };
 
   window.toggleEmbeddedCardQr = function () {
+    const prev = document.getElementById('omni-embed-3d');
+    const prevRx = prev ? prev.dataset.rx : null;
+    const prevRy = prev ? prev.dataset.ry : null;
     cardQrMode = cardQrMode === 'url' ? 'vcard' : 'url';
     renderPage(0);
+    const next = document.getElementById('omni-embed-3d');
+    if (next && prevRx !== null && prevRy !== null) {
+      next.classList.add('no-transition');
+      next.dataset.rx = prevRx;
+      next.dataset.ry = prevRy;
+      next.style.transform = `rotateX(${parseFloat(prevRx).toFixed(1)}deg) rotateY(${parseFloat(prevRy).toFixed(1)}deg)`;
+      requestAnimationFrame(() => next.classList.remove('no-transition'));
+    }
   };
 
   window.shareEmbeddedCard = async function () {
@@ -964,84 +1071,88 @@
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button onclick="openClientIntakeModal()" class="btn-primary">📝 Launch Client Intake</button>
         <button onclick="navigateToPage(20)" class="btn-stripe">💳 Open Stripe &amp; Receipts</button>
-        <a href="tel:+16592578043" class="btn-primary btn-call">Direct Call (659) 257-8043</a>
+        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text (659) 666-9099 (24h Async • Voice By Appt)</a>
       </div>
     `;
     container.appendChild(zeroBox);
   }
 
   function renderAllRealmsPage(container) {
-    const modeBanner = document.createElement('div');
-    modeBanner.className = `mode-banner-bar ${storefrontMode === 'business' ? 'mode-business' : ''}`;
-    modeBanner.innerHTML = `
-      <div>
-        <strong style="color:#fff;">${storefrontMode === 'business' ? '🏢 Business / B2B Focus Active' : '👤 Personal & Solo Operator Focus Active'}</strong>
-        <span style="margin-left:6px;font-size:11px;">${storefrontMode === 'business' ? 'Highlighting B2B governance, MSA suites & monthly retainers.' : 'Highlighting rapid one-time builds, DNS/email armor & personal expense audits.'}</span>
-      </div>
-      <button type="button" class="btn-secondary" style="font-size:11px;padding:5px 10px;" onclick="window.setStorefrontMode('${storefrontMode === 'business' ? 'personal' : 'business'}')">
-        Switch to ${storefrontMode === 'business' ? '👤 Personal' : '🏢 Business'}
-      </button>
-    `;
-    container.appendChild(modeBanner);
-
-    const filterPanel = document.createElement('div');
-    filterPanel.className = 'search-filter-panel';
-    const categories = [
-      ['ALL', 'All (31)'],
-      ['REMOTE', '⚡ Remote (P7)'],
-      ['B2B', '🏢 B2B & Retainers (P8-9)'],
-      ['TECH', '🌐 Web & Shield'],
-      ['LEGAL', '⚖️ Contracts & Admin'],
-      ['FINANCE', '💰 Finance & Dispute'],
-      ['CARE', '🛡️ Care Plans (P4-6)']
-    ];
-
-    filterPanel.innerHTML = `
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <input type="search" id="all-realms-search-input" value="${escapeHtml(allRealmsSearch)}" placeholder="Search all 31 SKUs, realms, deliverables, or tags..." oninput="window.setAllRealmsSearch(this.value)" style="flex:1;min-width:220px;padding:9px 12px;border-radius:var(--radius-sm);background:var(--bg-attr);border:1px solid var(--border-subtle);color:#fff;font-size:13px;">
-        <button class="compact-toggle-pill ${compactMode ? 'active' : ''}" onclick="toggleCompactMode()">${compactMode ? '▤ Compact: ON' : '▤ Compact: OFF'}</button>
-      </div>
-      <div class="filter-pills-row">
-        ${categories
-          .map(
-            ([id, label]) =>
-              `<button class="filter-pill ${allRealmsCategory === id ? 'active' : ''}" onclick="window.setAllRealmsCategory('${id}')">${escapeHtml(label)}</button>`
-          )
-          .join('')}
-      </div>
-    `;
-    container.appendChild(filterPanel);
-
     const all = getAllServices();
-    const q = allRealmsSearch.trim().toLowerCase();
-    const filtered = all.filter((s) => {
-      const matchText =
-        !q ||
-        s.title.toLowerCase().includes(q) ||
-        s.sku.toLowerCase().includes(q) ||
-        s.realm.toLowerCase().includes(q) ||
-        (s.bullets || []).some((b) => b.toLowerCase().includes(q));
-      const matchCat =
-        allRealmsCategory === 'ALL' ||
-        (allRealmsCategory === 'REMOTE' && s.pageNum === 7) ||
-        (allRealmsCategory === 'B2B' && (s.pageNum === 8 || s.pageNum === 9)) ||
-        (allRealmsCategory === 'TECH' && /SVC-(WEB|DOM|KIT|SEC|BCK)/.test(s.sku)) ||
-        (allRealmsCategory === 'LEGAL' && /SVC-(CAR|OPS|SOP|DCK|B2B)/.test(s.sku)) ||
-        (allRealmsCategory === 'FINANCE' && /SVC-(CMD|VLT|AUD|TAX|BUY)/.test(s.sku)) ||
-        (allRealmsCategory === 'CARE' && (s.pageNum === 4 || s.pageNum === 5 || s.pageNum === 6));
-      return matchText && matchCat;
-    });
+  const q = allRealmsSearch.trim().toLowerCase();
+  const filtered = all.filter((s) => {
+    const matchTier = activeTier === 'all' || s.tier === activeTier;
+    const matchType = activeServiceType === 'all' || s.serviceType === activeServiceType;
+    const matchText =
+      !q ||
+      s.title.toLowerCase().includes(q) ||
+      s.sku.toLowerCase().includes(q) ||
+      s.realm.toLowerCase().includes(q) ||
+      (s.outcomeSummary && s.outcomeSummary.toLowerCase().includes(q)) ||
+      (s.deliverables || s.bullets || []).some((b) => b.toLowerCase().includes(q));
+    const matchCat =
+      allRealmsCategory === 'ALL' ||
+      (allRealmsCategory === 'REMOTE' && s.pageNum === 7) ||
+      (allRealmsCategory === 'B2B' && (s.pageNum === 8 || s.pageNum === 9)) ||
+      (allRealmsCategory === 'TECH' && /SVC-(WEB|DOM|KIT|SEC|BCK)/.test(s.sku)) ||
+      (allRealmsCategory === 'LEGAL' && /SVC-(CAR|OPS|SOP|DCK|B2B)/.test(s.sku)) ||
+      (allRealmsCategory === 'FINANCE' && /SVC-(CMD|VLT|AUD|TAX|BUY)/.test(s.sku)) ||
+      (allRealmsCategory === 'CARE' && (s.pageNum === 4 || s.pageNum === 5 || s.pageNum === 6));
+    return matchTier && matchType && matchText;
+  });
 
-    if (filtered.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'card';
-      empty.style.gridColumn = '1 / -1';
-      empty.innerHTML = '<p style="color:var(--text-muted);margin:0;">No catalog SKUs matched your filter.</p>';
-      container.appendChild(empty);
-      return;
+  function parseLowestPrice(priceStr) {
+    const m = String(priceStr || '').match(/\$(\d[\d,]*)/);
+    return m ? parseInt(m[1].replace(/,/g, ''), 10) : 999999;
+  }
+  filtered.sort((a, b) => parseLowestPrice(a.price) - parseLowestPrice(b.price));
+  const filterLabels = [
+    `Tier: ${activeTier === 'all' ? 'All' : escapeHtml(activeTier)}`,
+    `Service Type: ${activeServiceType === 'all' ? 'All' : escapeHtml(activeServiceType)}`
+  ];
+  if (q) filterLabels.push(`Search: "${escapeHtml(allRealmsSearch.trim())}"`);
+
+  const statusStrip = document.createElement('div');
+  statusStrip.className = 'filter-status-strip';
+  statusStrip.innerHTML = `
+    <span class="filter-status-count">${filtered.length} of ${all.length} services</span>
+    <span class="filter-status-labels">${filterLabels.join(' · ')}</span>
+    <a href="#" class="filter-reset-link" onclick="event.preventDefault();window.resetTierFilter();window.resetServiceTypeFilter();window.setAllRealmsSearch('');">Reset filters</a>
+  `;
+  container.appendChild(statusStrip);
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'card empty-filter-card';
+    empty.style.gridColumn = '1 / -1';
+    empty.innerHTML = `
+      <p style="color:var(--text-muted);margin:0 0 12px;">No services matched your current filters.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-secondary" onclick="window.resetTierFilter()">Show All Tiers</button>
+        <button type="button" class="btn-secondary" onclick="window.resetServiceTypeFilter()">Show All Service Types</button>
+        <button type="button" class="btn-secondary" onclick="window.setAllRealmsSearch('')">Clear Search</button>
+      </div>
+    `;
+    container.appendChild(empty);
+    return;
+  }
+  const isMobileView = document.documentElement.getAttribute('data-device') === 'mobile' || window.innerWidth <= 859;
+  const isUnfiltered = activeTier === 'all' && activeServiceType === 'all' && !q;
+  if (isMobileView && isUnfiltered && !showAllMobileCatalog && filtered.length > 6) {
+    renderServiceCardsIntoGrid(filtered.slice(0, 6), container);
+    const wrap = document.createElement('div');
+    wrap.className = 'show-all-mobile-wrap';
+    wrap.innerHTML = `<button type="button" class="btn-secondary show-all-mobile-btn" onclick="window.toggleShowAllMobileCatalog()">Show All ${filtered.length} Services</button>`;
+    container.appendChild(wrap);
+  } else {
+  renderServiceCardsIntoGrid(filtered, container);
+    if (isMobileView && isUnfiltered && showAllMobileCatalog && filtered.length > 6) {
+      const wrap = document.createElement('div');
+      wrap.className = 'show-all-mobile-wrap';
+      wrap.innerHTML = `<button type="button" class="btn-secondary show-all-mobile-btn" onclick="window.toggleShowAllMobileCatalog()">Show Top 6 Only</button>`;
+      container.appendChild(wrap);
     }
-
-    renderServiceCardsIntoGrid(filtered, container);
+  }
   }
 
   window.setAllRealmsSearch = function (val) {
@@ -1084,7 +1195,7 @@
           <h3 style="margin-bottom:8px;">Your Estimate Cart is Empty</h3>
           <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Browse the Nine Realms catalog and tap "+ Quote" on any service SKU, or run the 60s Quick Audit.</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn-primary" onclick="navigateToPage(11)">🌐 Browse All 31 SKUs</button>
+            <button class="btn-primary" onclick="navigateToPage(11)">🌐 Browse All 37 SKUs</button>
             <button class="btn-secondary" onclick="navigateToPage(22)">🚀 Run 60s Quick Audit</button>
           </div>
         </div>
@@ -1142,6 +1253,11 @@
   };
 
   window.openStripeCheckoutModal = function (services) {
+    const inquireSvc = (services || []).find((s) => /inquire/i.test(String(s.price || '')));
+    if (inquireSvc) {
+      alert(`"${inquireSvc.title}" is priced by inquiry \u2014 there is no online checkout for it. Please use "Select & Start Intake" (Quote & Schedule) or text (659) 666-9099, and you will get a clear quote before any work starts.`);
+      return;
+    }
     stripeModalServices = services && services.length ? services : [];
     selectedSplitId = 'FULL_100';
     const modal = document.getElementById('stripe-checkout-modal');
@@ -1243,6 +1359,11 @@
     });
 
     window.closeStripeCheckoutModal();
+
+    if (res.inquireOnly) {
+      alert(res.message || 'This service is priced by inquiry \u2014 please submit the intake form for a quote.');
+      return;
+    }
 
     if (res.hostedCheckoutUrl) {
       window.location.href = res.hostedCheckoutUrl;
@@ -1733,7 +1854,7 @@
               <div style="font-size:10px;color:var(--text-gold);font-weight:800;">PREVIEW • ${flyerMode === 'CARD' ? '3.5×2 LEAVE-BEHIND' : '8.5×11 FLYER'}</div>
               <div style="font-size:14px;font-weight:800;color:#fff;margin-top:4px;">${flyerTargetType === 'SKU' && selectedSvc ? escapeHtml(selectedSvc.title + ' — ' + selectedSvc.price) : 'TYR Technical Consulting (NW Alabama & Remote)'}</div>
               <div style="font-family:var(--font-mono);font-size:10px;color:#38bdf8;margin-top:6px;word-break:break-all;">${escapeHtml(targetUrl)}</div>
-              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">📞 (659) 257-8043 • ✉️ tyr@tyrprotocol.pro</div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24h Async • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
             </div>
             <div style="background:#fff;padding:8px;border-radius:8px;text-align:center;">
               ${qrSvg}
@@ -2152,6 +2273,19 @@
     window.navigateToPage(17);
   };
 
+  window.handleModalIntakePayNow = function () {
+    const skuEl = document.getElementById('modal-intake-service');
+    const sku = skuEl ? skuEl.value : 'SVC-WEB-01';
+    const name = document.getElementById('modal-intake-name')?.value?.trim() || '';
+    const email = document.getElementById('modal-intake-email')?.value?.trim() || '';
+    const biz = document.getElementById('modal-intake-business')?.value?.trim() || '';
+    window.closeClientIntakeModal?.();
+    window.openStripeForSku?.(sku);
+    if (name && document.getElementById('stripe-modal-name')) document.getElementById('stripe-modal-name').value = name;
+    if (email && document.getElementById('stripe-modal-email')) document.getElementById('stripe-modal-email').value = email;
+    if (biz && document.getElementById('stripe-modal-business')) document.getElementById('stripe-modal-business').value = biz;
+  };
+
   function renderTrackerPage(container) {
     const orders = getStoredOrders();
     const card = document.createElement('div');
@@ -2550,4 +2684,22 @@ Monthly Cloud Fee: $185.00</textarea>
   };
 
   document.addEventListener('DOMContentLoaded', loadCatalog);
-})();
+})(); 
+window.openCookieConsentBanner = function () {
+  var b = document.getElementById('cookie-consent-banner');
+  if (b) b.hidden = false;
+  };
+window.setCookieConsent = function (choice) {
+  try { window.localStorage.setItem('tyr_gtag_consent', choice); } catch (e) {}
+  if (typeof window.gtag === 'function') {
+    window.gtag('consent', 'update', { ad_storage: choice, analytics_storage: choice, ad_user_data: choice, ad_personalization: choice });
+  }
+  var b = document.getElementById('cookie-consent-banner');
+  if (b) b.hidden = true;
+  };
+try {
+  if (!window.localStorage.getItem('tyr_gtag_consent')) {
+    var cb = document.getElementById('cookie-consent-banner');
+    if (cb) cb.hidden = false;
+  }
+  } catch (e) {}
