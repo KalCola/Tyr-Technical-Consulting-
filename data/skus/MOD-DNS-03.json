@@ -1,0 +1,28 @@
+{
+  "page": 4,
+  "cardIndex": 0,
+  "realm": "sindris-hearth",
+  "runePill": "ᛊ SINDRI'S HEARTH",
+  "meaning": "Sindri's Hearth • Rapid DNS Shield",
+  "title": "Mjölnir DNS & SPF Quick-Lock",
+  "price": "$65",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛊ Sindri's Hearth"
+    ],
+    [
+      "Hosting",
+      "Client DNS"
+    ],
+    [
+      "Turnaround",
+      "24 Hours"
+    ]
+  ],
+  "badge": "24-Hr Quick-Lock",
+  "specTag": "SPF • DKIM • DMARC",
+  "sku": "MOD-DNS-03",
+  "themeClass": "theme-sindris-hearth"
+}

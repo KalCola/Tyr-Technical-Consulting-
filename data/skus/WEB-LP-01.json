@@ -1,0 +1,28 @@
+{
+  "page": 4,
+  "cardIndex": 3,
+  "realm": "dvalinns-vault",
+  "runePill": "ᛞ DVALINN'S VAULT",
+  "meaning": "Dvalinn's Vault • Golden Link Hub",
+  "title": "Gullinbursti Single-Page Bio & Link Hub",
+  "price": "$115",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛞ Dvalinn's Vault"
+    ],
+    [
+      "Hosting",
+      "$0/Mo Static"
+    ],
+    [
+      "Turnaround",
+      "24–48 Hours"
+    ]
+  ],
+  "badge": "Single-Page Hub",
+  "specTag": "HTML5 • QR • $0/Mo",
+  "sku": "WEB-LP-01",
+  "themeClass": "theme-dvalinns-vault"
+}

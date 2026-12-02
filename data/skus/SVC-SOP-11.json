@@ -1,0 +1,28 @@
+{
+  "page": 7,
+  "cardIndex": 0,
+  "realm": "nidavellir",
+  "runePill": "ᛏ NIDAVELLIR",
+  "meaning": "Operational Playbook",
+  "title": "SOP & Knowledge Base Blueprint",
+  "price": "$185",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛏ Nidavellir"
+    ],
+    [
+      "Hosting",
+      "One-Time Build"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "Markdown Vault + PDF Runbook",
+  "specTag": "Obsidian/Notion • SOP • 0 License",
+  "sku": "SVC-SOP-11",
+  "themeClass": "theme-nidavellir"
+}

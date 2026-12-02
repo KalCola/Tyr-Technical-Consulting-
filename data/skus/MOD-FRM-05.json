@@ -1,0 +1,28 @@
+{
+  "page": 4,
+  "cardIndex": 2,
+  "realm": "ivaldis-workshop",
+  "runePill": "ᛚ ÍVALDI'S WORKSHOP",
+  "meaning": "Ívaldi's Workshop • Self-Multiplying Utility",
+  "title": "Draupnir Single Fillable PDF or QR Card",
+  "price": "$85",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛚ Ívaldi's Workshop"
+    ],
+    [
+      "Hosting",
+      "100% Offline"
+    ],
+    [
+      "Turnaround",
+      "24 Hours"
+    ]
+  ],
+  "badge": "1-Doc / QR Build",
+  "specTag": "AcroForm • 300-DPI",
+  "sku": "MOD-FRM-05",
+  "themeClass": "theme-ivaldis-workshop"
+}

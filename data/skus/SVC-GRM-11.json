@@ -1,0 +1,28 @@
+{
+  "page": 4,
+  "cardIndex": 6,
+  "realm": "niflheim",
+  "runePill": "ᛟ NIFLHEIM",
+  "meaning": "Hound of the Gate",
+  "title": "Garm Privacy Scrub & Freeze Shield",
+  "price": "$115",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛟ Niflheim"
+    ],
+    [
+      "Hosting",
+      "Opt-Out Dossier"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "Privacy Hardening",
+  "specTag": "25+ Data Broker Removal Guides",
+  "sku": "SVC-GRM-11",
+  "themeClass": "theme-niflheim"
+}

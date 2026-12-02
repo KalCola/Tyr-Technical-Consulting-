@@ -1,0 +1,28 @@
+{
+  "page": 9,
+  "cardIndex": 4,
+  "realm": "alfheim",
+  "runePill": "ᚨ ALFHEIM",
+  "meaning": "Living Runbook Desk",
+  "title": "Quarterly SOP Maintenance & Onboarding Desk",
+  "price": "$185 / Mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚨ Alfheim"
+    ],
+    [
+      "Hosting",
+      "Living Runbook Desk"
+    ],
+    [
+      "Turnaround",
+      "24h SLA per Doc"
+    ]
+  ],
+  "badge": "Living SOP Vault + Admin Desk",
+  "specTag": "SOP Maintenance • Contractor Intake",
+  "sku": "B2B-SOP-05",
+  "themeClass": "theme-alfheim"
+}

@@ -1,0 +1,28 @@
+{
+  "page": 8,
+  "cardIndex": 1,
+  "realm": "asgard",
+  "runePill": "ᛉ ASGARD",
+  "meaning": "Anti-Fraud Citadel",
+  "title": "Corporate Anti-Phishing & Wire Protocol",
+  "price": "$265",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛉ Asgard"
+    ],
+    [
+      "Hosting",
+      "Turnkey Governance"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "Anti-Fraud Runbook + Staff SOP",
+  "specTag": "BEC Defense • Wire Security • Staff SOP",
+  "sku": "SVC-B2B-17",
+  "themeClass": "theme-asgard"
+}

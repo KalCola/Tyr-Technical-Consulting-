@@ -1,0 +1,28 @@
+{
+  "page": 4,
+  "cardIndex": 1,
+  "realm": "brokkrs-bellows",
+  "runePill": "ᚦ BROKKR'S BELLOWS",
+  "meaning": "Brokkr's Bellows • Unerring Mail Routing",
+  "title": "Gungnir Custom Email Alias Setup",
+  "price": "$75",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚦ Brokkr's Bellows"
+    ],
+    [
+      "Hosting",
+      "$0/Mo Routing"
+    ],
+    [
+      "Turnaround",
+      "24 Hours"
+    ]
+  ],
+  "badge": "Custom Address",
+  "specTag": "TLS • Alias • $0/Mo",
+  "sku": "MOD-EML-04",
+  "themeClass": "theme-brokkrs-bellows"
+}

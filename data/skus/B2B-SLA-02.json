@@ -1,0 +1,28 @@
+{
+  "page": 9,
+  "cardIndex": 1,
+  "realm": "svartalfheim",
+  "runePill": "ᚠ SVARTALFHEIM",
+  "meaning": "Treasury Sentry",
+  "title": "Cloud & SaaS Spend Drift Watchdog",
+  "price": "$155 / Mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚠ Svartalfheim"
+    ],
+    [
+      "Hosting",
+      "Monthly 30-Min Audit"
+    ],
+    [
+      "Turnaround",
+      "Monthly Savings Report"
+    ]
+  ],
+  "badge": "Monthly Cloud Savings Report",
+  "specTag": "AWS/GCP • SaaS Seats • Drift Audit",
+  "sku": "B2B-SLA-02",
+  "themeClass": "theme-svartalfheim"
+}
