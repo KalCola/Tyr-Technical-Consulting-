@@ -12,10 +12,120 @@
   const STORAGE_CART_KEY = 'tyr_storefront_cart_v1';
 
   const STRIPE_ACCOUNT_ID = 'acct_1Ub2VYRxlL3JK5Uq';
+  const STRIPE_TAX_CODE = 'txcd_20060048';
+// Canonical v3.2.0-dwarven-forge 36-SKU effort-calibrated base floor (in USD cents, >= $65.00)
+const SKU_FLOOR_CENTS_MAP = {
+'SVC-WEB-01': 26500, 'SVC-DOM-02': 17500, 'SVC-KIT-03': 16500,
+'SVC-CAR-04': 16500, 'SVC-OPS-05': 19500, 'SVC-BUY-06': 17500,
+'SVC-CMD-07': 19500, 'SVC-VLT-08': 17500, 'SVC-AUD-09': 19500,
+'MOD-DNS-03': 6500,  'MOD-EML-04': 7500,  'MOD-FRM-05': 8500,
+'WEB-LP-01': 11500,  'WEB-ST-02': 18500,
+'SVC-LOK-10': 9500,  'SVC-GRM-11': 11500, 'SVC-FEN-12': 13500,
+'SUB-WEB-01': 6500,  'SUB-DOM-02': 7500,  'SUB-OPS-03': 8500,
+'SUB-FIN-04': 9500,  'SUB-BIL-05': 8500,  'SUB-ADM-06': 9500,
+'RET-ALL-07': 54500,
+'SVC-SOP-11': 18500, 'SVC-SEC-12': 15500, 'SVC-TAX-13': 17500,
+'SVC-BCK-14': 17500, 'SVC-DCK-15': 16500,
+'SVC-B2B-16': 32500, 'SVC-B2B-17': 26500,
+'B2B-SEC-01': 13500, 'B2B-SLA-02': 15500, 'B2B-LGL-03': 11000,
+'B2B-SEO-04': 9500,  'B2B-SOP-05': 18500
+  };
+
+function getSkuBaseCents(svc) {
+  const parsed = parseServicePriceToCents(svc?.price);
+  const skuFloor = SKU_FLOOR_CENTS_MAP[String(svc?.sku || '').toUpperCase()] || 6500;
+  return parsed >= 6500 ? parsed : skuFloor;
+}
+  
   const CHECKOUT_PLAN_ID = 'chkplan_61VkmYCmcY0V8AnN216VkQSuURSQVGsDGT0SpcV9c';
   const CHECKOUT_STUDIO_DRAFT_URL =
     'https://dashboard.stripe.com/acct_1Ub2VYRxlL3JK5Uq/checkout/checkouts/draft/chkplan_61VkmYCmcY0V8AnN216VkQSuURSQVGsDGT0SpcV9c?mode=implement';
+  const FALLBACK_CUSTOM_LINK = "https://donate.stripe.com/4gM3cxctj9ld6i5allgUM00";
 
+  const STRIPE_PACKAGE_LINKS = {
+    "Midgard Website Launch": "https://buy.stripe.com/aFabJ3ctj0OH5e1511gUM0A",
+    "Asgard Domain & Email Shield": "https://buy.stripe.com/fZu6oJgJzgNF21PdxxgUM0v",
+    "Vanaheim QR & Form Kit": "https://buy.stripe.com/fZu00ldxn2WP21PfFFgUM0u",
+    "Alfheim Resume & Bid Overhaul": "https://buy.stripe.com/7sYfZjbpffJB8qdfFFgUM0x",
+    "Nidavellir 3-Doc E-Sign Kit": "https://buy.stripe.com/aFa00l3WN9ldfSFfFFgUM0C",
+    "Muspelheim Buyer's Dossier": "https://buy.stripe.com/8x2eVf8d3dBt9uhdxxgUM0w",
+    "Svartalfheim Budget & Schedule C Hub": "https://buy.stripe.com/eVqcN7gJz7d5bCp1OPgUM0y",
+    "Niflheim Insurance & Legacy Vault": "https://buy.stripe.com/5kQ3cx1OF6916i59hhgUM0z",
+    "Jotunheim Billing & ISP Dispute Kit": "https://buy.stripe.com/28E5kF78Z2WP5e1allgUM0B",
+    "1099 Contractor Schedule C Ledger": "https://buy.stripe.com/cNi6oJalb54X0XLdxxgUM0K",
+    "Skíðblaðnir 3-Section Starter Landing Page": "https://buy.stripe.com/aFafZj9h740T8qd2STgUM1l",
+    "Gullinbursti Single-Page Bio & Link Hub": "https://buy.stripe.com/eVq8wR8d3cxpbCp799gUM1m",
+    "Gungnir Custom Email Alias Setup": "https://buy.stripe.com/3cI9AVctj8h9fSFallgUM0D",
+    "Mjölnir DNS & SPF Quick-Lock": "https://buy.stripe.com/7sY4gB78ZfJBgWJ3WXgUM0F",
+    "Draupnir Single Fillable PDF or QR Card": "https://buy.stripe.com/3cI28t2SJfJBbCpdxxgUM0I",
+    "Garm Privacy Scrub & Freeze Shield": "https://buy.stripe.com/14AeVf9h71SLgWJeBBgUM0J",
+    "Fenrir Free-Software Switch Kit": "https://buy.stripe.com/3cI00l2SJ9ld8qddxxgUM0L",
+    "Cold-Storage 3-2-1 Backup Runbook": "https://buy.stripe.com/28E6oJfFvcxpfSFcttgUM0M",
+    "B2B Vendor Onboarding & Master MSA Suite": "https://buy.stripe.com/fZu9AVgJzcxpgWJ799gUM0R",
+    "Corporate Anti-Phishing & Wire Protocol": "https://buy.stripe.com/8x2fZj9h76910XL3WXgUM0Q",
+    "SOP & Knowledge Base Blueprint": "https://buy.stripe.com/4gM5kF78Z0OHcGt1OPgUM0N",
+    "Remote Workstation Hardening & DNS Profile": "https://buy.stripe.com/14AcN79h7dBtbCpcttgUM0H",
+    "Executive Proposal & Pitch Deck Kit": "https://buy.stripe.com/5kQ14p78ZgNF6i5cttgUM0E",
+    "Loki Digital Flyer & Ad Pack": "https://buy.stripe.com/00w14pdxn40TeOB2STgUM0G",
+    "B2B Monthly Cyber Hygiene Retainer": "https://buy.stripe.com/4gM00l3WN54XbCpbppgUM0W",
+    "Vendor Contract Renewal Sentinel": "https://buy.stripe.com/cNi4gB9h740TfSF2STgUM0V",
+    "Cloud & SaaS Spend Drift Watchdog": "https://buy.stripe.com/dRm14p78Z7d5bCp3WXgUM0U",
+    "B2B Synthetic Uptime & Link Health": "https://buy.stripe.com/4gM9AVgJz54X8qd1OPgUM0T",
+    "Quarterly SOP Maintenance & Onboarding Desk": "https://buy.stripe.com/dRm9AV8d38h949X655gUM0S",
+    "Web & QR Care Retainer": {
+      personal: "https://buy.stripe.com/14A9AV1OFeFx21P655gUM0q",
+      business: "https://buy.stripe.com/6oU5kF0KB69135TcttgUM0s"
+    },
+    "Domain & Email Shield Retainer": {
+      personal: "https://buy.stripe.com/dRmbJ3gJzbtlfSF799gUM0g",
+      business: "https://buy.stripe.com/4gM4gBdxn1SL35TeBBgUM0m"
+    },
+    "Document & Vault Caretaker": {
+      personal: "https://buy.stripe.com/3cIcN7ctj54XeOBbppgUM0i",
+      business: "https://buy.stripe.com/14A28tctjfJB7m9eBBgUM0h"
+    },
+    "Expense Optimizer Retainer": {
+      personal: "https://buy.stripe.com/3cI8wReBr54X9uh0KLgUM0n",
+      business: "https://buy.stripe.com/bJebJ364VfJB0XLeBBgUM0k"
+    },
+    "Bill Watchdog Retainer": {
+      personal: "https://buy.stripe.com/8x2bJ3eBr54X35TfFFgUM0o",
+      business: "https://buy.stripe.com/9B65kF9h7btl0XL9hhgUM0l"
+    },
+    "Back-Office Admin Concierge": {
+      personal: "https://buy.stripe.com/28EeVf3WN7d5dKx3WXgUM0j",
+      business: "https://buy.stripe.com/bJe4gB1OFcxpfSF655gUM0f"
+    },
+    "Yggdrasil Complete Retainer & 3-Realm Launch": {
+      personal: "https://buy.stripe.com/bJe00lbpfeFx9uheBBgUM0p",
+      business: "https://buy.stripe.com/9B67sN2SJcxp35T2STgUM0r",
+      launch: "https://buy.stripe.com/6oU5kFgJz1SL0XL1OPgUM0t"
+    }
+  };
+
+  function resolveStripePackageLink(serviceTitle, mode, billingOption) {
+    const title = String(serviceTitle || '').trim();
+    if (!title) return null;
+    let entry = STRIPE_PACKAGE_LINKS[title];
+    if (!entry && (/yggdrasil/i.test(title) || /3-realm\s*launch/i.test(title))) {
+      entry = STRIPE_PACKAGE_LINKS['Yggdrasil Complete Retainer & 3-Realm Launch'];
+    }
+    if (!entry) return null;
+    if (typeof entry === 'string') return entry;
+    if (typeof entry === 'object') {
+      if (
+        entry.launch &&
+        (/3-realm\s*launch/i.test(title) || /launch/i.test(String(billingOption || '')))
+      ) {
+        return entry.launch;
+      }
+      const tier = mode === 'business' ? 'business' : 'personal';
+      return entry[tier] || entry.personal || null;
+    }
+    return null;
+  }
+
+  
   const SPLIT_OPTIONS = [
     {
       id: 'FULL_100',
@@ -67,7 +177,7 @@
       .trim();
     let token = clean;
     if (clean.includes('–')) token = clean.split('–')[0].trim();
-    else if (clean.includes('-')) token = clean.split('-')[0].trim();
+    else if (clean.includes('/')) { token = clean.split('/')[0].trim(); }
     else if (clean.includes('|')) token = clean.split('|')[0].trim();
     token = token.replace(/[^0-9.]/g, '');
     const dollars = parseFloat(token);
@@ -124,14 +234,16 @@
     localStorage.removeItem(STORAGE_SKU_PRICES_KEY);
     return {};
   }
-
+const TRUSTED_BACKEND_ORIGINS = [window.location.origin, 'https://' + 'tyrprotocol.pro', 'https://' + 'www.tyrprotocol.pro', 'https://' + 'api.tyrprotocol.pro', 'https://' + 'checkout.tyrprotocol.pro'];
+  function isTrustedBackendUrl(url) { if (!url || typeof url !== 'string') return false; try { const p = new URL(url.trim()); return p.protocol === 'https:' && TRUSTED_BACKEND_ORIGINS.includes(p.origin); } catch (_) { return false; } }
+  
   function getBackendEndpoint() {
-    return (localStorage.getItem(STORAGE_BACKEND_URL_KEY) || '').trim();
+    const raw = (localStorage.getItem(STORAGE_BACKEND_URL_KEY) || '').trim(); return isTrustedBackendUrl(raw) ? raw : '';
   }
 
   function setBackendEndpoint(url) {
     const clean = String(url || '').trim();
-    if (clean) localStorage.setItem(STORAGE_BACKEND_URL_KEY, clean);
+    if (clean && isTrustedBackendUrl(clean)) localStorage.setItem(STORAGE_BACKEND_URL_KEY, clean);
     else localStorage.removeItem(STORAGE_BACKEND_URL_KEY);
     return clean;
   }
@@ -145,10 +257,11 @@
     }
   }
 
-  function saveReceipt(record) {
+  function maskEmailPii(email) { const raw = String(email || '').trim(); const i = raw.indexOf('@'); if (i <= 0) return '***'; const l = raw.slice(0, i); return (l.length <= 2 ? l[0] + '***' : l.slice(0, 2) + '***') + '@' + raw.slice(i + 1); }
+  function maskNamePii(name) { const raw = String(name || '').trim(); if (!raw) return 'Client ***'; return raw.split(/\s+/).map((p) => (p.length <= 1 ? '*' : p[0] + '***')).join(' '); } function saveReceipt(record) {
     const list = getReceipts();
     const filtered = list.filter((r) => r.receiptNumber !== record.receiptNumber);
-    filtered.unshift(record);
+    filtered.unshift({ ...record, clientName: maskNamePii(record.clientName), clientEmail: maskEmailPii(record.clientEmail) });
     localStorage.setItem(STORAGE_RECEIPTS_KEY, JSON.stringify(filtered));
     return filtered;
   }
@@ -188,7 +301,7 @@
             if (customPrice && customPrice.startsWith('price_')) {
               return { price: customPrice, quantity: 1, sku: svc.sku };
             }
-            const baseCents = parseServicePriceToCents(svc.price) || 10000;
+          const baseCents = getSkuBaseCents(svc);
             const recurring = isMonthlyRecurringService(svc);
             const finalCents = recurring ? baseCents : applySplitToCents(baseCents, clampedSplit);
             return {
@@ -201,7 +314,9 @@
                     !recurring && clampedSplit < 100
                       ? `${svc.title} [${clampedSplit}% Milestone/Deposit]`
                       : svc.title,
-                  description: `TYR SKU ${svc.sku} • ${svc.badge || 'Standard Deliverable'}`
+                  description: `TYR SKU ${svc.sku} • ${svc.badge || 'Standard Deliverable'}`,
+tax_code: STRIPE_TAX_CODE,
+metadata: { sku: svc.sku, realm: svc.realm || '' }
                 },
                 ...(recurring ? { recurring: { interval: 'month' } } : {})
               },
@@ -243,6 +358,17 @@
     paymentMethodLabel = 'Stripe Hosted Checkout (PCI-DSS v4.0 SAQ-A)'
   }) {
     const list = services && services.length ? services : [];
+    const inquireSvc = list.find((s) => /inquire/i.test(String(s?.price || '')));
+    if (inquireSvc) {
+      // Inquiry-priced services have no fixed amount: never build a checkout
+      // session, floor price, or fallback payment link for them.
+      return {
+        hostedCheckoutUrl: '',
+        inquireOnly: true,
+        message: `"${inquireSvc.title}" is priced by inquiry \u2014 no online payment is taken for this service. Please submit the intake form or text (659) 666-9099 for details and a quote.`,
+        record: { receiptNumber: 'INQUIRY-ONLY' }
+      };
+    }
     const clampedSplit = Math.min(100, Math.max(10, Math.round(Number(splitPercent) || 100)));
     const activeRef =
       String(referralCode || (window.TyrGrowth ? window.TyrGrowth.getActiveReferralCode() : '') || '')
@@ -312,6 +438,41 @@
     window.crypto.getRandomValues(randBytes);
     const suffix = Array.from(randBytes, (b) => b.toString(36).slice(-1)).join('').toUpperCase();
     const receiptNumber = `RCPT-${yyyymmdd}-${suffix}`;
+if (!hostedCheckoutUrl) {
+      const storefrontMode =
+        typeof document !== 'undefined' &&
+        document.documentElement.getAttribute('data-storefront-mode') === 'business'
+          ? 'business'
+          : 'personal';
+      const singleItem = list.length === 1 ? list[0] : null;
+      const isCustomItem = Boolean(
+        singleItem &&
+          (singleItem.isCustom ||
+            singleItem.isCustomAmount ||
+            /^custom/i.test(String(singleItem.sku || '')) ||
+            /^custom/i.test(String(singleItem.title || '')))
+      );
+      const packageUrl =
+        clampedSplit === 100 && singleItem && !isCustomItem
+          ? resolveStripePackageLink(
+              singleItem.title,
+              storefrontMode,
+              singleItem.billingOption || singleItem.billing || ''
+            )
+          : null;
+      const params = new URLSearchParams();
+      if (clientEmail) params.set('prefilled_email', clientEmail);
+      if (packageUrl) {
+        params.set('client_reference_id', receiptNumber);
+        hostedCheckoutUrl = packageUrl + '?' + params.toString();
+        gatewayMode = 'Stripe Package Payment Link (SAQ-A Live)';
+      } else {
+        if (totalTodayCents > 0) params.set('__prefilled_amount', String(totalTodayCents));
+        params.set('client_reference_id', receiptNumber);
+        hostedCheckoutUrl = FALLBACK_CUSTOM_LINK + '?' + params.toString();
+        gatewayMode = 'Stripe Hosted Payment Link (SAQ-A Live)';
+      }
+}
     const transactionId = `pi_${now.getTime().toString(36)}_${suffix.toLowerCase()}`;
     const stripeTokenId = `tok_saqa_${suffix.toLowerCase()}${now.getUTCSeconds()}`;
     const timestampIso = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
@@ -361,7 +522,7 @@
       pciComplianceBadge: 'PCI-DSS v4.0 SAQ-A • Zero Raw PAN/CVV Stored',
       sha384IntegrityHash,
       scheduleCCategory: 'NAICS 541512 & 541611 • Gross Receipts (Line 1)',
-      intrusionStatus: hostedCheckoutUrl ? 'HOSTED_REDIRECT_DISPATCHED' : 'VERIFIED_AUTHORIZED'
+      intrusionStatus: 'PENDING_SETTLEMENT'
     };
 
     saveReceipt(record);
@@ -533,6 +694,9 @@
 
   window.TyrStripe = {
     STRIPE_ACCOUNT_ID,
+SKU_FLOOR_CENTS_MAP,
+STRIPE_TAX_CODE,
+getSkuBaseCents,
     CHECKOUT_PLAN_ID,
     CHECKOUT_STUDIO_DRAFT_URL,
     SPLIT_OPTIONS,
