@@ -3,26 +3,26 @@
   "cardIndex": 2,
   "realm": "jotunheim",
   "runePill": "ᚦ JOTUNHEIM",
-  "meaning": "Giant-Slaying • Defeat Unfair Corporate Bills",
-  "title": "Billing, Warranty & ISP Dispute Kit",
-  "price": "$175",
-  "priceSub": "Dispute Dossier",
+  "meaning": "Titan Challenger",
+  "title": "Jotunheim Billing & ISP Dispute Kit",
+  "price": "$195",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᚦ Jotunheim"
     ],
     [
-      "Goal",
-      "Bill Credits"
+      "Hosting",
+      "Dispute Dossier"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "48h Delivery"
     ]
   ],
-  "badge": "Deliverable: Formal Evidence Dossier PDF",
-  "specTag": "FCC • UCC • FCRA • Exhibits",
+  "badge": "Consumer Defense",
+  "specTag": "Statutory Dispute Package",
   "sku": "SVC-AUD-09",
   "themeClass": "theme-jotunheim"
 }

@@ -1,28 +1,28 @@
 {
-  "page": 4,
+  "page": 5,
   "cardIndex": 0,
   "realm": "midgard",
-  "runePill": "ᛗ MIDGARD + ᚱ VANAHEIM",
-  "meaning": "Storefront Guardian • Active Website Upkeep",
-  "title": "Website & QR Menu Care Plan",
-  "price": "$55–$75",
+  "runePill": "ᛗ MIDGARD",
+  "meaning": "Active Web Steward",
+  "title": "Web & QR Care Retainer",
+  "price": "$65-$85 / mo",
   "priceSub": "Per Month",
   "attrs": [
     [
-      "Personal Tier",
-      "$55 / Month"
+      "Norse Realm",
+      "ᛗ Midgard"
     ],
     [
-      "Business Tier",
-      "$75 / Month"
+      "Hosting",
+      "Continuous Uptime"
     ],
     [
-      "Edits Included",
-      "Up to 2 / Mo"
+      "Turnaround",
+      "24h Response SLA"
     ]
   ],
-  "badge": "2 Updates/Mo + Form Check",
-  "specTag": "NAICS 541512 • Web Care",
+  "badge": "Monthly Retainer",
+  "specTag": "Uptime SLA • Monthly Updates",
   "sku": "SUB-WEB-01",
   "themeClass": "theme-midgard"
 }

@@ -3,26 +3,26 @@
   "cardIndex": 0,
   "realm": "midgard",
   "runePill": "ᛗ MIDGARD",
-  "meaning": "Realm of Visible Presence • Your Public Front Door",
-  "title": "Custom Websites & Portfolios",
-  "price": "$245",
-  "priceSub": "One-Time Build",
+  "meaning": "Static Web Core",
+  "title": "Midgard Website Launch",
+  "price": "$265",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᛗ Midgard"
     ],
     [
-      "Hosting Fee",
-      "$0 / Month"
+      "Hosting",
+      "Static GitHub / Cloudflare Pages"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "48–72h Delivery"
     ]
   ],
-  "badge": "Deliverable: Live Site + Master Code",
-  "specTag": "HTML5 • QR • Lead Sheet",
+  "badge": "Fixed-Scope Core",
+  "specTag": "HTML5 • Vanilla CSS • JS",
   "sku": "SVC-WEB-01",
   "themeClass": "theme-midgard"
 }

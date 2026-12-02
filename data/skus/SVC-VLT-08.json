@@ -3,26 +3,26 @@
   "cardIndex": 1,
   "realm": "niflheim",
   "runePill": "ᛟ NIFLHEIM",
-  "meaning": "Deep Preservation • Cold-Storage Asset Vault",
-  "title": "Home Insurance & Legacy Vault",
-  "price": "$155",
-  "priceSub": "Vault & Binder Kit",
+  "meaning": "Encrypted Sanctuary",
+  "title": "Niflheim Insurance & Legacy Vault",
+  "price": "$175",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᛟ Niflheim"
     ],
     [
-      "Purpose",
-      "Storm & Theft"
+      "Hosting",
+      "Client Offline Archive"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "48h Delivery"
     ]
   ],
-  "badge": "Deliverable: Claim Ledger + Emergency PDF",
-  "specTag": "Proof-of-Loss • Offline",
+  "badge": "Encrypted Vault",
+  "specTag": "AES-256 • KeePassXC • Air-Gap",
   "sku": "SVC-VLT-08",
   "themeClass": "theme-niflheim"
 }
