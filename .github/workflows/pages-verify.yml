@@ -18,6 +18,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
+      - name: Guard Pages allowlist drift
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          deploy_yml = open('.github/workflows/jekyll-gh-pages.yml').read()
+          m = re.search(r'for f in ([^;]+); do', deploy_yml)
+          if not m:
+              print('Could not extract deploy allowlist from jekyll-gh-pages.yml')
+              sys.exit(1)
+          deploy = sorted(x.strip() for x in m.group(1).split())
+          verify_yml = open('.github/workflows/pages-verify.yml').read()
+          m2 = re.search(r'Upload Pages Artifact.*?path: \|\n((?: {12}\S.*\n?)+)', verify_yml, re.S)
+          if not m2:
+              print('Could not extract artifact path list from pages-verify.yml')
+              sys.exit(1)
+          verify = sorted(x.strip().rstrip('/') for x in m2.group(1).splitlines() if x.strip())
+          if deploy != verify:
+              print('Pages allowlist drift detected:')
+              print('  deploy (jekyll-gh-pages.yml):', deploy)
+              print('  verify (pages-verify.yml):  ', verify)
+              sys.exit(1)
+          print('Pages allowlists match:', deploy)
+          PY
+
       - name: Set up Node.js 22
         uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
@@ -65,3 +89,5 @@ jobs:
             js/
             data/
             assets/
+            components/
+            public/
