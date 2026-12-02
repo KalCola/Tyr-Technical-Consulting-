@@ -9,9 +9,13 @@
   no Jekyll is involved — `.nojekyll` is present), which copies an explicit
   allowlist of files/directories into `_site/`. `.github/workflows/pages-verify.yml`
   checks the same file set; a drift-guard step in it fails if the two lists diverge.
-- **Android app:** the `app/` module plus the root Gradle files
-  (`settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/`,
-  `gradlew*`), built by `.github/workflows/build-android-apk.yml`. The app embeds
+- **Android app (shipping):** the WebView wrapper in `android/`, built by
+  `.github/workflows/build-android-apk.yml`. The workflow bundles the live
+  website files into the app at build time, then signs and uploads the APK.
+- **Android app (next generation):** the `app/` module plus the root Gradle
+  files (`settings.gradle.kts` — which includes `:app` — `build.gradle.kts`,
+  `gradle.properties`, `gradle/`, `gradlew*`). It is a separate native project
+  in development; it is not what the APK workflow builds. The app embeds
   copies of the website under `app/src/main/assets/` (see mirror rules below).
 
 ## Source-of-truth rules
