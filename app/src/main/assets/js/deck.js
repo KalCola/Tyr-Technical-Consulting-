@@ -730,7 +730,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-tyr',
           accent: '#dc2626',
           btnCls: 'active-tyr',
-          attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$495 Flat']],
+          attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
           heading: 'ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR',
           body: 'Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation.'
         },
@@ -2196,8 +2196,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
           <div>
             <label style="font-size:11px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">Turnaround</label>
             <select id="intake-timeline" style="width:100%;padding:10px;margin-top:4px;border-radius:var(--radius-sm);background:var(--bg-attr);border:1px solid var(--border-subtle);color:#fff;font-size:13px;">
-              <option value="Standard (7-14 Days)">Standard (7–14 Days)</option>
-              <option value="Rush (48-72h)">Rush SLA (48–72h Priority)</option>
+              <option value="Standard (24-72 Hours)">Standard (24–72 Hours)</option>
+              <option value="Rush (Priority Queue)">Rush — Priority Queue</option>
               <option value="Flexible">Flexible</option>
             </select>
           </div>
