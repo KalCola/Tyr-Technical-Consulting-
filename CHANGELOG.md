@@ -4,6 +4,8 @@ Newest first, short bullets — the TL;DR of what changed in this repo.
 
 ## 2026-12-02
 
+- Intake leaks patched: form now lists all 37 SKUs (was 15); standard timeline corrected to 24–72 hours (was 7–14 days) with rush relabeled Priority Queue; business-card rate range corrected to $65–$545 (was $65–$495) — live files and app mirrors
+
 - Catalog: added Custom 3D Business Card (WEB-CARD-03, inquire-only) — 37 services total
 - Checkout: replaced two dead Stripe payment links ($185 starter page, $115 link hub); all 44 site checkout links verified live
 - Repo cleanup: deleted 5 stale branches (only main remains); removed the fossil android/ tree; archived the src/ React prototype under tag archive/react-prototype-v3.1 and removed it from main
