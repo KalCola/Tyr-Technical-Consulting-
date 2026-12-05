@@ -61,7 +61,9 @@
       ad_user_data: choice,
       ad_personalization: choice
     });
-    safeGtag("event", "consent_choice", { consent_state: choice });
+    var isGranted = choice === "granted";
+    safeGtag("set", { allow_google_signals: isGranted, allow_ad_personalization_signals: isGranted, restricted_data_processing: !isGranted });
+     safeGtag("event", "consent_choice", { consent_state: choice });
     if (banner) banner.hidden = true;
   }
 
