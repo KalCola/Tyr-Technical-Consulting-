@@ -28,8 +28,9 @@
       wait_for_update: 500
     });
     gtag('js', new Date());
-    gtag('config', 'G-15V05RL7XF', { send_page_view: true });
-    gtag('config', 'AW-18518856067');
+    var _allowSignals = _defaultState === 'granted';
+    gtag('config', 'G-15V05RL7XF', { send_page_view: true, allow_google_signals: _allowSignals, allow_ad_personalization_signals: _allowSignals, restricted_data_processing: !_allowSignals });
+    gtag('config', 'AW-18518856067', { allow_google_signals: _allowSignals, allow_ad_personalization_signals: _allowSignals, restricted_data_processing: !_allowSignals });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-15V05RL7XF"></script>
 
@@ -523,7 +524,7 @@
 
   <aside id="cookie-consent-banner" role="dialog" aria-label="Cookie and Telemetry Consent" hidden>
     <div class="consent-title">🛡️ Zero-Custody Cookie &amp; Consent Scheme</div>
-    <p>Consent Mode v2 defaults to <strong>denied</strong>. We store zero raw financial data and only enable anonymous conversion telemetry if you explicitly accept.</p>
+  <p>Anonymous cookieless analytics are active by default. Demographics, Google Signals, and conversion cookies stay off unless you explicitly accept.</p>  
     <div class="consent-actions">
       <button type="button" id="cookie-consent-decline" class="consent-btn-decline" onclick="window.setCookieConsent && window.setCookieConsent('denied')">Decline (Stay Private)</button>
       <button type="button" id="cookie-consent-accept" class="consent-btn-accept" onclick="window.setCookieConsent && window.setCookieConsent('granted')">Accept Telemetry</button>
