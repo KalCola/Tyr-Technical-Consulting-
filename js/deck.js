@@ -2128,6 +2128,27 @@ card.style.setProperty('--card-sec', realmColors[1]);
     localStorage.setItem('tyr_work_orders', JSON.stringify(orders));
   }
 
+  function buildOrderDispatchLinks(order) {
+    const subjectText = `Work Order ${order.id} — ${order.serviceSku} (${order.clientName || 'Client'})`;
+    const bodyLines = [
+      `Work Order ID: ${order.id || ''}`,
+      `Client Name: ${order.clientName || ''}`,
+      `Business Name: ${order.businessName || ''}`,
+      `Email: ${order.email || ''}`,
+      `Phone: ${order.phone || ''}`,
+      `Service SKU: ${order.serviceSku || ''}`,
+      `Timeline: ${order.timeline || ''}`,
+      `Description: ${order.description || ''}`
+    ].join('\n');
+    const encodedSubject = encodeURIComponent(subjectText);
+    const encodedBody = encodeURIComponent(bodyLines);
+    return {
+      mailtoPrimary: `mailto:tyr@tyrprotocol.pro?cc=clover97@muse.ai&subject=${encodedSubject}&body=${encodedBody}`,
+      mailtoBackup: `mailto:clover97@muse.ai?subject=${encodedSubject}&body=${encodedBody}`,
+      smsPrimary: `sms:+16596669099?body=${encodedBody}`
+    };
+  }
+
   function buildOrderFromFields(prefix) {
     const name = document.getElementById(`${prefix}-name`)?.value.trim() || '';
     const business = document.getElementById(`${prefix}-business`)?.value.trim() || '';
@@ -2219,6 +2240,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
     e.preventDefault();
     const order = buildOrderFromFields('intake');
     saveOrder(order);
+  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
   };
@@ -2257,6 +2280,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
     const order = buildOrderFromFields('modal-intake');
     saveOrder(order);
     window.closeClientIntakeModal();
+  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
   };
@@ -2298,7 +2323,9 @@ card.style.setProperty('--card-sec', realmColors[1]);
         ? `<div style="text-align:center;padding:30px 10px;"><p style="color:var(--text-muted);font-size:13px;">No work orders submitted yet.</p><button onclick="navigateToPage(13)" class="btn-primary" style="margin-top:12px;">Launch Client Intake</button></div>`
         : orders
             .map(
-              (o) => `
+              (o) => {
+                const links = buildOrderDispatchLinks(o);
+                return `
             <div style="background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-family:var(--font-mono);font-weight:700;color:var(--text-gold);font-size:12px;">${escapeHtml(o.id)}</span>
@@ -2306,7 +2333,13 @@ card.style.setProperty('--card-sec', realmColors[1]);
               </div>
               <div style="margin-top:6px;font-size:13px;font-weight:600;color:#fff;">${escapeHtml(o.clientName)} ${o.businessName ? '• ' + escapeHtml(o.businessName) : ''}</div>
               <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">SKU: ${escapeHtml(o.serviceSku)} | Timeline: ${escapeHtml(o.timeline)}</div>
-            </div>`
+                              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                    <a href="${escapeHtml(links.mailtoPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_primary' })" style="font-size:11px;color:var(--text-gold);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Email tyr@tyrprotocol.pro</a>
+                    <a href="${escapeHtml(links.mailtoBackup)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_backup' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Fallback: clover97@muse.ai</a>
+                    <a href="${escapeHtml(links.smsPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'sms_primary' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">💬 SMS (659) 666-9099</a>
+                  </div>
+                </div>`;
+              }
             )
             .join('');
 
