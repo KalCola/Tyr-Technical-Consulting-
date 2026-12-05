@@ -77,7 +77,18 @@
   window._tyr_openConsentBanner = openBanner;
   window.setCookieConsent = choose;
   window.openCookieConsentBanner = openBanner;
-
+window.trackIntakeEvent = function (eventName, params) {
+     try {
+var utm = getUtm();
+var payload = Object.assign({
+campaign_source: utm.utm_source || "(direct)",
+campaign_medium: utm.utm_medium || "(none)",
+campaign_name: utm.utm_campaign || "(none)"
+}, params || {});
+safeGtag("event", eventName, payload);
+} catch (e) {}
+};
+   
   window.gtag_report_conversion = function (url) {
     var done = false;
     function go() {
@@ -135,9 +146,9 @@
         campaign_medium: utm.utm_medium || "(none)",
         campaign_name: utm.utm_campaign || "(none)"
       });
-    } else if (targetHref.indexOf("tel:") === 0 || targetHref.indexOf("mailto:") === 0) {
+    } else if (targetHref.indexOf("tel:") === 0 || targetHref.indexOf("mailto:") === 0 || targetHref.indexOf("sms:") === 0) {
       safeGtag("event", "contact_click", {
-        contact_method: targetHref.indexOf("tel:") === 0 ? "phone" : "email",
+        contact_method: targetHref.indexOf("tel:") === 0 ? "phone" : targetHref.indexOf("sms:") === 0 ? "sms" : "email",
         campaign_source: utm.utm_source || "(direct)"
       });
     }
