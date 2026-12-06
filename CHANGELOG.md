@@ -2,6 +2,11 @@
 
 Newest first, short bullets — the TL;DR of what changed in this repo.
 
+## 2026-12-05
+
+- Intake dispatch & fallbacks (`js/deck.js`): wired `handleIntakeFormSubmit` and `handleModalIntakeSubmit` to open `mailto:tyr@tyrprotocol.pro` (with `clover97@muse.ai` CC'd) on submit, and added one-tap Email `tyr@tyrprotocol.pro`, Fallback `clover97@muse.ai`, and SMS `(659) 666-9099` dispatch buttons to each Work Order card in the Active Work Orders Ledger (`6fda554`)
+- Analytics & Consent Mode v2 (`index.html`, `js/analytics.js`): added `trackIntakeEvent()` (`generate_lead` and `intake_dispatch_click` with UTM metadata, zero PII) and `sms:` click tracking (`contact_method: "sms"`); kept anonymous cookieless GA4 pings active by default while gating Google Signals, demographics, and ad personalization (`allow_google_signals`, `allow_ad_personalization_signals`, `restricted_data_processing`) behind cookie consent acceptance (`b740002`, `276d487`, `1856a33`)
+
 ## 2026-12-02
 
 - Intake leaks patched: form now lists all 37 SKUs (was 15); standard timeline corrected to 24–72 hours (was 7–14 days) with rush relabeled Priority Queue; business-card rate range corrected to $65–$545 (was $65–$495) — live files and app mirrors
