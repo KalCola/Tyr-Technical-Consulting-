@@ -240,7 +240,7 @@
       currentSourceType = targetUrl.startsWith('http') ? 'remote' : 'dynamic_local';
       fetched = true;
     } catch (err) {
-      console.warn(`Primary catalog fetch failed for ${targetUrl}:`, err);
+      console.warn('Primary catalog fetch failed:', targetUrl, err);
       if (targetUrl !== LOCAL_DYNAMIC_ENDPOINT) {
         try {
           catalogData = await tryFetch(`${LOCAL_DYNAMIC_ENDPOINT}?_t=${Date.now()}`);
