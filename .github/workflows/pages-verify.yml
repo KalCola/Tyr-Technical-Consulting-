@@ -82,7 +82,9 @@ jobs:
             robots.txt
             sitemap.xml
             index.html
+            
             404.html
+            privacy-policy.html
             manifest.webmanifest
             sw.js
             css/
