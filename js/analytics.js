@@ -141,7 +141,14 @@ safeGtag("event", eventName, payload);
     if (!anchor) return;
     var targetHref = anchor.getAttribute("href") || "";
     var utm = getUtm();
-    if (targetHref.indexOf("buy.stripe.com") !== -1 || targetHref.indexOf("donate.stripe.com") !== -1) {
+    var isStripeCheckout = false;
+    try {
+      var parsedHref = new URL(targetHref, window.location.href);
+      isStripeCheckout = parsedHref.hostname === "buy.stripe.com" || parsedHref.hostname === "donate.stripe.com";
+    } catch (urlErr) {
+      isStripeCheckout = false;
+    }
+    if (isStripeCheckout) {
       safeGtag("event", "begin_checkout", {
         checkout_url: targetHref.split("?")[0],
         campaign_source: utm.utm_source || "(direct)",
