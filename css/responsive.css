@@ -289,3 +289,23 @@ text-align: center;
     padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* Service catalog: 2 cards per row on mobile (stepper pages keep single-card layout) */
+@media (max-width: 859px) {
+  html[data-device="mobile"] .deck-grid.tool-view,
+  .deck-grid.tool-view {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .deck-grid.tool-view .card {
+    min-width: 0;
+  }
+  html[data-device="mobile"] .deck-grid.tool-view .card-bullets li,
+  .deck-grid.tool-view .card-bullets li,
+  html[data-device="mobile"] .deck-grid.tool-view .card-outcome,
+  .deck-grid.tool-view .card-outcome,
+  .deck-grid.tool-view .card-desc {
+    font-size: 13px;
+  }
+}
