@@ -196,3 +196,81 @@
     transform: translateY(0);
   }
 }
+
+/* Service catalog: 2 cards per row on mobile (stepper pages keep single-card layout) */
+@media (max-width: 859px) {
+  html[data-device="mobile"] .deck-grid.tool-view,
+  .deck-grid.tool-view {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .deck-grid.tool-view .card {
+    min-width: 0;
+  }
+  html[data-device="mobile"] .deck-grid.tool-view .card-bullets li,
+  .deck-grid.tool-view .card-bullets li,
+  html[data-device="mobile"] .deck-grid.tool-view .card-outcome,
+  .deck-grid.tool-view .card-outcome,
+  .deck-grid.tool-view .card-desc {
+    font-size: 13px;
+  }
+}
+
+/* Service catalog: widen container and use the width on desktop */
+@media (min-width: 860px) and (max-width: 1279px) {
+  .catalog-container:has(.deck-grid.tool-view) {
+    max-width: min(1240px, 94vw);
+  }
+  .deck-grid.tool-view {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (min-width: 1280px) {
+  .catalog-container:has(.deck-grid.tool-view) {
+    max-width: min(1600px, 94vw);
+  }
+  .deck-grid.tool-view {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .deck-grid.tool-view .card {
+    min-width: 0;
+  }
+}
+
+/* Service catalog: phones always 2 per row, even if the CSS viewport is wide
+   (landscape / desktop-mode WebView). Placed last with !important so it beats
+   the 860-1279px 3-per-row and >=1280px 4-per-row rules above; desktop
+   fine-pointer devices are unaffected. */
+html[data-device="mobile"] .deck-grid.tool-view {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+html[data-device="mobile"] .deck-grid.tool-view .card {
+  display: flex;
+  min-width: 0;
+}
+html[data-device="mobile"] .deck-grid.tool-view .card-bullets li,
+html[data-device="mobile"] .deck-grid.tool-view .card-outcome,
+html[data-device="mobile"] .deck-grid.tool-view .card-desc {
+  font-size: 13px !important;
+}
+@media (pointer: coarse) {
+  .deck-grid.tool-view {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .deck-grid.tool-view .card {
+    display: flex;
+    min-width: 0;
+  }
+  .deck-grid.tool-view .card-bullets li,
+  .deck-grid.tool-view .card-outcome,
+  .deck-grid.tool-view .card-desc {
+    font-size: 13px !important;
+  }
+}
