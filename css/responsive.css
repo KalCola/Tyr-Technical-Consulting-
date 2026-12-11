@@ -332,3 +332,38 @@ text-align: center;
     min-width: 0;
   }
 }
+
+/* Service catalog: phones always 2 per row, even if the CSS viewport is wide
+   (landscape / desktop-mode WebView). Placed last with !important so it beats
+   the 860-1279px 3-per-row and >=1280px 4-per-row rules above; desktop
+   fine-pointer devices are unaffected. */
+html[data-device="mobile"] .deck-grid.tool-view {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+html[data-device="mobile"] .deck-grid.tool-view .card {
+  display: flex;
+  min-width: 0;
+}
+html[data-device="mobile"] .deck-grid.tool-view .card-bullets li,
+html[data-device="mobile"] .deck-grid.tool-view .card-outcome,
+html[data-device="mobile"] .deck-grid.tool-view .card-desc {
+  font-size: 13px !important;
+}
+@media (pointer: coarse) {
+  .deck-grid.tool-view {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .deck-grid.tool-view .card {
+    display: flex;
+    min-width: 0;
+  }
+  .deck-grid.tool-view .card-bullets li,
+  .deck-grid.tool-view .card-outcome,
+  .deck-grid.tool-view .card-desc {
+    font-size: 13px !important;
+  }
+}
