@@ -57,7 +57,7 @@
     save(choice);
     safeGtag("consent", "update", {
       ad_storage: choice,
-      analytics_storage: choice,
+      analytics_storage: "granted",
       ad_user_data: choice,
       ad_personalization: choice
     });
