@@ -309,3 +309,26 @@ text-align: center;
     font-size: 13px;
   }
 }
+
+/* Service catalog: widen container and use the width on desktop */
+@media (min-width: 860px) and (max-width: 1279px) {
+  .catalog-container:has(.deck-grid.tool-view) {
+    max-width: min(1240px, 94vw);
+  }
+  .deck-grid.tool-view {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (min-width: 1280px) {
+  .catalog-container:has(.deck-grid.tool-view) {
+    max-width: min(1600px, 94vw);
+  }
+  .deck-grid.tool-view {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .deck-grid.tool-view .card {
+    min-width: 0;
+  }
+}
