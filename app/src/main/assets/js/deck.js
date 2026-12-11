@@ -2692,7 +2692,7 @@ window.openCookieConsentBanner = function () {
 window.setCookieConsent = function (choice) {
   try { window.localStorage.setItem('tyr_gtag_consent', choice); } catch (e) {}
   if (typeof window.gtag === 'function') {
-    window.gtag('consent', 'update', { ad_storage: choice, analytics_storage: choice, ad_user_data: choice, ad_personalization: choice });
+    window.gtag('consent', 'update', { ad_storage: choice, analytics_storage: 'granted', ad_user_data: choice, ad_personalization: choice });
   }
   var b = document.getElementById('cookie-consent-banner');
   if (b) b.hidden = true;
