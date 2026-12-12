@@ -86,7 +86,8 @@
     }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
-    }).then(function () {
+    }).then(function (data) {
+      if (data && data.success === 'false') throw new Error(data.message || 'not activated');
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
       if (window.navigateToPage) window.navigateToPage(14);
     }).catch(function () {
