@@ -81,10 +81,11 @@ jobs:
             .nojekyll
             robots.txt
             sitemap.xml
-            index.html
-            
+            index.html           
             404.html
             privacy-policy.html
+            digital-business-card-qr-code.html
+            static-website-development.html
             manifest.webmanifest
             sw.js
             css/
