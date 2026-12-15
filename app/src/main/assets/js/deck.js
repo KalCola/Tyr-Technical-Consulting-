@@ -12,6 +12,45 @@
   const LOCAL_DYNAMIC_ENDPOINT = './data/catalog.json';
 
   let catalogData = null;
+  const PLAIN_TITLES = {
+    "SVC-WEB-01": "Website Launch — You Own It",
+    "SVC-DOM-02": "Domain & Email Protection Setup",
+    "SVC-KIT-03": "QR Code & Fillable Form Kit",
+    "WEB-CARD-03": "Custom 3D Business Card",
+    "SVC-CAR-04": "Resume & Bid Document Overhaul",
+    "SVC-OPS-05": "E-Sign Document Kit (3 Documents)",
+    "SVC-BUY-06": "Buyer's Research Dossier",
+    "SVC-CMD-07": "Budget & Schedule C Hub",
+    "SVC-VLT-08": "Insurance & Legacy Document Vault",
+    "SVC-AUD-09": "Billing & Internet Dispute Kit",
+    "MOD-DNS-03": "DNS & Email Authentication Fix",
+    "MOD-EML-04": "Custom Email Alias Setup",
+    "MOD-FRM-05": "Single Fillable PDF or QR Card",
+    "WEB-LP-01": "Single-Page Bio & Link Hub",
+    "WEB-ST-02": "3-Section Starter Landing Page",
+    "SVC-LOK-10": "Digital Flyer & Ad Graphics Pack",
+    "SVC-GRM-11": "Privacy Scrub & Credit Freeze Help",
+    "SVC-FEN-12": "Free-Software Switch Kit",
+    "SUB-WEB-01": "Web & QR Care Retainer",
+    "SUB-DOM-02": "Domain & Email Shield Retainer",
+    "SUB-OPS-03": "Document & Vault Caretaker",
+    "SUB-FIN-04": "Expense Optimizer Retainer",
+    "SUB-BIL-05": "Bill Watchdog Retainer",
+    "SUB-ADM-06": "Back-Office Admin Concierge",
+    "RET-ALL-07": "Complete Care Retainer",
+    "SVC-SOP-11": "SOP & Knowledge Base Blueprint",
+    "SVC-SEC-12": "Workstation Hardening & DNS Profile",
+    "SVC-TAX-13": "1099 Contractor Schedule C Ledger",
+    "SVC-BCK-14": "3-2-1 Backup Runbook",
+    "SVC-DCK-15": "Proposal & Pitch Deck Kit",
+    "SVC-B2B-16": "Vendor Onboarding & Master Agreement Suite",
+    "SVC-B2B-17": "Anti-Phishing & Wire Transfer Protocol",
+    "B2B-SEC-01": "Monthly Cyber Hygiene Retainer",
+    "B2B-SLA-02": "Cloud & SaaS Spend Watchdog",
+    "B2B-LGL-03": "Vendor Contract Renewal Watch",
+    "B2B-SEO-04": "Uptime & Link Health Checks",
+    "B2B-SOP-05": "SOP Maintenance & Onboarding Desk"
+  };
   let currentPage = 11;
   let activeCardIndex = 0;
   let touchStartX = 0;
@@ -548,12 +587,13 @@ card.style.setProperty('--card-sec', realmColors[1]);
         </div>
       </div>
       <div class="card-top-titles">
-        <h3>${escapeHtml(svc.title)}</h3>
+        <h3>${escapeHtml(PLAIN_TITLES[svc.sku] || svc.title)}</h3>
+        ${PLAIN_TITLES[svc.sku] && PLAIN_TITLES[svc.sku] !== svc.title ? `<div class="card-brand-name">${escapeHtml(svc.title)}</div>` : ''}
       </div>
       ${outcomeHtml}
       <ul class="card-bullets">${bulletsHtml}</ul>
       <div class="card-footer">
-        <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Select &amp; Start Intake</button>
+        <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Start Intake</button>
       </div>
     `;
       deckGrid.appendChild(card);
@@ -2128,6 +2168,27 @@ card.style.setProperty('--card-sec', realmColors[1]);
     localStorage.setItem('tyr_work_orders', JSON.stringify(orders));
   }
 
+  function buildOrderDispatchLinks(order) {
+    const subjectText = `Work Order ${order.id} — ${order.serviceSku} (${order.clientName || 'Client'})`;
+    const bodyLines = [
+      `Work Order ID: ${order.id || ''}`,
+      `Client Name: ${order.clientName || ''}`,
+      `Business Name: ${order.businessName || ''}`,
+      `Email: ${order.email || ''}`,
+      `Phone: ${order.phone || ''}`,
+      `Service SKU: ${order.serviceSku || ''}`,
+      `Timeline: ${order.timeline || ''}`,
+      `Description: ${order.description || ''}`
+    ].join('\n');
+    const encodedSubject = encodeURIComponent(subjectText);
+    const encodedBody = encodeURIComponent(bodyLines);
+    return {
+      mailtoPrimary: `mailto:tyr@tyrprotocol.pro?cc=clover97@muse.ai&subject=${encodedSubject}&body=${encodedBody}`,
+      mailtoBackup: `mailto:clover97@muse.ai?subject=${encodedSubject}&body=${encodedBody}`,
+      smsPrimary: `sms:+16596669099?body=${encodedBody}`
+    };
+  }
+
   function buildOrderFromFields(prefix) {
     const name = document.getElementById(`${prefix}-name`)?.value.trim() || '';
     const business = document.getElementById(`${prefix}-business`)?.value.trim() || '';
@@ -2219,6 +2280,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
     e.preventDefault();
     const order = buildOrderFromFields('intake');
     saveOrder(order);
+  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
   };
@@ -2257,6 +2320,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
     const order = buildOrderFromFields('modal-intake');
     saveOrder(order);
     window.closeClientIntakeModal();
+  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
   };
@@ -2298,7 +2363,9 @@ card.style.setProperty('--card-sec', realmColors[1]);
         ? `<div style="text-align:center;padding:30px 10px;"><p style="color:var(--text-muted);font-size:13px;">No work orders submitted yet.</p><button onclick="navigateToPage(13)" class="btn-primary" style="margin-top:12px;">Launch Client Intake</button></div>`
         : orders
             .map(
-              (o) => `
+              (o) => {
+                const links = buildOrderDispatchLinks(o);
+                return `
             <div style="background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-family:var(--font-mono);font-weight:700;color:var(--text-gold);font-size:12px;">${escapeHtml(o.id)}</span>
@@ -2306,7 +2373,13 @@ card.style.setProperty('--card-sec', realmColors[1]);
               </div>
               <div style="margin-top:6px;font-size:13px;font-weight:600;color:#fff;">${escapeHtml(o.clientName)} ${o.businessName ? '• ' + escapeHtml(o.businessName) : ''}</div>
               <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">SKU: ${escapeHtml(o.serviceSku)} | Timeline: ${escapeHtml(o.timeline)}</div>
-            </div>`
+                              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                    <a href="${escapeHtml(links.mailtoPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_primary' })" style="font-size:11px;color:var(--text-gold);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Email tyr@tyrprotocol.pro</a>
+                    <a href="${escapeHtml(links.mailtoBackup)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_backup' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Fallback: clover97@muse.ai</a>
+                    <a href="${escapeHtml(links.smsPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'sms_primary' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">💬 SMS (659) 666-9099</a>
+                  </div>
+                </div>`;
+              }
             )
             .join('');
 
