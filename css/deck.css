@@ -1379,3 +1379,12 @@
   gap: 8px;
   margin-top: 4px;
 }
+
+.welcome-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.welcome-path-card{text-align:left;cursor:pointer;background:var(--bg-card,rgba(255,255,255,.04));border:1px solid var(--border-subtle,rgba(255,255,255,.15));border-radius:12px;padding:16px;color:inherit;font:inherit}
+.welcome-path-card:hover{border-color:var(--text-gold,#fbbf24)}
+.welcome-path-card h3{margin:0 0 6px;font-size:18px}
+.welcome-path-card p{margin:0 0 10px;opacity:.85;line-height:1.45}
+.welcome-path-card span{font-weight:700;color:var(--text-gold,#fbbf24)}
+.card-brand-name{opacity:.65;font-size:12px;margin-top:2px}
+@media(max-width:760px){.welcome-paths{grid-template-columns:1fr}}
