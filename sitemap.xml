@@ -1,32 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-                            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-    <url>
-        <loc>https://tyrprotocol.pro/</loc>
-        <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-        <loc>https://tyrprotocol.pro/privacy-policy</loc>
-        <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-        <loc>https://tyrprotocol.pro/digital-business-card-qr-code</loc>
-        <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-        <loc>https://tyrprotocol.pro/static-website-development</loc>
-        <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-        <loc>https://tyrprotocol.pro/small-business-cybersecurity-consulting</loc>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <url>
+    <loc>https://tyrprotocol.pro/</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://tyrprotocol.pro/privacy-policy</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://tyrprotocol.pro/digital-business-card-qr-code</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://tyrprotocol.pro/static-website-development</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://tyrprotocol.pro/small-business-cybersecurity-consulting</loc>
+  <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://tyrprotocol.pro/tyr-investment-privacy</loc>
-        <lastmod>2026-12-12</lastmod>
-    </url>
-    <url>
-        <loc>https://tyrprotocol.pro/examples</loc>
-        <lastmod>2026-12-16</lastmod>
-    </url>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://tyrprotocol.pro/career-conversion-privacy</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://tyrprotocol.pro/examples</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
 </urlset>
