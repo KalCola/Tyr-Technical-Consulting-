@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Privacy Policy | TYR Technical Consulting</title>
-  <meta name="description" content="Privacy Policy for TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR): zero-custody confidentiality, hosted payments via Stripe, no advertising trackers.">
+  <meta name="description" content="Privacy Policy for TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR): how intake, email delivery, browser storage, analytics consent, and hosted Stripe payments actually work.">
   <link rel="canonical" href="https://tyrprotocol.pro/privacy-policy">
   <meta name="theme-color" content="#dc2626">
   <meta name="color-scheme" content="dark">
@@ -33,24 +33,30 @@
     </div>
 
     <h1>Privacy Policy</h1>
-    <p class="policy-meta"><strong>Effective Date:</strong> November 27, 2026</p>
+    <p class="policy-meta"><strong>Effective Date:</strong> November 27, 2026 &bull; <strong>Last Updated:</strong> December 16, 2026</p>
     <p class="policy-meta"><strong>Entity:</strong> CALEB TR HOLCOMB d/b/a TYR Technical Consulting</p>
     <p class="policy-meta"><strong>Website:</strong> <a href="https://tyrprotocol.pro">https://tyrprotocol.pro</a></p>
     <p class="policy-meta"><strong>Contact:</strong> <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a></p>
 
-    <h2>1. Zero-Custody &amp; 0-Day Purge Doctrine</h2>
-    <p>TYR Technical Consulting operates under a strict <strong>Zero-Custody Confidentiality Doctrine</strong>:</p>
+    <!-- TEMPORARY WORDING (2026-12-16, Caleb): this section describes the current
+         FormSubmit-based intake routing accurately. Intent is to return to the
+         zero-custody policy state once revenue affords TYR's own form routing
+         endpoint. Do not restore the old absolutes until that system is live. -->
+    <h2>1. How Your Information Is Handled</h2>
+    <p>Our operating principle is <strong>zero custody</strong>: your files stay yours, we keep no client database, and we never sell your data. Here is exactly how the current systems work, in plain English:</p>
     <ul>
-      <li><strong>No Raw Financial Data Retained:</strong> Client financial statements, banking credentials, and sensitive intake records are never persisted to a database. Any diagnostic or intake artifacts are processed in volatile memory and purged upon deliverable acceptance (<strong>0-Day Purge</strong>).</li>
+      <li><strong>Intake form delivery:</strong> When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are sent through <strong>FormSubmit</strong> (formsubmit.co), a third-party email delivery service, which emails them to <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a> with a copy (CC) to TYR's assistant mailbox. If that delivery fails, the site opens your own email app with the same details pre-filled instead. FormSubmit processes the submission to deliver the email; TYR does not run a server-side intake database.</li>
+      <li><strong>Browser-local record:</strong> The site also saves a copy of your work-order details in your own browser's local storage (<code>localStorage</code>) on your device, so you can see your submitted requests. That copy lives on your device only, is <strong>not automatically deleted</strong>, and stays until you clear your browser/site data.</li>
+      <li><strong>Client files:</strong> Files you share for a job (for example statements for a billing audit) are used only for that job and deleted after delivery. We do not keep raw financial statements or banking credentials in a database.</li>
       <li><strong>Hosted Payments:</strong> All cardholder and payment processing is handled exclusively by Stripe Hosted Checkout (<code>buy.stripe.com</code>). TYR Technical Consulting never collects, processes, or stores raw payment card numbers.</li>
-      <li><strong>No Tracking Beacons or Ad SDKs:</strong> The storefront and Android application contain zero third-party advertising networks, behavioral tracking beacons, or telemetry harvesting SDKs.</li>
+      <li><strong>Analytics tag:</strong> The site loads Google's tag (Google Analytics 4, with a Google Ads configuration) — see Section 3 for exactly what runs by default and what stays off unless you consent. There are no other advertising networks or behavioral tracking SDKs.</li>
     </ul>
 
     <h2>2. Information You Voluntarily Provide</h2>
     <p>When you submit a consultation request, quote intake, or email to <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a>, we use the contact and project details you provide solely to scope, deliver, and invoice your requested service.</p>
 
     <h2>3. Cookies &amp; Analytics Consent</h2>
-    <p>This website uses Google Analytics with anonymized measurement enabled by default (IP anonymization on, no advertising identifiers). Advertising storage, ad user data, ad personalization, and Google Signals stay denied unless you grant consent through the site's cookie consent banner, and you can change that choice at any time from the same banner. No advertising networks or cross-site behavioral trackers are used.</p>
+    <p>This website uses Google Analytics with anonymized measurement enabled by default (IP anonymization on, no advertising identifiers). Advertising storage, ad user data, ad personalization, and Google Signals stay denied unless you grant consent through the site's cookie consent banner, and you can change that choice at any time from the same banner. Beyond Google's tag described here, no advertising networks or cross-site behavioral trackers are used, and your data is never sold.</p>
 
     <h2>4. Security &amp; Vulnerability Reporting</h2>
     <p>Transport security (HTTPS / TLS 1.2+) is enforced across <code>tyrprotocol.pro</code> and the Android client (<code>cleartextTrafficPermitted="false"</code>). For security disclosures, see <a href="https://github.com/KalCola/Tyr-Technical-Consulting-/blob/main/SECURITY.md">SECURITY.md</a> and <code>.well-known/security.txt</code>.</p>

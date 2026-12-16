@@ -1,17 +1,25 @@
 # Privacy Policy — TYR Technical Consulting
 
 **Effective Date:** November 27, 2026
+**Last Updated:** December 16, 2026
 **Entity:** CALEB TR HOLCOMB d/b/a TYR Technical Consulting
 **Website:** [https://tyrprotocol.pro](https://tyrprotocol.pro)
 **Contact:** [tyr@tyrprotocol.pro](mailto:tyr@tyrprotocol.pro)
 
-## 1. Zero-Custody & 0-Day Purge Doctrine
+<!-- TEMPORARY WORDING (2026-12-16, Caleb): describes current FormSubmit-based
+     intake routing accurately. Intent is to return to the zero-custody policy
+     state once revenue affords TYR's own form routing endpoint. Do not restore
+     the old absolutes until that system is live. -->
 
-TYR Technical Consulting operates under a strict **Zero-Custody Confidentiality Doctrine**:
+## 1. How Your Information Is Handled
 
-- **No Raw Financial Data Retained:** Client financial statements, banking credentials, and sensitive intake records are never persisted to a database. Any diagnostic or intake artifacts are processed in volatile memory and purged upon deliverable acceptance (`0-Day Purge`).
+Our operating principle is **zero custody**: your files stay yours, we keep no client database, and we never sell your data. Here is exactly how the current systems work, in plain English:
+
+- **Intake form delivery:** When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are sent through **FormSubmit** (formsubmit.co), a third-party email delivery service, which emails them to `tyr@tyrprotocol.pro` with a copy (CC) to TYR's assistant mailbox. If that delivery fails, the site opens your own email app with the same details pre-filled instead. FormSubmit processes the submission to deliver the email; TYR does not run a server-side intake database.
+- **Browser-local record:** The site also saves a copy of your work-order details in your own browser's local storage (`localStorage`) on your device, so you can see your submitted requests. That copy lives on your device only, is **not automatically deleted**, and stays until you clear your browser/site data.
+- **Client files:** Files you share for a job (for example statements for a billing audit) are used only for that job and deleted after delivery. We do not keep raw financial statements or banking credentials in a database.
 - **Hosted Payments:** All cardholder and payment processing is handled exclusively by Stripe Hosted Checkout (`buy.stripe.com`). TYR Technical Consulting never collects, processes, or stores raw payment card numbers.
-- **No Tracking Beacons or Ad SDKs:** The storefront and Android application contain zero third-party advertising networks, behavioral tracking beacons, or telemetry harvesting SDKs.
+- **Analytics tag:** The site loads Google's tag (Google Analytics 4, with a Google Ads configuration). Anonymized measurement runs by default (IP anonymization on, no advertising identifiers); advertising storage, ad user data, ad personalization, and Google Signals stay denied unless you grant consent through the site's cookie consent banner, and you can change that choice at any time from the same banner. Beyond Google's tag, there are no other advertising networks or behavioral tracking SDKs, and your data is never sold.
 
 ## 2. Information You Voluntarily Provide
 
