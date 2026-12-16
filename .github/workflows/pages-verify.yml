@@ -83,5 +83,5 @@ jobs:
             public/
             icons/
             .well-known/
-        if-no-files-found: error
-        retention-days: 1
+          if-no-files-found: error
+          retention-days: 1
