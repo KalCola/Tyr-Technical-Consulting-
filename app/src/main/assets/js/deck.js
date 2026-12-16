@@ -1295,7 +1295,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
   window.openStripeCheckoutModal = function (services) {
     const inquireSvc = (services || []).find((s) => /inquire/i.test(String(s.price || '')));
     if (inquireSvc) {
-      alert(`"${inquireSvc.title}" is priced by inquiry \u2014 there is no online checkout for it. Please use "Select & Start Intake" (Quote & Schedule) or text (659) 666-9099, and you will get a clear quote before any work starts.`);
+      alert(`"${inquireSvc.title}" is priced by inquiry \u2014 there is no online checkout for it. Please use "Select & Start Intake" (Request a Quote) or text (659) 666-9099, and you will get a clear quote before any work starts.`);
       return;
     }
     stripeModalServices = services && services.length ? services : [];
@@ -2249,9 +2249,9 @@ card.style.setProperty('--card-sec', realmColors[1]);
             </div>
           </div>
           <div>
-            <label style="font-size:11px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">Primary Service SKU</label>
-            <select id="intake-service" style="width:100%;padding:10px;margin-top:4px;border-radius:var(--radius-sm);background:var(--bg-attr);border:1px solid var(--border-subtle);color:#fff;font-size:13px;">
-              ${optionsHtml}
+            <label style="font-size:11px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">What do you need? *</label>
+            <select id="intake-service" required style="width:100%;padding:10px;margin-top:4px;border-radius:var(--radius-sm);background:var(--bg-attr);border:1px solid var(--border-subtle);color:#fff;font-size:13px;">
+              <option value="" selected>Choose a service…</option><option value="UNSURE">I'm not sure what I need</option>${optionsHtml}
             </select>
           </div>
           <div>
@@ -2280,7 +2280,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     e.preventDefault();
     const order = buildOrderFromFields('intake');
     saveOrder(order);
-  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.trackIntakeEvent?.('intake_attempt', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
   window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
@@ -2303,10 +2303,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
       window.navigateToPage(13);
       return;
     }
-    if (preSku) {
-      const sel = document.getElementById('modal-intake-service');
-      if (sel) sel.value = preSku;
-    }
+    const sel = document.getElementById('modal-intake-service');
+    if (sel) sel.value = preSku || '';
     modal.style.display = 'flex';
   };
 
@@ -2320,7 +2318,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     const order = buildOrderFromFields('modal-intake');
     saveOrder(order);
     window.closeClientIntakeModal();
-  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.trackIntakeEvent?.('intake_attempt', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
   window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
@@ -2340,7 +2338,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
 
   window.handleModalIntakePayNow = function () {
     const skuEl = document.getElementById('modal-intake-service');
-    const sku = skuEl ? skuEl.value : 'SVC-WEB-01';
+    const sku = skuEl ? skuEl.value : '';
+    if (!sku || sku === 'UNSURE') { alert('Choose a specific service to pay now, or send a quote request and TYR will help you pick.'); return; }
     const name = document.getElementById('modal-intake-name')?.value?.trim() || '';
     const email = document.getElementById('modal-intake-email')?.value?.trim() || '';
     const biz = document.getElementById('modal-intake-business')?.value?.trim() || '';
