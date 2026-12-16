@@ -653,7 +653,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     }
     if (pageNumber === 11) {
       if (pageHeaderTitle) pageHeaderTitle.textContent = 'Service Catalog';
-      if (pageHeaderSub) pageHeaderSub.textContent = 'Select a tier above and narrow by service type below.';
+      if (pageHeaderSub) pageHeaderSub.textContent = 'Pick a tier above. Then narrow by service type below.';
       renderAllRealmsPage(deckGrid);
       return;
     }
