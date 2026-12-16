@@ -86,6 +86,23 @@ a {
   text-decoration: none;
 }
 
+/* In-text content links must read as links (gold + underline).
+   Scoped to prose (p/li) and excluding button/card/nav-styled anchors,
+   which keep their own styling. */
+p a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand),
+li a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand) {
+  color: var(--text-gold, #E8CE7A);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+p a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):hover,
+p a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):focus-visible,
+li a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):hover,
+li a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):focus-visible {
+  color: #ffffff;
+  text-decoration-thickness: 2px;
+}
+
 button {
   font-family: inherit;
   cursor: pointer;
