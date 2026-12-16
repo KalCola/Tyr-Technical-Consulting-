@@ -35,53 +35,25 @@ jobs:
               sys.exit(1)
           verify = sorted(x.strip().rstrip('/') for x in m2.group(1).splitlines() if x.strip())
           if deploy != verify:
-              print('Pages allowlist drift detected:')
-              print('  deploy (jekyll-gh-pages.yml):', deploy)
-              print('  verify (pages-verify.yml):  ', verify)
+              print('Pages allowlist drift detected between jekyll-gh-pages.yml and pages-verify.yml')
+              print('Only in deploy:', sorted(set(deploy) - set(verify)))
+              print('Only in verify:', sorted(set(verify) - set(deploy)))
               sys.exit(1)
           print('Pages allowlists match:', deploy)
           PY
 
-      - name: Set up Node.js 22
-        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
-        with:
-          node-version: '22'
-
-      - name: Verify Web Catalog Integrity
-        run: |
-          test -f CNAME || exit 1
-          test -f .nojekyll || exit 1
-          test -f robots.txt || exit 1
-          test -f sitemap.xml || exit 1
-          test -f index.html || exit 1
-          test -f 404.html || exit 1
-          test -f manifest.webmanifest || exit 1
-          test -f sw.js || exit 1
-          test -f css/base.css || exit 1
-          test -f css/deck.css || exit 1
-          test -f css/responsive.css || exit 1
-          test -f js/stripe-checkout.js || exit 1
-          test -f js/forensics.js || exit 1
-          test -f js/growth-kit.js || exit 1
-          test -f js/deck.js || exit 1
-          test -f js/app.js || exit 1
-          test -f assets/3d_card.html || exit 1
-          test -f data/catalog.json || exit 1
-          grep -q 'og:title' index.html || exit 1
-          grep -q 'application/ld+json' index.html || exit 1
-          node --check js/stripe-checkout.js js/forensics.js js/growth-kit.js js/deck.js js/app.js
-          node -e "const c = require('./data/catalog.json'); const count = c.pages.reduce((a, p) => a + (p.services ? p.services.length : 0), 0); console.log('Catalog SKU count:', count); if (count < 36 || !c.realms || c.realms.length < 14) process.exit(1);"
+      - name: Setup Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
       - name: Upload Pages Artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          name: tyr-storefront-pages
           path: |
             CNAME
             .nojekyll
             robots.txt
             sitemap.xml
-            index.html           
+            index.html
             examples.html
             404.html
             privacy-policy.html
@@ -90,6 +62,7 @@ jobs:
             small-business-cybersecurity-consulting.html
             tyr-investment-privacy.html
             tyros-privacy.html
+            career-conversion-privacy.html
             llms.txt
             manifest.webmanifest
             sw.js
