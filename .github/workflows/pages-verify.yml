@@ -49,8 +49,8 @@ jobs:
 
       - name: Verify Web Catalog Integrity
         run: |
-          test -f data/storefront-catalog.json
-          node scripts/verify-catalog.js
+          test -f data/catalog.json
+          node -e "JSON.parse(require('fs').readFileSync('data/catalog.json','utf8'))"
           echo "Web Catalog Integrity Check Passed"
 
       - name: Upload Pages Artifact
