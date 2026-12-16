@@ -49,6 +49,7 @@
 
   function submit(prefix) {
     var d = gather(prefix);
+    if (!d.service) { alert('Please choose a service — or pick "I\'m not sure what I need".'); return; }
     if (!d.name || !d.email) {
       alert('Please fill out Client Full Name and Email first.');
       return;
@@ -60,7 +61,7 @@
       description: d.description, status: 'Submitted', createdAt: new Date().toISOString()
     });
     if (window.closeClientIntakeModal) window.closeClientIntakeModal();
-    window.trackIntakeEvent && window.trackIntakeEvent('generate_lead', {
+    window.trackIntakeEvent && window.trackIntakeEvent('intake_attempt', {
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'formsubmit_ajax'
     });
@@ -88,6 +89,10 @@
       return res.json();
     }).then(function (data) {
       if (data && data.success === 'false') throw new Error(data.message || 'not activated');
+      window.trackIntakeEvent && window.trackIntakeEvent('generate_lead', {
+        work_order_id: id, service_sku: d.service, timeline: d.timeline,
+        dispatch_channel: 'formsubmit_ajax'
+      });
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
       if (window.navigateToPage) window.navigateToPage(14);
     }).catch(function () {
