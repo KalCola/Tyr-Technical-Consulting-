@@ -25,29 +25,38 @@ jobs:
           deploy_yml = open('.github/workflows/jekyll-gh-pages.yml').read()
           m = re.search(r'for f in ([^;]+); do', deploy_yml)
           if not m:
-              print('Could not extract deploy allowlist from jekyll-gh-pages.yml')
+              print('::error::Could not find Pages deploy allowlist in jekyll-gh-pages.yml')
               sys.exit(1)
           deploy = sorted(x.strip() for x in m.group(1).split())
           verify_yml = open('.github/workflows/pages-verify.yml').read()
           m2 = re.search(r'Upload Pages Artifact.*?path: \|\n((?: {12}\S.*\n?)+)', verify_yml, re.S)
           if not m2:
-              print('Could not extract artifact path list from pages-verify.yml')
+              print('::error::Could not find Pages Verify allowlist')
               sys.exit(1)
           verify = sorted(x.strip().rstrip('/') for x in m2.group(1).splitlines() if x.strip())
           if deploy != verify:
-              print('Pages allowlist drift detected between jekyll-gh-pages.yml and pages-verify.yml')
-              print('Only in deploy:', sorted(set(deploy) - set(verify)))
-              print('Only in verify:', sorted(set(verify) - set(deploy)))
+              print('::error::Pages allowlist drift: deploy and verify lists must be updated together.')
+              print('Deploy only:', sorted(set(deploy) - set(verify)))
+              print('Verify only:', sorted(set(verify) - set(deploy)))
               sys.exit(1)
-          print('Pages allowlists match:', deploy)
+          print('Pages deploy/verify allowlists match:', len(deploy), 'entries')
           PY
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20'
+
+      - name: Verify Web Catalog Integrity
+        run: node scripts/verify-catalog.js
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
+          name: tyr-storefront-pages
           path: |
             CNAME
             .nojekyll
@@ -74,3 +83,5 @@ jobs:
             public/
             icons/
             .well-known/
+          if-no-files-found: error
+          retention-days: 1
