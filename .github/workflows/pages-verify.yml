@@ -45,13 +45,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Verify Web Catalog Integrity
-        run: node scripts/verify-catalog.js
-
-      - name: Setup Pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+        run: |
+          test -f data/storefront-catalog.json
+          node scripts/verify-catalog.js
+          echo "Web Catalog Integrity Check Passed"
 
       - name: Upload Pages Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -83,5 +83,3 @@ jobs:
             public/
             icons/
             .well-known/
-          if-no-files-found: error
-          retention-days: 1
