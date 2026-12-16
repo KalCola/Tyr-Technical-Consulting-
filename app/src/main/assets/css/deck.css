@@ -1392,3 +1392,5 @@
 .welcome-trust h3{margin:0 0 8px;font-size:20px}
 .welcome-trust p{margin:0 0 10px;line-height:1.5;opacity:.92}
 .welcome-trust ul{margin:0;padding-left:20px;line-height:1.55}
+.welcome-trust a{color:var(--text-gold,#E8CE7A);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.welcome-trust a:hover,.welcome-trust a:focus-visible{color:#fff;text-decoration-thickness:2px}
