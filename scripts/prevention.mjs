@@ -26,21 +26,21 @@ for (const f of jsFiles) {
 console.log('syntax checked ' + jsFiles.length + ' JS files');
 // 4) Cache version consistency: every js/css ?v= equals the sw.js release.
 const sw = fs.readFileSync('sw.js', 'utf8');
-const relMatch = sw.match(/tyr-protocol-v([0-9]+[.][0-9]+)/);
-if (!relMatch) fail('sw.js has no tyr-protocol-v<release> cache name');
+const relMatch = sw.match(/CACHE_NAME = '[^']*-v([A-Za-z0-9.]+)'/);
+if (!relMatch) fail('sw.js has no CACHE_NAME -v<release>');
 const release = relMatch ? relMatch[1] : '';
 for (const root of roots) {
   const htmlPath = path.join(root, 'index.html');
   if (!fs.existsSync(htmlPath)) continue;
   const html = fs.readFileSync(htmlPath, 'utf8');
   let seen = 0;
-  for (const m of html.matchAll(/[.](?:js|css)[?]v=([0-9]+(?:[.][0-9]+)*)/g)) {
+  for (const m of html.matchAll(/[.](?:js|css)[?]v=([A-Za-z0-9.]+)/g)) {
     seen++;
     if (m[1] !== release) fail(htmlPath + ' asset ?v=' + m[1] + ' != release ' + release + ' near ' + html.slice(Math.max(0, m.index - 40), m.index + 20).replaceAll(String.fromCharCode(10), ' '));
   }
   if (!seen) fail(htmlPath + ' has no versioned js/css assets');
   const swPath = path.join(root, 'sw.js');
-  if (root !== '.' && fs.existsSync(swPath) && !fs.readFileSync(swPath, 'utf8').includes('tyr-protocol-v' + release)) fail(swPath + ' cache version != ' + release);
+  if (root !== '.' && fs.existsSync(swPath) && !fs.readFileSync(swPath, 'utf8').includes('-v' + release)) fail(swPath + ' cache version != ' + release);
 }
 console.log('cache release ' + release);
 // 1) Static bare-function check.
