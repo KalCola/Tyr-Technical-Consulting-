@@ -19,7 +19,7 @@
     "webUrl": "https://tyrprotocol.pro/",
     "githubUrl": "https://github.com/kalcola/tyrs-technical-consultation-",
     "zeroCustodyPolicy": "0 Raw Financial Data Stored — Raw bank/utility statements are purged immediately (0-Day) upon audit completion; only the sanitized flat-grid ledger and savings report are retained.",
-    "statutoryDisclaimer": "Tyr Technical Consulting is an independent technical & administrative consulting practice (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions."
+    "statutoryDisclaimer": "Tyr Technical Consulting is an independent technical & administrative consulting practice (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541611), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions."
   },
   "deities": {
     "tyr": {
