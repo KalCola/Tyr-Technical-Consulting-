@@ -2880,7 +2880,7 @@ b.dataset.intakeSku); });
 function init() {
 if (!document.getElementById('deck-grid')) return;
 try { localStorage.removeItem('tyr_active_tier'); } catch (e) {}
-fetch('data/catalog.json').then(function (r) {
+fetch("data/catalog.json",{cache:"no-cache"}).then(function (r) {
 if (!r.ok) throw new Error('catalog'); return r.json(); })
 .then(function (d) {
 services = (d.pages || []).reduce(function (a, p) {
