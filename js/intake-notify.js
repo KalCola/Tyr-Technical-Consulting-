@@ -6,7 +6,7 @@
 (function () {
   var ENDPOINT = 'https://formsubmit.co/ajax/tyr@tyrprotocol.pro';
 
-  function val(id) {
+  function trackSafe(name, params) { try { if (window.trackIntakeEvent) window.trackIntakeEvent(name, params); } catch (e) { /* analytics must never block intake */ } } function val(id) {
     var el = document.getElementById(id);
     return el ? (el.value || '').trim() : '';
   }
@@ -79,7 +79,7 @@ function submit(prefix) {
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: 'TYR Work Order ' + id + ' — ' + d.service + ' (' + d.name + ')',
-        _cc: 'clover97@muse.ai',
+        _cc: 'clover97@muse.ai', _replyto: d.email,
         _template: 'table',
         _captcha: 'false',
         'Work Order ID': id,
