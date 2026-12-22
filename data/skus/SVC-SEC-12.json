@@ -1,0 +1,28 @@
+{
+  "page": 7,
+  "cardIndex": 1,
+  "realm": "asgard",
+  "runePill": "ᛉ ASGARD",
+  "meaning": "Workstation Fortress",
+  "title": "Remote Workstation Hardening & DNS Profile",
+  "price": "$155",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛉ Asgard"
+    ],
+    [
+      "Hosting",
+      "One-Time Kit"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "DoH MobileConfig + Hardening Guide",
+  "specTag": "Quad9 • DoH • Passkeys • 0 Cert",
+  "sku": "SVC-SEC-12",
+  "themeClass": "theme-asgard"
+}

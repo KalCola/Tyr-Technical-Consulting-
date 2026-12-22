@@ -1,0 +1,39 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+
+# Gradle and build caches
+.gradle/
+build/
+app/build/
+.build-outputs/
+.cxx/
+.externalNativeBuild/
+captures/
+.kotlin/
+
+# IDE configurations
+*.iml
+.idea/
+.DS_Store
+
+# Secrets, Keystores & Environment Credentials
+.env
+.env.local
+.env.production
+local.properties
+*.jks
+*.keystore
+my-upload-key.jks
+release.keystore
+
+# Node & web dependencies
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+.aistudio/

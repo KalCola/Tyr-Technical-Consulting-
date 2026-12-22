@@ -1,0 +1,28 @@
+{
+  "page": 7,
+  "cardIndex": 3,
+  "realm": "niflheim",
+  "runePill": "ᛟ NIFLHEIM",
+  "meaning": "3-2-1 Preservation",
+  "title": "Cold-Storage 3-2-1 Backup Runbook",
+  "price": "$175",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛟ Niflheim"
+    ],
+    [
+      "Hosting",
+      "Automation Kit"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "Automation Scripts + DR Manual",
+  "specTag": "3-2-1 Backup • Rclone • Zero-SaaS",
+  "sku": "SVC-BCK-14",
+  "themeClass": "theme-niflheim"
+}

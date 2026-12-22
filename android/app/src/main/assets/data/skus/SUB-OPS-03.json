@@ -1,0 +1,28 @@
+{
+  "page": 5,
+  "cardIndex": 2,
+  "realm": "nidavellir",
+  "runePill": "ᚷ NIDAVELLIR",
+  "meaning": "Vault Keeper",
+  "title": "Document & Vault Caretaker",
+  "price": "$85-$110 / mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚷ Nidavellir"
+    ],
+    [
+      "Hosting",
+      "Archive Caretaker"
+    ],
+    [
+      "Turnaround",
+      "48h SLA"
+    ]
+  ],
+  "badge": "Ops Retainer",
+  "specTag": "Contract Revisions • Backups",
+  "sku": "SUB-OPS-03",
+  "themeClass": "theme-nidavellir"
+}

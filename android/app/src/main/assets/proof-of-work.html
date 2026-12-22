@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Proof of Work: When the Internet Drops Every Time It Rains | TYR Technical Consulting</title>
+  <meta name="description" content="Anonymized proof of work: a shared POTS and VDSL2 pair that failed in wet weather, diagnosed at the NID with 52 V dry, 46 V wet, and 238 ohm loop resistance, with methods, evidence limits, and regulatory framework.">
+  <link rel="canonical" href="https://tyrprotocol.pro/proof-of-work">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <style>
+    body { background: #060609; color: #f4f5f8; font-family: sans-serif; margin: 0; }
+    .policy-wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.65; }
+    .policy-wrap a { color: #dc2626; }
+    .policy-head { border-bottom: 1px solid rgba(244,245,248,.14); padding-bottom: 16px; margin-bottom: 24px; }
+    .policy-head .brand { font-weight: 700; letter-spacing: .04em; text-decoration: none; color: #f4f5f8; }
+    .policy-head .brand span { color: #dc2626; }
+    h1 { font-size: 1.9rem; margin: 24px 0 8px; }
+    h2 { font-size: 1.2rem; margin: 32px 0 8px; color: #f4f5f8; }
+    .policy-meta { color: rgba(244,245,248,.72); margin: 4px 0; }
+    li { margin: 8px 0; }
+    .policy-foot { border-top: 1px solid rgba(244,245,248,.14); margin-top: 40px; padding-top: 16px; color: rgba(244,245,248,.72); font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <main class="container" style="max-width:900px;margin:0 auto;padding:2rem 1rem;line-height:1.7">
+<p><a href="examples.html">Sample deliverables</a> | <a href="index.html">TYR Technical Consulting</a></p>
+<h1>Proof of Work: When the Internet Drops Every Time It Rains</h1><section class="exec-summary"><h2>Executive summary</h2><p>TYR Technical Consulting delivers flat-rate websites, email protection, and cost audits with documented scope and pricing before work begins.</p><p>Evidence below includes 311 Stellantis training records, SAM.gov registration, and sample deliverables you can review before engaging.</p></section>
+<p><em>An anonymized, sanitized audit summary. Client, location, route, account, and identifying details are withheld. Metrics that are pertinent to the diagnosis are kept; generalized telemetry is described without raw identifiers.</em></p>
+<p>A shared copper pair carried both traditional voice service (POTS) and VDSL2 broadband. In wet weather the connection lost sync, latency spiked, and sessions dropped. Repeated trouble tickets and gateway replacements had not produced plant remediation, so the question was narrow: what could be proven, lawfully and safely, from the customer side of the demarcation point?</p>
+<h2>1. Scope and limits</h2>
+<p>Testing was confined to the network interface device (NID) and customer-side wiring, consistent with the demarcation concepts in 47 CFR 68.3 and the customer-premises equipment framework in 47 CFR 68.105. No carrier enclosure was opened. Visual observations were made only from lawful vantage points. This was technical diagnostic work, not professional-engineering (PE) work and not legal advice, and it did not purport to inspect or certify carrier plant.</p>
+<h2>2. Methods</h2>
+<ul><li>CAT IV-rated digital multimeter and amp clamp measurements at the NID.</li><li>Dry-weather and wet-weather line voltage and loop-resistance readings.</li><li>Gateway telemetry snapshots, with counters reset between observations so changes could be compared rather than inherited.</li><li>Visual inspection of customer-side and lawfully visible outside-plant conditions.</li><li>A modeled clean-loop baseline, temperature-adjusted, used only to estimate what a healthy loop of comparable characteristics should look like. Modeled values are estimates, not readings, and are labeled that way.</li></ul>
+<h2>3. Evidence classes: what each can and cannot prove</h2>
+<table><thead><tr><th>Evidence class</th><th>Can show</th><th>Cannot show by itself</th></tr></thead><tbody>
+<tr><td>Direct measurement at the NID</td><td>Voltage and loop resistance actually present at the demarcation point, dry versus wet.</td><td>The exact splice, segment, or carrier-side component causing a change.</td></tr>
+<tr><td>Gateway telemetry</td><td>Retrains, loss of signal, training errors, unavailable time, forward-error-correction (FEC) and cyclic-redundancy-check (CRC) error escalation, and session behavior.</td><td>Physical cause; telemetry is a symptom record, not a plant inspection.</td></tr>
+<tr><td>Visual observation</td><td>Visible defects such as moisture, debris, unsupported or kinked drop cable, missing bonding, and routing problems.</td><td>Internal conductor condition or faults inside sealed carrier plant.</td></tr>
+<tr><td>Modeled baseline</td><td>Whether measured resistance is plausibly explained by a clean loop or is in excess of it.</td><td>A measured fact; a model is an estimate with assumptions.</td></tr>
+</tbody></table>
+<h2>4. Findings</h2>
+<h3>Electrical measurements</h3>
+<p>Dry-weather line voltage measured <strong>52 V</strong>. In wet weather it measured <strong>46 V</strong>, a <strong>6 V drop</strong> correlated with the failure condition. Loop resistance measured <strong>238 ohms</strong>, above the temperature-adjusted modeled clean-loop baseline. Excess resistance of that kind is consistent with added splices, corrosion, moisture ingress, or a combination of them; it is not, by itself, proof of which one.</p>
+<h3>Telemetry</h3>
+<p>Gateway telemetry showed marginal operation with retrains, loss-of-signal and training errors, and unavailable time. FEC counts were very large and CRC errors escalated in wet weather, the classic signature of a physical layer working hard and then failing to correct. Sessions dropped silently while gateway uptime continued, and logs showed transport drops. After rain, the physical layer could pass while encapsulation or DNS failed, which is why a simple sync light or a single speed test did not capture the fault.</p>
+<h3>Visual defects</h3>
+<ul><li>A warped riser with wet debris.</li><li>An unoccupied terminal bypassed by a spare pair, suggesting prior workarounds rather than plant repair.</li><li>A long, unsupported drop with a kink where rain beaded and ran.</li><li>Unshielded cable routed close to coax and metal, bundled with it.</li><li>No ground rod at the relevant point and a severed shield, contrasted with a neighboring bond that was intact.</li></ul>
+<p>Grounding and bonding matter here for noise, lightning exposure, and pair balance. They do not explain a float-voltage change by themselves, and this audit did not claim they did.</p>
+<h2>5. Fault convergence, and its limit</h2>
+<ol><li>Wet weather reproducibly changed the electrical measurements at the NID.</li><li>Measured loop resistance exceeded a modeled clean baseline.</li><li>Telemetry error escalation matched a deteriorating physical layer, not a single bad gateway.</li><li>Visible moisture, routing, support, and bonding defects provided plausible physical pathways for exactly that behavior.</li></ol>
+<p>Together, those four lines converge on outside-plant or drop-side physical degradation rather than customer equipment. The honest limit is equally important: pinpointing the exact splice or segment requires carrier-side testing such as time-domain reflectometry (TDR), mechanized loop testing (MLT), and insulation-resistance testing. Voice service on the same pair is a separate service with its own obligations and should be tested and reported separately, not assumed healthy because broadband sometimes syncs.</p>
+<h2>6. Regulatory framework (informational)</h2>
+<p>The demarcation point separates carrier responsibility from customer-premises responsibility, which is why NID-side evidence matters and why this audit stayed on the customer side of it. Broadband has generally been treated under a Title I information-service framework while traditional voice remains a Title II telecommunications service, so the same copper pair can carry services with different regulatory treatment. Provisions often discussed in this context include 47 U.S.C. 201(b) (just and reasonable practices), 202(a) (unjust or unreasonable discrimination), and 206-208 (carrier liability and complaints), together with network-change and discontinuance rules such as 47 CFR 51.325 and 51.333, and the certificate and discontinuance framework in 47 U.S.C. 214 and 47 CFR 63.71. Those are benchmarks for framing questions, not a finding that any carrier violated them. State public-service-commission processes vary, and some states have limited or opted out of parts of retail broadband oversight, so the generalized state path is to ask the commission what it can and cannot take. Rural Utilities Service (RUS) construction standards and the NEC/NESC are useful workmanship and safety benchmarks, subject to the authority having jurisdiction (AHJ). None of this section is legal advice or a regulatory determination.</p>
+<h2>7. Remediation that would actually test the diagnosis</h2>
+<ul><li>Repair or replace defective enclosures, riser, and drop sections; remove moisture and debris pathways.</li><li>Correct support, kinking, separation from coax and metal, shielding, grounding, and bonding.</li><li>Retest at the NID after remediation in both dry and wet conditions.</li><li>Verify broadband sync, error counters, and session stability, and separately verify voice service quality.</li><li>Keep counters reset and timestamped in the carrier ticket so before-and-after evidence is comparable.</li></ul>
+<h2>8. Honest status</h2>
+<p>At publication, this matter was <strong>not resolved</strong> and was awaiting carrier and/or regulator action. No carrier admission, credit, settlement, or completed repair is claimed. Publishing the method and the sanitized evidence is the point: a customer-side record that a carrier, regulator, or independent technician can reproduce and either confirm or refute.</p>
+<h2>9. Qualifications</h2>
+<p>TYR Technical Consulting brings 8+ years of electrical and diagnostic experience across automotive, residential, and structured-cabling work, including acting-supervisor responsibility. TYR is not a licensed professional engineer (PE), and this page does not hold the work out as PE or legal work.</p>
+<h2>10. The ask</h2>
+<p>If your connection fails with the weather, ask for NID-side evidence in writing: dry and wet voltage, loop resistance, reset error counters, and a plant-side test plan. Replacing gateways without measuring the pair is guessing. If you want that evidence gathered and documented before the next ticket, <a href="index.html">start an intake with TYR</a>.</p>
+<h2>Source register</h2>
+<ul>
+<li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-68">47 CFR Part 68 (eCFR)</a>, including 68.3 and 68.105.</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/47/201">47 U.S.C. 201</a>, <a href="https://www.law.cornell.edu/uscode/text/47/202">202</a>, <a href="https://www.law.cornell.edu/uscode/text/47/206">206</a>, <a href="https://www.law.cornell.edu/uscode/text/47/214">214</a>.</li>
+<li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-51">47 CFR Part 51 (eCFR)</a>, including 51.325 and 51.333.</li>
+<li><a href="https://www.ecfr.gov/current/title-47/section-63.71">47 CFR 63.71 (eCFR)</a>.</li>
+<li><a href="https://www.rd.usda.gov/programs-services/telecommunications-programs">USDA Rural Development telecommunications programs (RUS)</a>.</li>
+</ul>
+<p><em>Disclaimer: This anonymized summary is illustrative proof of method, not a guarantee of any outcome, repair, credit, or regulatory result in any other case. Examples, audits, and proofs are based on information available when prepared; verify findings and get qualified legal, engineering, or other licensed advice before acting.</em></p>
+<section class="legal-reference-notice" aria-label="Legal and Regulatory Reference Notice"><h3>Legal and Regulatory Reference Notice</h3><p>This report contains factual observations, technical measurements, investigative findings, and references to laws, regulations, statutes, codes, standards, and other materials identified as potentially relevant to the matters examined.</p><p>These references are provided for informational and investigative purposes only. They are not legal advice, a legal opinion, or a determination of any party's legal rights, obligations, liability, or available remedies. Laws, regulations, interpretations, and applicable requirements may change, and their applicability may depend on jurisdiction, circumstances, exceptions, and other limitations.</p><p>The factual accuracy, current validity, interpretation, and applicability of cited legal and regulatory materials should be independently verified by a qualified legal representative before reliance or use in any legal, regulatory, or administrative proceeding.</p><p>Please consult your legal representative to verify the cited authorities and determine their applicability to your circumstances.</p><p>TYR Technical Consulting provides technical investigation, documentation, and research services. It does not provide legal representation or legal services.</p></section><section class="clean-loop-note"><h2>Clean-loop baseline</h2><p>Deferred (DOC-002): no numeric clean-loop baseline is published until a source-supported modeled value with stated gauge, length and temperature assumptions is documented. No number is claimed here.</p></section></main>
+</body>
+</html>

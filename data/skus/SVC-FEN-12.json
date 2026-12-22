@@ -1,0 +1,28 @@
+{
+  "page": 4,
+  "cardIndex": 7,
+  "realm": "jotunheim",
+  "runePill": "ᚦ JOTUNHEIM",
+  "meaning": "Unbound Sovereign",
+  "title": "Fenrir Free-Software Switch Kit",
+  "price": "$135",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚦ Jotunheim"
+    ],
+    [
+      "Hosting",
+      "Migration Playbook"
+    ],
+    [
+      "Turnaround",
+      "48h Delivery"
+    ]
+  ],
+  "badge": "FOSS Liberation",
+  "specTag": "Zero-Subscription Migration",
+  "sku": "SVC-FEN-12",
+  "themeClass": "theme-jotunheim"
+}

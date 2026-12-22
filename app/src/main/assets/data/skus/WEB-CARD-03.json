@@ -1,0 +1,28 @@
+{
+  "page": 1,
+  "cardIndex": 3,
+  "realm": "ivaldis-workshop",
+  "runePill": "ᛟ ÍVALDI'S WORKSHOP",
+  "meaning": "Ívaldi's Workshop • Interactive 3D Card Craft",
+  "title": "Custom 3D Business Card",
+  "price": "Inquire",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛟ Ívaldi's Workshop"
+    ],
+    [
+      "Hosting",
+      "$0/Mo Static"
+    ],
+    [
+      "Turnaround",
+      "Quoted After Inquiry"
+    ]
+  ],
+  "badge": "Add-On or Standalone",
+  "specTag": "HTML5 • 3D Card • QR",
+  "sku": "WEB-CARD-03",
+  "themeClass": "theme-ivaldis-workshop"
+}
