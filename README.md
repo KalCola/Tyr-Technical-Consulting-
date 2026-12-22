@@ -89,3 +89,13 @@ cd Tyr-Technical-Consulting-
 ## Service area, hours, and agreement by use
 
 TYR Technical Consulting is a sole-proprietorship, service-area business with no public storefront or walk-in address. Most work is 100% remote across the United States; on-site work is by appointment only, when agreed in writing, within the Northwest Alabama service area. Most-active hours are Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time; not on-call or emergency service. Online inquiry intake may be submitted at any time (24-hour inquiry intake only, not 24-hour response). By using the website, submitting intake, or engaging TYR services, you agree to the [Privacy Policy](privacy-policy.html), [Terms of Service / Service Agreement Disclosure](terms.html), and legal disclaimers; if you do not agree, do not use, submit, or engage. This does not replace a signed agreement or factual declaration where required.
+
+## Tonight: consent, legal, intake, alignment, and proof of work (2026-12-21)
+
+- Microsoft Clarity is consent-gated (loads only after Accept; Decline keeps it off). See [Privacy Policy](privacy-policy.html) for Google Analytics, FormSubmit, assistant-mailbox copy, localStorage, Stripe, retention, and deletion.
+- Legal disclaimer / legal reference notice lives in full on the [Privacy Policy](privacy-policy.html), [Terms of Service](terms.html), and [proof-of-work](proof-of-work.html) pages. Homepage and secondary-page footers keep short links and a brief notice instead of a long legal wall.
+- Intake-form timeout handling was fixed so slow submissions do not leave the form stuck.
+- Service area and hours: 100% remote across the United States; on-site by appointment only, when agreed in writing, within the Northwest Alabama service area; sole proprietorship / service-area business with no public storefront or walk-in address; most-active Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time, not on-call; 24-hour online inquiry intake only, not 24-hour response.
+- By using the website, submitting intake, or engaging TYR services, visitors agree to the Privacy Policy, Terms of Service / Service Agreement Disclosure, and legal disclaimers; if they do not agree, they should not use, submit, or engage. This does not replace a signed agreement or factual declaration where required.
+- Anonymized [proof of work](proof-of-work.html): shared POTS+VDSL2 pair failing in wet weather, diagnosed at the NID (52 V dry, 46 V wet, 238 ohm), with methods, evidence limits, regulatory framework, and honest unresolved status. Linked from the homepage and [sample deliverables](examples.html).
+- See [CHANGELOG.md](CHANGELOG.md).

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21
+
+- Microsoft Clarity is consent-gated: it loads only after Accept in the consent banner; Decline keeps Clarity off. Google Analytics anonymous measurement and consent choices are described in the Privacy Policy.
+- Added the legal disclaimer / legal reference notice and kept its full text on the Privacy Policy, Terms, and proof-of-work pages rather than as a long homepage footer wall; homepage and secondary-page footers now carry short links and a brief notice.
+- Fixed intake-form timeout handling so a slow submission does not leave the form stuck or silently lose the inquiry.
+- Alignment cleanup: service-area and hours are stated consistently (100% remote across the United States; on-site by appointment only, when agreed in writing, within the Northwest Alabama service area; no public storefront or walk-in address; most-active Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time, not on-call; 24-hour online inquiry intake only, not 24-hour response). Catalog 24-hour SLA/turnaround claims were softened to most-active-hours targets.
+- Privacy Policy clarified FormSubmit delivery, assistant-mailbox copy, browser localStorage, Google Analytics / consent-gated Microsoft Clarity, Stripe, retention, and deletion requests.
+- Added Terms of Service / Service Agreement Disclosure (scope, flat-rate and hourly work, deliverables and outright client ownership with no lock-in, payment, revisions, liability limits in plain English, and not legal/PE advice). By using the website, submitting intake, or engaging TYR services, visitors agree to the Privacy Policy, Terms, and legal disclaimers; if they do not agree, they should not use, submit, or engage. This does not replace a signed agreement or factual declaration where required. Intake acknowledgement references the Privacy Policy, Terms, and disclaimers.
+- Added anonymized proof-of-work page: "When the internet drops every time it rains" (shared POTS+VDSL2 pair; 52 V dry, 46 V wet, 238 ohm loop resistance; generalized FEC/CRC/UAS telemetry; methods, evidence limits, regulatory framework, honest unresolved status), linked from the homepage and sample deliverables, with sitemap, llms.txt, deploy/verify allowlists, and APK mirrors synced.
+
+
 Newest first, short bullets — the TL;DR of what changed in this repo.
 
 ## 2026-12-05
