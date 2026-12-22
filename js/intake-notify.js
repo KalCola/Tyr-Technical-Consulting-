@@ -66,7 +66,7 @@ function submit(prefix) {
       phone: d.phone, serviceSku: d.service, timeline: d.timeline,
       description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
-    try { if (window.closeClientIntakeModal) window.closeClientIntakeModal(); } catch (e) {}
+    try { if (window.closeClientIntakeModal) window.closeClientIntakeModal(); } catch (e) {} trackSafe('intake_dispatch_click', {
     
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'formsubmit_ajax'
@@ -93,10 +93,10 @@ function submit(prefix) {
         'Submitted From': window.location.href
       })
     }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.ok) throw new Error('HTTP ' + res.status); trackSafe('generate_lead', {
       return res.json();
     }).then(function (data) {
-      clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated');
+      clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated'); trackSafe('generate_lead', {
       
         work_order_id: id, service_sku: d.service, timeline: d.timeline,
         dispatch_channel: 'formsubmit_ajax'
