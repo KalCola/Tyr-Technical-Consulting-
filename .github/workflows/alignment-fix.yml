@@ -1,0 +1,39 @@
+name: alignment-fix
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/alignment-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply alignment cleanup
+        run: |
+          set -e
+          python3 _fix.py
+          python3 - <<'PY'
+          import os
+          for f in ['sw.js','scripts/sync.js']:
+              if os.path.exists(f):
+                  s=open(f).read()
+                  s=s.replace("'privacy-policy.html terms.html'", "'privacy-policy.html','terms.html'")
+                  s=s.replace('"privacy-policy.html terms.html"', '"privacy-policy.html","terms.html"')
+                  open(f,'w').write(s)
+          s=open('terms.html').read()
+          if 'href="privacy-policy.html">Privacy Policy' not in s and '</footer>' in s:
+              s=s.replace('</footer>','<p><a href="privacy-policy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a></p></footer>',1)
+              open('terms.html','w').write(s)
+          print('post-fix ok')
+          PY
+          node scripts/build-html.js
+          python3 _fix.py --mirrors
+          rm -f _fix.py out.txt fix.py .github/workflows/alignment-fix.yml
+          git config user.name 'KalCola'
+          git config user.email 'colacal43@gmail.com'
+          git add -A
+          git diff --cached --stat
+          git commit -m 'Align service area, hours, privacy, terms, and disclaimers'
+          git push
