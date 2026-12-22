@@ -41,10 +41,12 @@ jobs:
           PY
           node scripts/build-html.js
           python3 _fix.py --mirrors
-          rm -f _fix.py out.txt fix.py .github/workflows/alignment-fix.yml
+          rm -f _fix.py out.txt fix.py
+          git checkout -- .github/workflows/jekyll-gh-pages.yml .github/workflows/pages-verify.yml || true
           git config user.name 'KalCola'
           git config user.email 'colacal43@gmail.com'
+          git checkout -B alignment-cleanup
           git add -A
           git diff --cached --stat
           git commit -m 'Align service area, hours, privacy, terms, and disclaimers'
-          git push
+          git push -f origin alignment-cleanup
