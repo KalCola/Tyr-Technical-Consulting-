@@ -49,7 +49,7 @@ Schedule 1-on-1 discovery calls with Caleb Holcomb for architecture reviews, inc
 
 Caleb TR Holcomb d/b/a TYR
 Computer Systems Design (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210)
-Administrative & Management Consulting (NAICS 541512)
+Administrative & Management Consulting (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210)
 https://tyrprotocol.pro • tyr@tyrprotocol.pro
 ```
 
