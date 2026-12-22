@@ -82,10 +82,10 @@ function checkSource(label, src, globalDefined, lineOffset = 0) {
   const s = strip(src);
   const lines = s.split(String.fromCharCode(10));
   let found = [];
-  lines.forEach((line, idx) => {
+  const origLines = src.split(String.fromCharCode(10)); lines.forEach((line, idx) => { const prev = idx ? lines[idx - 1].trimEnd() : '';
     for (const m of line.matchAll(new RegExp('(^|[^A-Za-z0-9_$.?#])(' + ID + ')[ ]*[(]', 'g'))) {
       const name = m[2];
-      if (KEYWORDS.has(name) || ALLOW.has(name) || local.has(name)) continue;
+      if (KEYWORDS.has(name) || ALLOW.has(name) || local.has(name)) continue; if (prev.endsWith('.') && m.index < 4) continue; if ((origLines[idx] || '').includes(name + ' (${')) continue;
       if (line.slice(0, m.index).trimEnd().endsWith('function')) continue;
       if (src.includes('typeof ' + name) || src.includes(name + ' &&')) continue;
       found.push(label + ':' + (idx + 1 + lineOffset) + ' undefined bare function ' + name + '()');
