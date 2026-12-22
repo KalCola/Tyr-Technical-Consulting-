@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Privacy Policy | TYR Technical Consulting</title>
+  <meta name="description" content="Privacy Policy for TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR): how intake, email delivery, browser storage, analytics consent, and hosted Stripe payments actually work.">
+  <link rel="canonical" href="https://tyrprotocol.pro/privacy-policy">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <style>
+    body { background: #060609; color: #f4f5f8; font-family: sans-serif; margin: 0; }
+    .policy-wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.65; }
+    .policy-wrap a { color: #dc2626; }
+    .policy-head { border-bottom: 1px solid rgba(244,245,248,.14); padding-bottom: 16px; margin-bottom: 24px; }
+    .policy-head .brand { font-weight: 700; letter-spacing: .04em; text-decoration: none; color: #f4f5f8; }
+    .policy-head .brand span { color: #dc2626; }
+    h1 { font-size: 1.9rem; margin: 24px 0 8px; }
+    h2 { font-size: 1.2rem; margin: 32px 0 8px; color: #f4f5f8; }
+    .policy-meta { color: rgba(244,245,248,.72); margin: 4px 0; }
+    li { margin: 8px 0; }
+    .policy-foot { border-top: 1px solid rgba(244,245,248,.14); margin-top: 40px; padding-top: 16px; color: rgba(244,245,248,.72); font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <main class="policy-wrap">
+    <div class="policy-head">
+      <a class="brand" href="./index.html">TYR <span>Technical Consulting</span></a>
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="policy-meta"><strong>Effective: December 21, 2026</strong> November 27, 2026 &bull; <strong>Last Updated:</strong> December 16, 2026</p>
+    <p class="policy-meta"><strong>Entity:</strong> CALEB TR HOLCOMB d/b/a TYR Technical Consulting</p>
+    <p class="policy-meta"><strong>Website:</strong> <a href="https://tyrprotocol.pro">https://tyrprotocol.pro</a></p>
+    <p class="policy-meta"><strong>Contact:</strong> <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a></p>
+
+    <!-- TEMPORARY WORDING (2026-12-16, Caleb): this section describes the current
+         FormSubmit-based intake routing accurately. Intent is to return to the
+         zero-custody policy state once revenue affords TYR's own form routing
+         endpoint. Do not restore the old absolutes until that system is live. -->
+    <h2>1. How Your Information Is Handled</h2>
+    <p>Our operating principle is <strong>zero custody</strong>: your files stay yours, we keep no client database, and we never sell your data. Here is exactly how the current systems work, in plain English:</p>
+    <ul>
+      <li><strong>Intake form delivery:</strong> When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are sent through <strong>FormSubmit</strong> (formsubmit.co), a third-party email delivery service, which emails them to <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a> with a copy (CC) to TYR's assistant mailbox. If that delivery fails, the site opens your own email app with the same details pre-filled instead. FormSubmit processes the submission to deliver the email; TYR does not run a server-side intake database.</li>
+      <li><strong>Browser-local record:</strong> The site also saves a copy of your work-order details in your own browser's local storage (<code>localStorage</code>) on your device, so you can see your submitted requests. That copy lives on your device only, is <strong>not automatically deleted</strong>, and stays until you clear your browser/site data.</li>
+      <li><strong>Client files:</strong> Files you share for a job (for example statements for a billing audit) are used only for that job and deleted after delivery. We do not keep raw financial statements or banking credentials in a database.</li>
+      <li><strong>Hosted Payments:</strong> All cardholder and payment processing is handled exclusively by Stripe Hosted Checkout (<code>buy.stripe.com</code>). TYR Technical Consulting never collects, processes, or stores raw payment card numbers.</li>
+      <li><strong>Analytics tag:</strong> The site loads Google's tag (Google Analytics 4, with a Google Ads configuration) — see Section 3 for exactly what runs by default and what stays off unless you consent. Microsoft Clarity (project zvty86o3l2) also loads for heatmaps and session replay, with ConsentV2 denied by default (no consent cookies, anonymized) and granted only after Accept.</li>
+    </ul>
+
+    <h2>2. Information You Voluntarily Provide</h2>
+    <p>When you submit a consultation request, quote intake, or email to <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a>, we use the contact and project details you provide solely to scope, deliver, and invoice your requested service.</p>
+
+    <h2>3. Cookies &amp; Analytics Consent</h2>
+    <p>This website uses Google Analytics with anonymized measurement enabled by default (IP anonymization on, no advertising identifiers). Advertising storage, ad user data, ad personalization, and Google Signals stay denied unless you grant consent through the site's cookie consent banner, and you can change that choice at any time from the same banner. Microsoft Clarity is granted only after Accept, the same choice that grants Google personal-data analytics; declining keeps Clarity cookies (_clck, _clsk) and session identification off, and Clarity data goes to clarity.ms and c.bing.com. Beyond the Google and Microsoft tags described here, no advertising networks or other cross-site behavioral trackers are used, and your data is never sold.</p>
+
+    <h2>4. Security &amp; Vulnerability Reporting</h2>
+    <p>Transport security (HTTPS / TLS 1.2+) is enforced across <code>tyrprotocol.pro</code> and the Android client (<code>cleartextTrafficPermitted="false"</code>). For security disclosures, see <a href="https://github.com/KalCola/Tyr-Technical-Consulting-/blob/main/SECURITY.md">SECURITY.md</a> and <code>.well-known/security.txt</code>.</p>
+
+    <div class="policy-foot">
+      <p>TYR Technical Consulting &bull; <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a> &bull; Primary: (659) 666-9099 &bull; Secondary: (659) 257-8043 &bull; <a href="./index.html">Back to home</a></p>
+    </div>
+  <section class="legal-reference-notice" aria-label="Legal and Regulatory Reference Notice"><h3>Legal and Regulatory Reference Notice</h3><p>This report contains factual observations, technical measurements, investigative findings, and references to laws, regulations, statutes, codes, standards, and other materials identified as potentially relevant to the matters examined.</p><p>These references are provided for informational and investigative purposes only. They are not legal advice, a legal opinion, or a determination of any party's legal rights, obligations, liability, or available remedies. Laws, regulations, interpretations, and applicable requirements may change, and their applicability may depend on jurisdiction, circumstances, exceptions, and other limitations.</p><p>The factual accuracy, current validity, interpretation, and applicability of cited legal and regulatory materials should be independently verified by a qualified legal representative before reliance or use in any legal, regulatory, or administrative proceeding.</p><p>Please consult your legal representative to verify the cited authorities and determine their applicability to your circumstances.</p><p>TYR Technical Consulting provides technical investigation, documentation, and research services. It does not provide legal representation or legal services.</p></section><section class="legal-alignment"><h2>Agreement by use</h2><p>By using this website, submitting an intake form, or engaging TYR services, you agree to the <a href="privacy-policy.html">Privacy Policy</a>, the <a href="terms.html">Terms of Service / Service Agreement Disclosure</a>, and the legal disclaimers on this site. If you do not agree, do not use this website, submit an intake form, or engage TYR services. This use-based acceptance does not replace a signed agreement, invoice terms, or a factual declaration where one is required; if a signed agreement conflicts with these pages, the signed agreement controls for that engagement.</p><h2>Service area, hours, and contact</h2><p>Service area &amp; hours: TYR Technical Consulting is a service-area business with no public storefront or walk-in address. Most work is 100% remote for clients across the United States. On-site work is by appointment only, when agreed in writing, within the Northwest Alabama service area. Most-active hours are Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time; these are not on-call or emergency hours. You may submit an inquiry online at any time (24-hour inquiry intake only); that does not mean TYR is monitoring, responding, or available 24 hours a day. TYR Technical Consulting is operated by Caleb as a sole proprietorship and is a service-area business; no public storefront, walk-in location, or public street address is published.</p><h2>What the named services do</h2><p><strong>FormSubmit</strong> delivers intake-form submissions by email; do not put passwords, full card numbers, government IDs, health information, or other highly sensitive data in the form. A copy may be sent to an assistant mailbox (CC) so inquiries are not lost; that mailbox is used only to receive, triage, and respond to inquiries and project messages. <strong>Browser localStorage</strong> stays on your device and may hold your intake draft, consent choice, and site preferences; TYR cannot read or delete localStorage on your device, and you can clear it in your browser or through Cookie Settings where offered. <strong>Google Analytics and Microsoft Clarity</strong> are used for site measurement and usability; anonymous measurement may be on by default, Accept enables fuller measurement as described in the consent banner, Decline keeps measurement in its anonymous or limited mode, and you can change your choice through Cookie Settings or by clearing site data. <strong>Stripe</strong> processes card payments; TYR does not receive or store your full card number, and Stripe keeps payment records under its own policy.</p><h2>Retention and deletion</h2><p>TYR keeps inquiry, project, invoice, and support records only as long as reasonably needed to respond, provide services, prove what was agreed and paid, meet tax, accounting, legal, security, and dispute obligations, and then deletes or de-identifies them where practical. Working copies of client files are deleted after delivery, subject to those retention needs and to copies that may remain for a time in email, FormSubmit, assistant-mailbox, Stripe, analytics, hosting, or backup systems under those providers own retention policies; TYR cannot directly delete a provider copy that only the provider controls, but will tell you which provider holds it and help you direct a request where practical. To request access, correction, or deletion of personal information TYR controls, contact TYR through the website intake or the email address TYR used with you, describe the information, and be ready to verify that the request is yours. TYR may keep the minimum record needed to show that a request was handled, to complete a transaction, or to meet a legal obligation.</p><h2>Examples and audits</h2><p>Examples, audits, proofs, samples, scores, and savings or cost figures on this site are illustrative and based on the information available when they were prepared. They are not a guarantee of savings, security, compliance, search ranking, revenue, or any other outcome, and they are not legal, tax, accounting, engineering, or other licensed professional advice. Verify findings and get qualified advice before acting on them.</p></section></main>
+</body>
+</html>

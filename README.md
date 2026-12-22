@@ -14,7 +14,7 @@ A React prototype of a future client-ops portal is archived under the tag `archi
 
 - **Live Storefront**: [https://tyrprotocol.pro](https://tyrprotocol.pro)
 - **Email**: [tyr@tyrprotocol.pro](mailto:tyr@tyrprotocol.pro)
-- **Text / SMS**: `(659) 666-9099` *(24h async; voice by appointment)*
+- **Text / SMS**: `(659) 666-9099` *(24-hour inquiry intake only (not 24-hour response or on-call); voice by appointment)*
 - **NAICS Codes**: `541511` (Primary), `541512`, `541519`, `811210`
 
 ---
@@ -28,7 +28,7 @@ A React prototype of a future client-ops portal is archived under the tag `archi
 3. **Streamlined Intake & Checkout**:
    - Direct **Quote & Schedule** intake or **Pay Now** via Stripe Hosted Checkout.
 4. **Consolidated OPSEC & Legal Vault**:
-   - Zero-Custody 0-Day purge policy, cryptographic baselines, Entity/Tax disclosures, and internal catalog/diagnostic controls.
+   - Client files stay yours; working copies deleted after delivery (see Privacy Policy retention exceptions) policy, cryptographic baselines, Entity/Tax disclosures, and internal catalog/diagnostic controls.
 5. **Interactive 3D Digital Business Card (`?page=0`, `assets/3d_card.html`)**:
    - Touch/mouse drag-to-rotate 3D business card with dynamic vector sheen and direct contact actions.
 
@@ -85,3 +85,7 @@ cd Tyr-Technical-Consulting-
 - **What ships:** the live website is the root-level plain HTML/CSS/JS, deployed to GitHub Pages by `.github/workflows/jekyll-gh-pages.yml` from an explicit file list. The shipping Android app is the WebView wrapper in `android/`, built by the APK workflow (`.github/workflows/build-android-apk.yml`), which bundles the website into the APK; `app/` is a next-generation native project in development.
 - **Source of truth:** `data/catalog.json` is the canonical catalog. The app embeds mirrors of site files under `app/src/main/assets/` — those copies must be re-copied/reconciled whenever the root files change. `data/skus/*.json` are per-SKU files generated from `data/catalog.json`.
 - **Pointers:** `docs/repo-layout.md` has the full repo map and mirror rules; `CHANGELOG.md` has the recent-changes TL;DR.
+
+## Service area, hours, and agreement by use
+
+TYR Technical Consulting is a sole-proprietorship, service-area business with no public storefront or walk-in address. Most work is 100% remote across the United States; on-site work is by appointment only, when agreed in writing, within the Northwest Alabama service area. Most-active hours are Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time; not on-call or emergency service. Online inquiry intake may be submitted at any time (24-hour inquiry intake only, not 24-hour response). By using the website, submitting intake, or engaging TYR services, you agree to the [Privacy Policy](privacy-policy.html), [Terms of Service / Service Agreement Disclosure](terms.html), and legal disclaimers; if you do not agree, do not use, submit, or engage. This does not replace a signed agreement or factual declaration where required.

@@ -18,7 +18,7 @@
     ],
     [
       "Turnaround",
-      "24h SLA per Doc"
+      "SLA target during most-active hours (not on-call) per Doc"
     ]
   ],
   "badge": "Living SOP Vault + Admin Desk",

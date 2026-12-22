@@ -1111,7 +1111,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button onclick="openClientIntakeModal()" class="btn-primary">📝 Launch Client Intake</button>
         <button onclick="navigateToPage(20)" class="btn-stripe">💳 Open Stripe &amp; Receipts</button>
-        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text (659) 666-9099 (24h Async • Voice By Appt)</a>
+        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt)</a>
       </div>
     `;
     container.appendChild(zeroBox);
@@ -1894,7 +1894,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
               <div style="font-size:10px;color:var(--text-gold);font-weight:800;">PREVIEW • ${flyerMode === 'CARD' ? '3.5×2 LEAVE-BEHIND' : '8.5×11 FLYER'}</div>
               <div style="font-size:14px;font-weight:800;color:#fff;margin-top:4px;">${flyerTargetType === 'SKU' && selectedSvc ? escapeHtml(selectedSvc.title + ' — ' + selectedSvc.price) : 'TYR Technical Consulting (NW Alabama & Remote)'}</div>
               <div style="font-family:var(--font-mono);font-size:10px;color:#38bdf8;margin-top:6px;word-break:break-all;">${escapeHtml(targetUrl)}</div>
-              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24h Async • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
             </div>
             <div style="background:#fff;padding:8px;border-radius:8px;text-align:center;">
               ${qrSvg}
