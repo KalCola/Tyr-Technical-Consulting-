@@ -10,3 +10,4 @@ for root,dirs,files in os.walk('.'):
     for i,l in enumerate(lines,1):
       for pat in pats:
         if pat.lower() in l.lower(): print(pat,p,i,l.strip()[:220])
+#a
