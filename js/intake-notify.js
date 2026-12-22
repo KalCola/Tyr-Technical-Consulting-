@@ -6,7 +6,7 @@
 (function () {
   var ENDPOINT = 'https://formsubmit.co/ajax/tyr@tyrprotocol.pro';
 
-  function trackSafe(name, params) { try { if (window.trackIntakeEvent) window.trackIntakeEvent(name, params); } catch (e) { /* analytics must never block intake */ } } function val(id) {
+  function trackSafe(name, params) { try { if (window.trackIntakeEvent) window.trackIntakeEvent(name, params); } catch (e) {} } function val(id) {
     var el = document.getElementById(id);
     return el ? (el.value || '').trim() : '';
   }
@@ -102,7 +102,7 @@ function submit(prefix) {
         dispatch_channel: 'formsubmit_ajax'
       });
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
-      if (window.navigateToPage) window.navigateToPage(14);
+      try { if (window.navigateToPage) window.navigateToPage(14); } catch (e) {}
     }).catch(function () {clearTimeout(timer);done();
       alert('Direct submission failed — opening your email app as a backup so your request still reaches TYR.');
       mailtoFallback(d, id);
