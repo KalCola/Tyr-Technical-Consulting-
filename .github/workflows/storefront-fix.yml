@@ -1,0 +1,23 @@
+name: Storefront Fix Temp
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/storefront-integrity-messaging]
+    paths: [_fix.py]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/storefront-integrity-messaging
+      - run: python3 _fix.py
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m 'fix: storefront integrity and messaging corrections'
+          git push
