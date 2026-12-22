@@ -1,0 +1,42 @@
+name: alignment-fix
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/alignment-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move legal wall off homepage and fix privacy date
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re,glob,os,shutil
+          for f in sorted(glob.glob('*.html')):
+              if f in ('privacy-policy.html','terms.html','proof-of-work.html'): continue
+              s=open(f,errors='ignore').read(); o=s
+              s=re.sub(r'<section class="legal-reference-notice".*?</section>','<p class="legal-links" style="max-width:900px;margin:1rem auto;font-size:.9rem;line-height:1.6">Full legal, privacy, and service terms: <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <a href="proof-of-work.html">Proof of work</a></p>',s,flags=re.S|re.I)
+              s=s.replace('Most work done in 24 to 72 hours','Most work targeted for 24 to 72 hours during most-active hours (not guaranteed or on-call)')
+              s=s.replace('Need your domain fixed in 24 hours?','Need your domain fixed fast?')
+              s=s.replace('ready in 24 to 72 hours','targeted for 24 to 72 hours during most-active hours (not guaranteed or on-call)')
+              if s!=o: open(f,'w').write(s); print('cleaned',f)
+          s=open('privacy-policy.html').read()
+          s=re.sub(r'Effective: December 21, 2026 November 27, 2026[^<]*','Effective / last updated: December 21, 2026',s)
+          s=re.sub(r'Effective:[^<]*Last Updated:[^<]*','Effective / last updated: December 21, 2026',s)
+          open('privacy-policy.html','w').write(s); print('privacy date fixed')
+          for d in ['android/app/src/main/assets','app/src/main/assets']:
+              if os.path.isdir(d):
+                  for n in sorted(set(os.path.basename(x) for x in glob.glob(d+'/*.html'))|{'proof-of-work.html','terms.html','privacy-policy.html','index.html','examples.html'}):
+                      if os.path.exists(n): shutil.copyfile(n,os.path.join(d,n)); print('mirror',d,n)
+          PY
+          node scripts/build-html.js
+          git config user.name 'KalCola'
+          git config user.email 'colacal43@gmail.com'
+          git checkout -B legal-pages-cleanup
+          git add -A
+          git diff --cached --stat
+          git commit -m 'Move full legal text off homepage, fix privacy date' || echo 'nothing to commit'
+          git push -f origin legal-pages-cleanup
