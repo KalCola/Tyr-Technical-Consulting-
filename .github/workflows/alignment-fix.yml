@@ -12,82 +12,40 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: alignment-cleanup
-      - name: Add proof of work page
+      - name: Shorten footers and update docs
         run: |
           set -e
           python3 - <<'PY'
-          import re,os,shutil,glob
-          priv=open('privacy-policy.html').read()
-          m=re.search(r'<section class="legal-reference-notice".*?</section>',priv,re.S|re.I)
-          legal=m.group(0) if m else ''
-          print('legal',len(legal))
-          base=open('terms.html').read()
-          body='''<main class="container" style="max-width:900px;margin:0 auto;padding:2rem 1rem;line-height:1.7">
-          <p><a href="examples.html">Sample deliverables</a> | <a href="index.html">TYR Technical Consulting</a></p>
-          <h1>Proof of Work: When the Internet Drops Every Time It Rains</h1>
-          <p><em>An anonymized, sanitized audit summary. Client, location, route, account, and identifying details are withheld. Metrics that are pertinent to the diagnosis are kept; generalized telemetry is described without raw identifiers.</em></p>
-          <p>A shared copper pair carried both traditional voice service (POTS) and VDSL2 broadband. In wet weather the connection lost sync, latency spiked, and sessions dropped. Repeated trouble tickets and gateway replacements had not produced plant remediation, so the question was narrow: what could be proven, lawfully and safely, from the customer side of the demarcation point?</p>
-          <h2>1. Scope and limits</h2>
-          <p>Testing was confined to the network interface device (NID) and customer-side wiring, consistent with the demarcation concepts in 47 CFR 68.3 and the customer-premises equipment framework in 47 CFR 68.105. No carrier enclosure was opened. Visual observations were made only from lawful vantage points. This was technical diagnostic work, not professional-engineering (PE) work and not legal advice, and it did not purport to inspect or certify carrier plant.</p>
-          <h2>2. Methods</h2>
-          <ul><li>CAT IV-rated digital multimeter and amp clamp measurements at the NID.</li><li>Dry-weather and wet-weather line voltage and loop-resistance readings.</li><li>Gateway telemetry snapshots, with counters reset between observations so changes could be compared rather than inherited.</li><li>Visual inspection of customer-side and lawfully visible outside-plant conditions.</li><li>A modeled clean-loop baseline, temperature-adjusted, used only to estimate what a healthy loop of comparable characteristics should look like. Modeled values are estimates, not readings, and are labeled that way.</li></ul>
-          <h2>3. Evidence classes: what each can and cannot prove</h2>
-          <table><thead><tr><th>Evidence class</th><th>Can show</th><th>Cannot show by itself</th></tr></thead><tbody>
-          <tr><td>Direct measurement at the NID</td><td>Voltage and loop resistance actually present at the demarcation point, dry versus wet.</td><td>The exact splice, segment, or carrier-side component causing a change.</td></tr>
-          <tr><td>Gateway telemetry</td><td>Retrains, loss of signal, training errors, unavailable time, forward-error-correction (FEC) and cyclic-redundancy-check (CRC) error escalation, and session behavior.</td><td>Physical cause; telemetry is a symptom record, not a plant inspection.</td></tr>
-          <tr><td>Visual observation</td><td>Visible defects such as moisture, debris, unsupported or kinked drop cable, missing bonding, and routing problems.</td><td>Internal conductor condition or faults inside sealed carrier plant.</td></tr>
-          <tr><td>Modeled baseline</td><td>Whether measured resistance is plausibly explained by a clean loop or is in excess of it.</td><td>A measured fact; a model is an estimate with assumptions.</td></tr>
-          </tbody></table>
-          <h2>4. Findings</h2>
-          <h3>Electrical measurements</h3>
-          <p>Dry-weather line voltage measured <strong>52 V</strong>. In wet weather it measured <strong>46 V</strong>, a <strong>6 V drop</strong> correlated with the failure condition. Loop resistance measured <strong>238 ohms</strong>, above the temperature-adjusted modeled clean-loop baseline. Excess resistance of that kind is consistent with added splices, corrosion, moisture ingress, or a combination of them; it is not, by itself, proof of which one.</p>
-          <h3>Telemetry</h3>
-          <p>Gateway telemetry showed marginal operation with retrains, loss-of-signal and training errors, and unavailable time. FEC counts were very large and CRC errors escalated in wet weather, the classic signature of a physical layer working hard and then failing to correct. Sessions dropped silently while gateway uptime continued, and logs showed transport drops. After rain, the physical layer could pass while encapsulation or DNS failed, which is why a simple sync light or a single speed test did not capture the fault.</p>
-          <h3>Visual defects</h3>
-          <ul><li>A warped riser with wet debris.</li><li>An unoccupied terminal bypassed by a spare pair, suggesting prior workarounds rather than plant repair.</li><li>A long, unsupported drop with a kink where rain beaded and ran.</li><li>Unshielded cable routed close to coax and metal, bundled with it.</li><li>No ground rod at the relevant point and a severed shield, contrasted with a neighboring bond that was intact.</li></ul>
-          <p>Grounding and bonding matter here for noise, lightning exposure, and pair balance. They do not explain a float-voltage change by themselves, and this audit did not claim they did.</p>
-          <h2>5. Fault convergence, and its limit</h2>
-          <ol><li>Wet weather reproducibly changed the electrical measurements at the NID.</li><li>Measured loop resistance exceeded a modeled clean baseline.</li><li>Telemetry error escalation matched a deteriorating physical layer, not a single bad gateway.</li><li>Visible moisture, routing, support, and bonding defects provided plausible physical pathways for exactly that behavior.</li></ol>
-          <p>Together, those four lines converge on outside-plant or drop-side physical degradation rather than customer equipment. The honest limit is equally important: pinpointing the exact splice or segment requires carrier-side testing such as time-domain reflectometry (TDR), mechanized loop testing (MLT), and insulation-resistance testing. Voice service on the same pair is a separate service with its own obligations and should be tested and reported separately, not assumed healthy because broadband sometimes syncs.</p>
-          <h2>6. Regulatory framework (informational)</h2>
-          <p>The demarcation point separates carrier responsibility from customer-premises responsibility, which is why NID-side evidence matters and why this audit stayed on the customer side of it. Broadband has generally been treated under a Title I information-service framework while traditional voice remains a Title II telecommunications service, so the same copper pair can carry services with different regulatory treatment. Provisions often discussed in this context include 47 U.S.C. 201(b) (just and reasonable practices), 202(a) (unjust or unreasonable discrimination), and 206-208 (carrier liability and complaints), together with network-change and discontinuance rules such as 47 CFR 51.325 and 51.333, and the certificate and discontinuance framework in 47 U.S.C. 214 and 47 CFR 63.71. Those are benchmarks for framing questions, not a finding that any carrier violated them. State public-service-commission processes vary, and some states have limited or opted out of parts of retail broadband oversight, so the generalized state path is to ask the commission what it can and cannot take. Rural Utilities Service (RUS) construction standards and the NEC/NESC are useful workmanship and safety benchmarks, subject to the authority having jurisdiction (AHJ). None of this section is legal advice or a regulatory determination.</p>
-          <h2>7. Remediation that would actually test the diagnosis</h2>
-          <ul><li>Repair or replace defective enclosures, riser, and drop sections; remove moisture and debris pathways.</li><li>Correct support, kinking, separation from coax and metal, shielding, grounding, and bonding.</li><li>Retest at the NID after remediation in both dry and wet conditions.</li><li>Verify broadband sync, error counters, and session stability, and separately verify voice service quality.</li><li>Keep counters reset and timestamped in the carrier ticket so before-and-after evidence is comparable.</li></ul>
-          <h2>8. Honest status</h2>
-          <p>At publication, this matter was <strong>not resolved</strong> and was awaiting carrier and/or regulator action. No carrier admission, credit, settlement, or completed repair is claimed. Publishing the method and the sanitized evidence is the point: a customer-side record that a carrier, regulator, or independent technician can reproduce and either confirm or refute.</p>
-          <h2>9. Qualifications</h2>
-          <p>TYR Technical Consulting brings 8+ years of electrical and diagnostic experience across automotive, residential, and structured-cabling work, including acting-supervisor responsibility. TYR is not a licensed professional engineer (PE), and this page does not hold the work out as PE or legal work.</p>
-          <h2>10. The ask</h2>
-          <p>If your connection fails with the weather, ask for NID-side evidence in writing: dry and wet voltage, loop resistance, reset error counters, and a plant-side test plan. Replacing gateways without measuring the pair is guessing. If you want that evidence gathered and documented before the next ticket, <a href="index.html">start an intake with TYR</a>.</p>
-          <h2>Source register</h2>
-          <ul>
-          <li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-68">47 CFR Part 68 (eCFR)</a>, including 68.3 and 68.105.</li>
-          <li><a href="https://www.law.cornell.edu/uscode/text/47/201">47 U.S.C. 201</a>, <a href="https://www.law.cornell.edu/uscode/text/47/202">202</a>, <a href="https://www.law.cornell.edu/uscode/text/47/206">206</a>, <a href="https://www.law.cornell.edu/uscode/text/47/214">214</a>.</li>
-          <li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-51">47 CFR Part 51 (eCFR)</a>, including 51.325 and 51.333.</li>
-          <li><a href="https://www.ecfr.gov/current/title-47/section-63.71">47 CFR 63.71 (eCFR)</a>.</li>
-          <li><a href="https://www.rd.usda.gov/programs-services/telecommunications-programs">USDA Rural Development telecommunications programs (RUS)</a>.</li>
-          </ul>
-          <p><em>Disclaimer: This anonymized summary is illustrative proof of method, not a guarantee of any outcome, repair, credit, or regulatory result in any other case. Examples, audits, and proofs are based on information available when prepared; verify findings and get qualified legal, engineering, or other licensed advice before acting.</em></p>
-          '''+legal+'</main>'
-          t=base
-          t=re.sub(r'<title>.*?</title>','<title>Proof of Work: When the Internet Drops Every Time It Rains | TYR Technical Consulting</title>',t,flags=re.S|re.I)
-          t=t.replace('https://tyrprotocol.pro/terms','https://tyrprotocol.pro/proof-of-work')
-          t=re.sub(r'(<meta[^>]+(?:name|property)=["\'](?:description|og:title|og:description|twitter:title|twitter:description)["\'][^>]+content=["\'])[^"\']*',r'\g<1>Anonymized proof of work: a shared POTS and VDSL2 pair that failed in wet weather, diagnosed at the NID with 52 V dry, 46 V wet, and 238 ohm loop resistance, with methods, evidence limits, and regulatory framework.',t,flags=re.I)
-          t=re.sub(r'<main.*?</main>',lambda _:body,t,count=1,flags=re.S|re.I)
-          open('proof-of-work.html','w').write(t); print('proof',len(t))
-          link='<p class="proof-of-work-link" style="max-width:900px;margin:1rem auto;line-height:1.6"><strong>Proof of work:</strong> <a href="proof-of-work.html">When the internet drops every time it rains</a> - an anonymized, sanitized audit with pertinent metrics, methods, evidence limits, and honest status.</p>'
-          for f in ['examples.html','index.html']:
-              s=open(f).read()
-              if 'proof-of-work.html' not in s:
-                  s=s.replace('</main>',link+'</main>',1) if '</main>' in s else s.replace('</body>',link+'</body>',1)
-                  open(f,'w').write(s); print('linked',f)
-          s=open('sitemap.xml').read()
-          if 'proof-of-work' not in s:
-              s=s.replace('</urlset>','<url><loc>https://tyrprotocol.pro/proof-of-work</loc></url></urlset>')
-              open('sitemap.xml','w').write(s)
-          if os.path.exists('llms.txt'):
-              s=open('llms.txt').read()
-              if 'proof-of-work' not in s: open('llms.txt','w').write(s.rstrip()+'\nProof of work (anonymized): https://tyrprotocol.pro/proof-of-work\n')
+          import re,glob,os,shutil
+          BRIEF='<p class="legal-alignment" style="max-width:900px;margin:1rem auto;font-size:.9rem;line-height:1.6">Service-area business, no walk-in address. Remote across the US; on-site in Northwest Alabama by appointment only. Most-active Tue-Fri 10 a.m.-6 p.m., Sat 10 a.m.-2 p.m. CT, not on-call; online intake is 24-hour intake only, not 24-hour response. By using this site, submitting intake, or engaging TYR, you agree to the <a href="privacy-policy.html">Privacy Policy</a>, <a href="terms.html">Terms of Service</a>, and legal disclaimers. If you do not agree, do not use, submit, or engage.</p>'
+          for f in sorted(glob.glob('*.html')):
+              if f in ('privacy-policy.html','terms.html','proof-of-work.html'): continue
+              s=open(f,errors='ignore').read(); o=s
+              s=re.sub(r'<section class="legal-alignment".*?</section>',BRIEF,s,flags=re.S)
+              s=re.sub(r'(<p class="legal-alignment".*?</p>\s*){2,}',BRIEF,s,flags=re.S)
+              s=re.sub(r'<p class="intake-agreement-note".*?</p>','<p class="intake-agreement-note" style="font-size:.9rem;line-height:1.6">By submitting, you agree to the <a href="privacy-policy.html">Privacy Policy</a>, <a href="terms.html">Terms of Service</a>, and legal disclaimers. If you do not agree, do not submit.</p>',s,flags=re.S)
+              if s!=o: open(f,'w').write(s); print('shortened',f)
+          # Clarity consent-gated wording in privacy/terms/readme
+          for f in ['privacy-policy.html','terms.html','README.md','llms.txt']:
+              if not os.path.exists(f): continue
+              s=open(f,errors='ignore').read(); o=s
+              s=s.replace('anonymous measurement may be on by default, Accept enables fuller measurement as described in the consent banner, Decline keeps measurement in its anonymous or limited mode','Google Analytics anonymous measurement may be on by default as described in the consent banner, while Microsoft Clarity is consent-gated and loads only after Accept; Decline keeps Clarity off and measurement in its anonymous or limited mode')
+              s=s.replace('Google Analytics and Microsoft Clarity</strong> are used','Google Analytics and consent-gated Microsoft Clarity</strong> are used')
+              if s!=o: open(f,'w').write(s); print('clarity wording',f)
+          entry='''## 2026-12-21\n\n- Microsoft Clarity is consent-gated: it loads only after Accept in the consent banner; Decline keeps Clarity off. Google Analytics anonymous measurement and consent choices are described in the Privacy Policy.\n- Added the legal disclaimer / legal reference notice and kept its full text on the Privacy Policy, Terms, and proof-of-work pages rather than as a long homepage footer wall; homepage and secondary-page footers now carry short links and a brief notice.\n- Fixed intake-form timeout handling so a slow submission does not leave the form stuck or silently lose the inquiry.\n- Alignment cleanup: service-area and hours are stated consistently (100% remote across the United States; on-site by appointment only, when agreed in writing, within the Northwest Alabama service area; no public storefront or walk-in address; most-active Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time, not on-call; 24-hour online inquiry intake only, not 24-hour response). Catalog 24-hour SLA/turnaround claims were softened to most-active-hours targets.\n- Privacy Policy clarified FormSubmit delivery, assistant-mailbox copy, browser localStorage, Google Analytics / consent-gated Microsoft Clarity, Stripe, retention, and deletion requests.\n- Added Terms of Service / Service Agreement Disclosure (scope, flat-rate and hourly work, deliverables and outright client ownership with no lock-in, payment, revisions, liability limits in plain English, and not legal/PE advice). By using the website, submitting intake, or engaging TYR services, visitors agree to the Privacy Policy, Terms, and legal disclaimers; if they do not agree, they should not use, submit, or engage. This does not replace a signed agreement or factual declaration where required. Intake acknowledgement references the Privacy Policy, Terms, and disclaimers.\n- Added anonymized proof-of-work page: "When the internet drops every time it rains" (shared POTS+VDSL2 pair; 52 V dry, 46 V wet, 238 ohm loop resistance; generalized FEC/CRC/UAS telemetry; methods, evidence limits, regulatory framework, honest unresolved status), linked from the homepage and sample deliverables, with sitemap, llms.txt, deploy/verify allowlists, and APK mirrors synced.\n'''
+          for f in ['CHANGELOG.md','CHANGELOG','changelog.md']:
+              if os.path.exists(f):
+                  s=open(f).read()
+                  if '2026-12-21' not in s or 'proof-of-work' not in s:
+                      s=re.sub(r'^(#.*\n)',r'\g<1>\n'+entry+'\n',s,count=1) if s.startswith('#') else entry+'\n'+s
+                      open(f,'w').write(s); print('changelog',f)
+                  break
+          else:
+              open('CHANGELOG.md','w').write('# Changelog\n\n'+entry); print('changelog created')
+          s=open('README.md').read() if os.path.exists('README.md') else '# TYR Technical Consulting\n'
+          add='''\n## Tonight: consent, legal, intake, alignment, and proof of work (2026-12-21)\n\n- Microsoft Clarity is consent-gated (loads only after Accept; Decline keeps it off). See [Privacy Policy](privacy-policy.html) for Google Analytics, FormSubmit, assistant-mailbox copy, localStorage, Stripe, retention, and deletion.\n- Legal disclaimer / legal reference notice lives in full on the [Privacy Policy](privacy-policy.html), [Terms of Service](terms.html), and [proof-of-work](proof-of-work.html) pages. Homepage and secondary-page footers keep short links and a brief notice instead of a long legal wall.\n- Intake-form timeout handling was fixed so slow submissions do not leave the form stuck.\n- Service area and hours: 100% remote across the United States; on-site by appointment only, when agreed in writing, within the Northwest Alabama service area; sole proprietorship / service-area business with no public storefront or walk-in address; most-active Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time, not on-call; 24-hour online inquiry intake only, not 24-hour response.\n- By using the website, submitting intake, or engaging TYR services, visitors agree to the Privacy Policy, Terms of Service / Service Agreement Disclosure, and legal disclaimers; if they do not agree, they should not use, submit, or engage. This does not replace a signed agreement or factual declaration where required.\n- Anonymized [proof of work](proof-of-work.html): shared POTS+VDSL2 pair failing in wet weather, diagnosed at the NID (52 V dry, 46 V wet, 238 ohm), with methods, evidence limits, regulatory framework, and honest unresolved status. Linked from the homepage and [sample deliverables](examples.html).\n- See [CHANGELOG.md](CHANGELOG.md).\n'''
+          if 'Tonight: consent, legal, intake' not in s:
+              open('README.md','w').write(s.rstrip()+'\n'+add); print('readme updated')
           for d in ['android/app/src/main/assets','app/src/main/assets']:
               if os.path.isdir(d):
                   for n in sorted(set(os.path.basename(x) for x in glob.glob(d+'/*.html'))|{'proof-of-work.html','terms.html','privacy-policy.html','index.html','examples.html'}):
@@ -98,5 +56,5 @@ jobs:
           git config user.email 'colacal43@gmail.com'
           git add -A
           git diff --cached --stat
-          git commit -m 'Add anonymized proof-of-work page' || echo 'nothing to commit'
+          git commit -m 'Shorten footers, clarify Clarity consent, update README and changelog' || echo 'nothing to commit'
           git push origin alignment-cleanup
