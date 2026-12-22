@@ -2791,9 +2791,7 @@ if (typeof window.gtag === 'function')
 window.gtag('event', name, params || {});
 }
 function turnaroundLabel(s) { var v=String(s||''); var m=v.match(/(24|48)\s*[-–]\s*(48|72)/); if (m) return m[1]+'–'+m[2]+'h target'; if (/24\s*(-hour|h| hour)/.test(v)) return '24h target'; return v.replace(/\s*\(not guaranteed\)/,''); }
-  function esc(s) { return String(s == null ? '' : s)
-.replace(/[&<>"']/g, function (c) { return
-({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]||c);});}
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] || c); }); }
 function bySku(list) { var m = {}; services.forEach(
 function (s) { m[s.sku] = s; });
 return list.map(function (k) { return m[k]; })
