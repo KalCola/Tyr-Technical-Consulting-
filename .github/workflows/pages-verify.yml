@@ -66,6 +66,8 @@ jobs:
             examples.html
             404.html
             privacy-policy.html
+            terms.html
+            proof-of-work.html
             digital-business-card-qr-code.html
             static-website-development.html
             small-business-cybersecurity-consulting.html
