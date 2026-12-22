@@ -1431,3 +1431,5 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .drawer-proof-link{display:block;margin:12px;padding:12px 14px;border:1px solid rgba(212,175,55,.7);border-radius:14px;background:linear-gradient(160deg,#0a192f,#061224);color:#00e5ff;font-weight:700;text-decoration:none}
 .card,.service-card,.problem-card,.triage-card,.path-card,.start-path-card,.evidence-card,.storefront-card,.welcome-path-card,.welcome-highlight-card,.deity-card,.modal-card{background:linear-gradient(160deg,rgba(10,25,47,.97),rgba(6,18,36,.99))!important;border:1px solid rgba(0,229,255,.35)!important;box-shadow:0 0 0 1px rgba(212,175,55,.12),0 12px 30px rgba(0,0,0,.35)}
 @media(max-width:640px){.proof-of-work-link{margin:1rem!important;padding:1rem}}
+
+.drawer-proof-link{position:fixed;left:14px;bottom:112px;z-index:10000;width:auto;max-width:72vw}
