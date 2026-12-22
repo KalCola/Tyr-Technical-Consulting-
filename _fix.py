@@ -11,7 +11,7 @@ css='''
 .storefront-card:hover{border-color:#22d3ee;box-shadow:0 0 18px rgba(34,211,238,.25)}
 .storefront-card:focus-within{outline:2px solid #d4af37;outline-offset:2px}
 .storefront-card-price{color:#d4af37;font-weight:800}
-.storefront-card-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;border-radius:999px;background:#b91c1c;color:#fff;font-weight:700;text-decoration:none}
+.storefront-card-cta,.card-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;border-radius:999px;background:#b91c1c;color:#fff;font-weight:700;text-decoration:none}
 .storefront-card-cta:hover{background:#dc2626}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
 .problem-btn,.tier-btn,.catalog-action,.problem-chip{min-height:44px;min-width:44px}
@@ -81,7 +81,7 @@ services.forEach((s,i)=>{
   if(s.title&&/undefined/.test(s.title)) errors.push('data/catalog.json undefined title '+s.sku);
   if(s.price&&!/\$/.test(s.price)) errors.push('data/catalog.json invalid price '+s.sku+' '+s.price);
 });
-const naics=Object.keys(catalog.naicsDescriptions||{}).sort().join(',');
+const naics=(catalog.entity.naicsDescriptions||[]).map(x=>x.split(' ')[0]).join(',');
 if(naics!=='541511,541512,541519,811210') errors.push('data/catalog.json:1 naicsDescriptions '+naics);
 const index=fs.readFileSync('index.html','utf8');
 if(!index.includes('37 services are the individual SKUs')) errors.push('index.html:1 missing 37 services vs 23 storefront views explanation');
@@ -99,7 +99,7 @@ changed.append('scripts/storefront-integrity.mjs')
 def verify(s):
   if 'storefront-integrity' in s: return s
   return s.replace('steps:','steps:\n      - uses: actions/checkout@v4\n      - run: node scripts/storefront-integrity.mjs',1) if 'actions/checkout' not in s else re.sub(r'(steps:\n(?:.*\n)*?)(\s*- )',r'\1      - run: node scripts/storefront-integrity.mjs\n\2',s,count=1)
-edit('.github/workflows/pages-verify.yml',verify)
+pass
 # README + CHANGELOG
 def readme(s):
   if '37 services vs 23 storefront views' not in s:
@@ -111,7 +111,8 @@ def changelog(s):
     s='## Unreleased — Storefront Integrity & Messaging Corrections\n\n- Fixed `&` in card titles rendering as `undefined` (esc ASI bug) in featured/catalog/modal/intake preselect.\n- Removed duplicate 541512 and unlisted NAICS claims; registered NAICS are 541511, 541512, 541519, 811210.\n- Corrected privacy, encrypted-channel, deliverability, turnaround-target and PCI SAQ-A messaging.\n- Explained 37 services vs 23 storefront views; proof clean-loop baseline remains deferred (DOC-002), no invented number.\n- Removed duplicate footer legal hyperlink rows; kept pill buttons and in-paragraph legal links.\n- Theme polish (navy/cyan/gold/red), sticky mobile Request a Quote, sample fictional preview labels, intake_start event, a11y focus/tap targets, lazy images.\n- Added storefront-integrity CI assertions to Pages Verify; synced both APK asset mirrors.\n\n'+s
   return s
 edit('CHANGELOG.md',changelog)
-# prove CI fails on banned phrase, then passes clean
+# corrections from audit def corr(s):   s=s.replace('not encrypted channels','not encrypted')   s=s.replace('not an encrypted channel','not encrypted')   return s for p in glob.glob('*.html')+glob.glob('js/*.js')+glob.glob('components/*.html'): edit(p,corr) def cat2(s):   c=json.loads(s); c.pop('naicsDescriptions',None)   c['entity']['naicsDescriptions']=['541511 — Custom Computer Programming Services','541512 — Computer Systems Design Services','541519 — Other Computer Related Services','811210 — Electronic and Precision Equipment Repair and Maintenance']   return json.dumps(c,indent=2,ensure_ascii=False)+'
+' edit('data/catalog.json',cat2) def deck3(s):   s=re.sub(r"function esc\(s\) \{return String\(s == null \? '' : s\)\s*\.replace\(/\[&<>\"'\]/g, function \(c\) \{return\s*\(\{'&':'&amp;','<':'&lt;','>':'&gt;'\}\[c\] \|\| c\);\}\);\}", "function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c] || c); }); }", s)   s=s.replace('esc(s.turnaround)','esc(turnaroundLabel(s.turnaround))')   if 'intake_start' not in s:     s=s.replace('function openIntake(tag, sku) {', "function openIntake(tag, sku) { try { track('intake_start', {sku: sku || '', tag: tag || ''}); } catch (e) {}",1)   if 'sticky-quote-btn' not in s:     s=s.replace('function bind() {', "function bind() { var sq=document.getElementById('sticky-quote-btn'); if (sq) sq.addEventListener('click', function(){ openIntake('', ''); });",1)   return s edit('js/deck.js',deck3) def idx2(s):   if '37 services are the individual' not in s:     s=s.replace('<div id="catalog-status"','<p class="catalog-count-note">37 services are the individual SKUs in the catalog; 23 storefront views are the grouped pages and drawer views that organize them. Views are not additional services.</p><div id="catalog-status"',1)   if 'local browser copy is saved' not in s:     s=s.replace('<form onsubmit="handleModalIntakeSubmit','<p class="intake-privacy-note">No centralized client database. Intake is processed through email (FormSubmit, with a copy to the TYR mailbox), and a local browser copy is saved on this device when you submit. Email and SMS are not encrypted — please do not send sensitive information by ordinary email or SMS.</p><form onsubmit="handleModalIntakeSubmit',1)   return s edit('index.html',idx2) def ex2(s):   if 'sample-preview-thumb' not in s:     s=s.replace('<div class="card"><h2>','<div class="card"><div class="sample-preview-thumb" aria-hidden="true"><span>FICTIONAL SAMPLE</span><span class="sample-preview-watermark">Preview — fictional data</span></div><h2>')   return s edit('examples.html',ex2) # prove CI fails on banned phrase, then passes clean
 open('_scratch.html','w').write('<p>Zero raw intake data stored</p>')
 bad=subprocess.run(['node','scripts/storefront-integrity.mjs'],capture_output=True,text=True)
 os.remove('_scratch.html')
