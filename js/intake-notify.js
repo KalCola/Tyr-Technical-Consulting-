@@ -67,7 +67,7 @@ function submit(prefix) {
       description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
     if (window.closeClientIntakeModal) window.closeClientIntakeModal();
-    updateStatus(id,'Submitted'); window.trackIntakeEvent && window.trackIntakeEvent('intake_attempt', {
+    updateStatus(id,'Submitted'); if(typeof window.closeClientIntakeModal==='function')window.closeClientIntakeModal(); window.trackIntakeEvent && window.trackIntakeEvent('intake_attempt', {
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'formsubmit_ajax'
     });
@@ -97,7 +97,7 @@ function submit(prefix) {
       return res.json();
     }).then(function (data) {
       clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated');
-      updateStatus(id,'Submitted'); window.trackIntakeEvent && window.trackIntakeEvent('generate_lead', {
+      updateStatus(id,'Submitted'); if(typeof window.closeClientIntakeModal==='function')window.closeClientIntakeModal(); window.trackIntakeEvent && window.trackIntakeEvent('generate_lead', {
         work_order_id: id, service_sku: d.service, timeline: d.timeline,
         dispatch_channel: 'formsubmit_ajax'
       });
