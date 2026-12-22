@@ -1423,3 +1423,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .sticky-quote-cta{display:none}
 @media (max-width:760px){.sticky-quote-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:900;min-height:48px;border:1px solid #d4af37;border-radius:999px;background:#b91c1c;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5)}body{padding-bottom:140px}}
 .evidence-card img,.headshot img{aspect-ratio:4/3;object-fit:cover}
+
+/* dec22-fix proof card drawer card-theme */
+.proof-of-work-link{display:block!important;max-width:900px;margin:1rem auto!important;padding:1rem 1.1rem;border:1px solid rgba(212,175,55,.7);border-radius:18px;background:linear-gradient(160deg,rgba(10,25,47,.97),rgba(6,18,36,.99));box-shadow:0 0 0 1px rgba(0,229,255,.14),0 12px 30px rgba(0,0,0,.35);color:#e8f4ff;line-height:1.6;text-align:left}
+.proof-of-work-link strong{display:block;color:#d4af37;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.35rem}
+.proof-of-work-link a{color:#00e5ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.drawer-proof-link{display:block;margin:12px;padding:12px 14px;border:1px solid rgba(212,175,55,.7);border-radius:14px;background:linear-gradient(160deg,#0a192f,#061224);color:#00e5ff;font-weight:700;text-decoration:none}
+.card,.service-card,.problem-card,.triage-card,.path-card,.start-path-card,.evidence-card,.storefront-card,.welcome-path-card,.welcome-highlight-card,.deity-card,.modal-card{background:linear-gradient(160deg,rgba(10,25,47,.97),rgba(6,18,36,.99))!important;border:1px solid rgba(0,229,255,.35)!important;box-shadow:0 0 0 1px rgba(212,175,55,.12),0 12px 30px rgba(0,0,0,.35)}
+@media(max-width:640px){.proof-of-work-link{margin:1rem!important;padding:1rem}}
