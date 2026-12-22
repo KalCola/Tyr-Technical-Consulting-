@@ -2804,7 +2804,7 @@ function card(s) {
 return '<article class="storefront-card" data-sku="' + esc(s.sku) + '">'
 + '<p class="card-sku">' + esc(s.sku) + '</p>'
 + '<h3>' + esc(s.title) + '</h3>'
-+ '<p class="card-price">$' + esc(s.price) + '</p>'
++ '<p class="card-price">' + esc(s.price) + '</p>'
 + '<p class="card-turnaround">' + esc(s.turnaround) + '</p>'
 + '<p class="card-outcome">' + esc(s.outcomeSummary) + '</p>'
 + '<details class="card-details"><summary>Scope &amp; deliverables</summary>'
