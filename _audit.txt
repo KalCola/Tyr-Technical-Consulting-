@@ -1,0 +1,1483 @@
+FILES
+./.env.example
+./.gitignore
+./.nojekyll
+./404.html
+./CHANGELOG.md
+./CNAME
+./GITHUB_RELEASE_v3.1.0.md
+./LICENSE
+./PLAY_STORE_LISTING.md
+./PRIVACY_POLICY.md
+./README.md
+./SECURITY.md
+./STRIPE_INTEGRATION_TODO.md
+./_fix.py
+./_headers
+./build.gradle.kts
+./career-conversion-privacy.html
+./digital-business-card-qr-code.html
+./examples.html
+./gradle.properties
+./index.html
+./llms.txt
+./manifest.webmanifest
+./metadata.json
+./privacy-policy.html
+./proof-of-work.html
+./robots.txt
+./settings.gradle.kts
+./sitemap.xml
+./small-business-cybersecurity-consulting.html
+./static-website-development.html
+./sw.js
+./terms.html
+./tyr-investment-privacy.html
+./components/bottom-dock.html
+./components/card-template.html
+./components/cookie-banner.html
+./components/deck-nav.html
+./components/hero.html
+./components/page-1.html
+./components/page-2.html
+./components/page-3.html
+./components/page-4.html
+./components/page-5.html
+./components/page-6.html
+./components/top-nav.html
+./.github/workflows/build-android-apk.yml
+./.github/workflows/jekyll-gh-pages.yml
+./.github/workflows/pages-verify.yml
+./.github/workflows/release-build.yml
+./.github/workflows/stale.yml
+./.github/workflows/storefront-fix.yml
+./gradle/libs.versions.toml
+./gradle/wrapper/gradle-wrapper.properties
+./css/base.css
+./css/components.css
+./css/deck.css
+./css/responsive.css
+./scripts/build-html.js
+./scripts/sync.js
+./data/catalog.json
+./data/skus/B2B-LGL-03.json
+./data/skus/B2B-SEC-01.json
+./data/skus/B2B-SEO-04.json
+./data/skus/B2B-SLA-02.json
+./data/skus/B2B-SOP-05.json
+./data/skus/MOD-DNS-03.json
+./data/skus/MOD-EML-04.json
+./data/skus/MOD-FRM-05.json
+./data/skus/RET-ALL-07.json
+./data/skus/SUB-ADM-06.json
+./data/skus/SUB-BIL-05.json
+./data/skus/SUB-DOM-02.json
+./data/skus/SUB-FIN-04.json
+./data/skus/SUB-OPS-03.json
+./data/skus/SUB-WEB-01.json
+./data/skus/SVC-AUD-09.json
+./data/skus/SVC-B2B-16.json
+./data/skus/SVC-B2B-17.json
+./data/skus/SVC-BCK-14.json
+./data/skus/SVC-BUY-06.json
+./data/skus/SVC-CAR-04.json
+./data/skus/SVC-CMD-07.json
+./data/skus/SVC-DCK-15.json
+./data/skus/SVC-DOM-02.json
+./data/skus/SVC-FEN-12.json
+./data/skus/SVC-GRM-11.json
+./data/skus/SVC-KIT-03.json
+./data/skus/SVC-LOK-10.json
+./data/skus/SVC-OPS-05.json
+./data/skus/SVC-SEC-12.json
+./data/skus/SVC-SOP-11.json
+./data/skus/SVC-TAX-13.json
+./data/skus/SVC-VLT-08.json
+./data/skus/SVC-WEB-01.json
+./data/skus/WEB-CARD-03.json
+./data/skus/WEB-LP-01.json
+./data/skus/WEB-ST-02.json
+./.well-known/security.txt
+./js/analytics.js
+./js/app.js
+./js/catalog-loader.js
+./js/client-hints.js
+./js/component-loader.js
+./js/consent-init.js
+./js/deck.js
+./js/device-init.js
+./js/dialog-focus.js
+./js/fallback-snapshot.js
+./js/forensics.js
+./js/growth-kit.js
+./js/intake-notify.js
+./js/stripe-checkout.js
+./docs/APK_ARCHITECTURE_AND_ARM64.md
+./docs/POLICY_COMPLIANCE_AUDIT.md
+./docs/archive-react-prototype.md
+./docs/repo-layout.md
+CATALOG
+<class 'dict'>
+version <class 'str'> 20 v3.2.0-dwarven-forge
+entity <class 'dict'> 16 {'legalName': 'CALEB TR HOLCOMB d/b/a TYR', 'tradeName': 'TYR Technical Consulting', 'applicationId': 'pro.tyrprotocol.storefront', 'naics': ['541511', '541512', '541519', '811210'], 'naicsDescriptions': ['541512 — Computer Systems Design Services', '541512 — Administrative & General Management Consulting'], 'einDisplay': 'EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Executed Engagement)', 'geography': '100% Remote Digital Delivery & Northwest Alabama (Lamar County, AL | Marion County, AL | United States)', 'phone': '+1-659-666-9099', 'phoneDisplay': '(659) 666-9099', 'secondaryPhone': '+1-659-257-8043', 'secondaryPhoneDisplay': '(659) 257-8043', 'email': 'tyr@tyrprotocol.pro', 'webUrl': 'https://tyrprotocol.pro/', 'githubUrl': 'https://github.com/kalcola/tyrs-technical-consultation-'
+deities <class 'dict'> 2 {'tyr': {'name': 'Týr (The Law-Giver & Oath-Keeper)', 'rune': 'ᛏ', 'runeName': 'Tiwaz', 'realm': 'Asgard / Midgard', 'color': '#dc2626', 'symbol': 'Sword of Justice & Runic Shield', 'domain': 'Defensive Cybersecurity, Immutable Records & Covenant SLAs', 'lore': 'Norse god of cosmic law, justice, honor, and courage. Tyr sacrificed his hand to bind the wolf Fenrir, establishing that sacred oaths and sovereign duty outweigh individual sacrifice. In our practice, Tyr guarantees zero-custody data handling, strict defensive posture, and unwavering client covenants.'}, 'freyja': {'name': 'Freyja (The Seidr Sovereign & Gold-Weaver)', 'rune': 'ᚠ', 'runeName': 'Fehu', 'realm': 'Vanaheim / Fólkvangr', 'color': '#fbbf24', 'symbol': 'Brísingamen Necklace & Falcon Cloak', 'domain': 'Wealth Preservation,
+realms <class 'list'> 14 [{'index': '01', 'name': 'Midgard', 'rune': 'ᛗ', 'meaning': 'Mortal Realm / Web Foundations', 'primary': '#dc2626', 'secondary': '#f87171'}, {'index': '02', 'name': 'Asgard', 'rune': 'ᛉ', 'meaning': 'Godly Citadel / Email & Domain Shield', 'primary': '#d97706', 'secondary': '#fbbf24'}, {'index': '03', 'name': 'Vanaheim', 'rune': 'ᚱ', 'meaning': 'Nature & Flow / Intake & QR Systems', 'primary': '#059669', 'secondary': '#34d399'}, {'index': '04', 'name': 'Alfheim', 'rune': 'ᚨ', 'meaning': 'Light & Intellect / Career & Bids', 'primary': '#0284c7', 'secondary': '#38bdf8'}, {'index': '05', 'name': 'Nidavellir', 'rune': 'ᚷ', 'meaning': 'Dwarven Forge / Ironclad Contracts', 'primary': '#ea580c', 'secondary': '#fb923c'}, {'index': '06', 'name': 'Muspelheim', 'rune': 'ᚲ', 'meaning': 'Fire & Energy 
+pages <class 'list'> 10 [{'page': 1, 'title': 'Web, Email & QR Foundations', 'subtitle': 'Hardened sites, email security, and instant digital intake. Built to own, not rent.', 'services': [{'sku': 'SVC-WEB-01', 'tier': 'personal', 'serviceType': 'web', 'outcomeSummary': 'Ditch slow, fee-heavy site builders. Get a fast, custom site you own outright. It goes live on your domain. It works on phones. Zero monthly platform fees.', 'deliverables': ['Custom responsive website tailored to your brand', 'Custom domain connection and search-ready page setup', 'Full source files handed over to you'], 'title': 'Midgard Website Launch', 'realm': '01. Midgard', 'rune': 'ᛗ', 'realmMeaning': 'Static Web Core', 'price': '$265', 'hosting': 'Static GitHub / Cloudflare Pages', 'turnaround': '48–72h Delivery', 'bullets': ['Hand-coded 
+items 14
+sample {"index": "01", "name": "Midgard", "rune": "\u16d7", "meaning": "Mortal Realm / Web Foundations", "primary": "#dc2626", "secondary": "#f87171"}
+ITEM {'index': '01', 'name': 'Midgard', 'rune': 'ᛗ', 'meaning': 'Mortal Realm / Web Foundations', 'primary': '#dc2626', 'secondary': '#f87171'}
+ITEM {'index': '02', 'name': 'Asgard', 'rune': 'ᛉ', 'meaning': 'Godly Citadel / Email & Domain Shield', 'primary': '#d97706', 'secondary': '#fbbf24'}
+ITEM {'index': '03', 'name': 'Vanaheim', 'rune': 'ᚱ', 'meaning': 'Nature & Flow / Intake & QR Systems', 'primary': '#059669', 'secondary': '#34d399'}
+ITEM {'index': '04', 'name': 'Alfheim', 'rune': 'ᚨ', 'meaning': 'Light & Intellect / Career & Bids', 'primary': '#0284c7', 'secondary': '#38bdf8'}
+ITEM {'index': '05', 'name': 'Nidavellir', 'rune': 'ᚷ', 'meaning': 'Dwarven Forge / Ironclad Contracts', 'primary': '#ea580c', 'secondary': '#fb923c'}
+ITEM {'index': '06', 'name': 'Muspelheim', 'rune': 'ᚲ', 'meaning': 'Fire & Energy / Buyer Dossiers & Ads', 'primary': '#e11d48', 'secondary': '#fb7185'}
+ITEM {'index': '07', 'name': 'Svartalfheim', 'rune': 'ᚠ', 'meaning': 'Subterranean Wealth / Ledgers & Audits', 'primary': '#9333ea', 'secondary': '#c084fc'}
+ITEM {'index': '08', 'name': 'Niflheim', 'rune': 'ᛟ', 'meaning': 'Primordial Mists / Vaults & Privacy Freeze', 'primary': '#0d9488', 'secondary': '#2dd4bf'}
+ITEM {'index': '09', 'name': 'Jotunheim', 'rune': 'ᚦ', 'meaning': 'Giants & Titans / Dispute Kit & FOSS Freedom', 'primary': '#4f46e5', 'secondary': '#818cf8'}
+ITEM {'index': '10', 'name': 'Yggdrasil', 'rune': 'ᛇ', 'meaning': 'Cosmic Ash / Total Ecosystem Retainer', 'primary': '#d97706', 'secondary': '#fde047'}
+ITEM {'index': '11', 'name': "11. Sindri's Hearth", 'rune': 'ᛊ', 'meaning': 'Dwarven Forge • Rapid DNS & SPF Quick-Lock', 'primary': '#d97706', 'secondary': '#fbbf24'}
+ITEM {'index': '12', 'name': "12. Brokkr's Bellows", 'rune': 'ᚦ', 'meaning': 'Master Bellows • Custom Domain Email Alias', 'primary': '#c2410c', 'secondary': '#fb923c'}
+ITEM {'index': '13', 'name': "13. Ívaldi's Workshop", 'rune': 'ᛚ', 'meaning': 'Precision Craft • Fillable Forms & Starter Pages', 'primary': '#0891b2', 'secondary': '#22d3ee'}
+ITEM {'index': '14', 'name': "14. Dvalinn's Vault", 'rune': 'ᛞ', 'meaning': 'Runic Artisan • High-Speed Link-in-Bio Hub', 'primary': '#7c3aed', 'secondary': '#a78bfa'}
+GREP localStorage
+./index.html 19 function gtag(){dataLayer.push(arguments);}
+./index.html 20 var _savedConsent = null;
+./index.html 21 try { _savedConsent = window.localStorage.getItem('tyr_gtag_consent'); } catch (e) {}
+./index.html 22 var _defaultState = _savedConsent === 'granted' ? 'granted' : 'denied';
+./index.html 23 gtag('consent', 'default', {
+./index.html 511 <label style="display: flex; align-items: flex-start; gap: 6px; font-size: 10px; color: var(--text-secondary); cursor: pointer;">
+./index.html 512 <input type="checkbox" required style="margin-top: 2px;">
+./index.html 513 <span>I understand this form is emailed to TYR via FormSubmit (with a possible assistant-mailbox copy), a copy is saved in my browser localStorage, and my files stay mine; working copies are deleted after delivery subject to the Privacy Policy retention exceptions for invoices, tax, legal, security, and provider-held copies. I agree to the <a href="privacy-policy.html" target="_blank" rel="noopene
+./index.html 514 </label>
+./index.html 515 </div>
+./README.md 93 ## Tonight: consent, legal, intake, alignment, and proof of work (2026-12-21)
+./README.md 94 
+./README.md 95 - Microsoft Clarity is consent-gated (loads only after Accept; Decline keeps it off). See [Privacy Policy](privacy-policy.html) for Google Analytics, FormSubmit, assistant-mailbox copy, localStorage, Stripe, retention, and deletion.
+./README.md 96 - Legal disclaimer / legal reference notice lives in full on the [Privacy Policy](privacy-policy.html), [Terms of Service](terms.html), and [proof-of-work](proof-of-work.html) pages. Homepage and secondary-page footers keep short links and a brief notice instead of a long legal wall.
+./README.md 97 - Intake-form timeout handling was fixed so slow submissions do not leave the form stuck.
+./CHANGELOG.md 8 - Fixed intake-form timeout handling so a slow submission does not leave the form stuck or silently lose the inquiry.
+./CHANGELOG.md 9 - Alignment cleanup: service-area and hours are stated consistently (100% remote across the United States; on-site by appointment only, when agreed in writing, within the Northwest Alabama service area; no public storefront or walk-in address; most-active Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time, not on-call; 24-hour online inquiry intake only, not 24-hour response). 
+./CHANGELOG.md 10 - Privacy Policy clarified FormSubmit delivery, assistant-mailbox copy, browser localStorage, Google Analytics / consent-gated Microsoft Clarity, Stripe, retention, and deletion requests.
+./CHANGELOG.md 11 - Added Terms of Service / Service Agreement Disclosure (scope, flat-rate and hourly work, deliverables and outright client ownership with no lock-in, payment, revisions, liability limits in plain English, and not legal/PE advice). By using the website, submitting intake, or engaging TYR services, visitors agree to the Privacy Policy, Terms, and legal disclaimers; if they do not agree, they should
+./CHANGELOG.md 12 - Added anonymized proof-of-work page: "When the internet drops every time it rains" (shared POTS+VDSL2 pair; 52 V dry, 46 V wet, 238 ohm loop resistance; generalized FEC/CRC/UAS telemetry; methods, evidence limits, regulatory framework, honest unresolved status), linked from the homepage and sample deliverables, with sitemap, llms.txt, deploy/verify allowlists, and APK mirrors synced.
+./terms.html 41 <h2>9. Timelines and availability</h2><p>Dates and turnaround statements are targets based on prompt client feedback and third-party availability, not guarantees, unless a signed agreement expressly guarantees a date. Most-active hours are Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time. TYR is not an on-call, emergency, or 24-hour response service unless a signed agreement 
+./terms.html 42 <h2>10. Audits, proofs, examples, and no guaranteed outcome</h2><p>Examples, audits, proofs, samples, scores, and savings or cost figures on this site are illustrative and based on the information available when they were prepared. They are not a guarantee of savings, security, compliance, search ranking, revenue, or any other outcome, and they are not legal, tax, accounting, engineering, or other
+./terms.html 43 <h2>11. Third parties</h2><p>TYR may recommend or configure third-party services such as hosting, domain, email, analytics, form, payment, or security providers. Those providers have their own terms, privacy policies, pricing, uptime, and support. TYR is not responsible for a third party changing, suspending, or discontinuing its service, except to the extent a signed agreement expressly makes TYR
+./terms.html 44 <h2>12. Confidentiality and data</h2><p>TYR will use client information only to evaluate, provide, invoice, and support the services, and as described in the Privacy Policy. Working copies of client files are deleted after delivery subject to the retention exceptions in the Privacy Policy for invoices, tax, legal, security, and dispute records and for copies held by email, form, payment, analytics
+./terms.html 45 <h2>13. Liability limits in plain English</h2><p>To the fullest extent allowed by law, TYR is not liable for indirect, incidental, consequential, special, punitive, lost-profit, lost-revenue, lost-data, or business-interruption damages arising from the website or services. TYR total liability for a claim arising from a specific service is limited to the amount you paid TYR for that specific servic
+./PRIVACY_POLICY.md 17 
+./PRIVACY_POLICY.md 18 - **Intake form delivery:** When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are sent through **FormSubmit** (formsubmit.co), a third-party email delivery service, which emails them to `tyr@tyrprotocol.pro` with a copy (CC) to TYR's assistant mailbox. If that delivery fails, the site opens your own email app with th
+./PRIVACY_POLICY.md 19 - **Browser-local record:** The site also saves a copy of your work-order details in your own browser's local storage (`localStorage`) on your device, so you can see your submitted requests. That copy lives on your device only, is **not automatically deleted**, and stays until you clear your browser/site data.
+./PRIVACY_POLICY.md 20 - **Client files:** Files you share for a job (for example statements for a billing audit) are used only for that job and deleted after delivery. We do not keep raw financial statements or banking credentials in a database.
+./PRIVACY_POLICY.md 21 - **Hosted Payments:** All cardholder and payment processing is handled exclusively by Stripe Hosted Checkout (`buy.stripe.com`). TYR Technical Consulting never collects, processes, or stores raw payment card numbers.
+./privacy-policy.html 47 <ul>
+./privacy-policy.html 48 <li><strong>Intake form delivery:</strong> When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are sent through <strong>FormSubmit</strong> (formsubmit.co), a third-party email delivery service, which emails them to <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a> with a copy (CC) to TYR's assistant mailbox
+./privacy-policy.html 49 <li><strong>Browser-local record:</strong> The site also saves a copy of your work-order details in your own browser's local storage (<code>localStorage</code>) on your device, so you can see your submitted requests. That copy lives on your device only, is <strong>not automatically deleted</strong>, and stays until you clear your browser/site data.</li>
+./privacy-policy.html 50 <li><strong>Client files:</strong> Files you share for a job (for example statements for a billing audit) are used only for that job and deleted after delivery. We do not keep raw financial statements or banking credentials in a database.</li>
+./privacy-policy.html 51 <li><strong>Hosted Payments:</strong> All cardholder and payment processing is handled exclusively by Stripe Hosted Checkout (<code>buy.stripe.com</code>). TYR Technical Consulting never collects, processes, or stores raw payment card numbers.</li>
+./privacy-policy.html 65 <p>TYR Technical Consulting &bull; <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a> &bull; Primary: (659) 666-9099 &bull; Secondary: (659) 257-8043 &bull; <a href="./index.html">Back to home</a></p>
+./privacy-policy.html 66 </div>
+./privacy-policy.html 67 <section class="legal-reference-notice" aria-label="Legal and Regulatory Reference Notice"><h3>Legal and Regulatory Reference Notice</h3><p>This report contains factual observations, technical measurements, investigative findings, and references to laws, regulations, statutes, codes, standards, and other materials identified as potentially relevant to the matters examined.</p><p>These references a
+./privacy-policy.html 68 </body>
+./privacy-policy.html 69 </html>
+./js/consent-init.js 11 try {
+./js/consent-init.js 12 window._tyr_gtag_consent =
+./js/consent-init.js 13 window.localStorage &&
+./js/consent-init.js 14 window.localStorage.getItem("tyr_gtag_consent") === "granted";
+./js/consent-init.js 15 } catch (e) {
+./js/consent-init.js 12 window._tyr_gtag_consent =
+./js/consent-init.js 13 window.localStorage &&
+./js/consent-init.js 14 window.localStorage.getItem("tyr_gtag_consent") === "granted";
+./js/consent-init.js 15 } catch (e) {
+./js/consent-init.js 16 window._tyr_gtag_consent = false;
+./js/analytics.js 40 function read() {
+./js/analytics.js 41 try {
+./js/analytics.js 42 return window.localStorage.getItem(KEY);
+./js/analytics.js 43 } catch (e) {
+./js/analytics.js 44 return null;
+./js/analytics.js 48 function save(v) {
+./js/analytics.js 49 try {
+./js/analytics.js 50 window.localStorage.setItem(KEY, v);
+./js/analytics.js 51 } catch (e) {}
+./js/analytics.js 52 }
+./js/analytics.js 187 analytics; granted only after Accept. */
+./js/analytics.js 188 (function(){
+./js/analytics.js 189 function granted(){try{return localStorage.
+./js/analytics.js 190 getItem('tyr_gtag_consent')==='granted';}
+./js/analytics.js 191 catch(e){return false;}}
+./js/deck.js 59 let currentSourceUrl = '';
+./js/deck.js 60 
+./js/deck.js 61 let compactMode = localStorage.getItem('tyr_compact_mode_v1') === 'true';
+./js/deck.js 62 let storefrontMode = localStorage.getItem('tyr_storefront_mode_v1') === 'business' ? 'business' : 'personal';
+./js/deck.js 63 let cardTriadKey = 'tyr';
+./js/deck.js 60 
+./js/deck.js 61 let compactMode = localStorage.getItem('tyr_compact_mode_v1') === 'true';
+./js/deck.js 62 let storefrontMode = localStorage.getItem('tyr_storefront_mode_v1') === 'business' ? 'business' : 'personal';
+./js/deck.js 63 let cardTriadKey = 'tyr';
+./js/deck.js 64 let cardQrMode = 'url';
+./js/deck.js 65 let allRealmsSearch = '';
+./js/deck.js 66 let allRealmsCategory = 'ALL';
+./js/deck.js 67 let activeTier = localStorage.getItem('tyr_active_tier_v2') || 'all';
+./js/deck.js 68 let activeServiceType = localStorage.getItem('tyr_active_type_v2') || 'all';
+./js/deck.js 69 let showAllMobileCatalog = false;
+./js/deck.js 66 let allRealmsCategory = 'ALL';
+./js/deck.js 67 let activeTier = localStorage.getItem('tyr_active_tier_v2') || 'all';
+./js/deck.js 68 let activeServiceType = localStorage.getItem('tyr_active_type_v2') || 'all';
+./js/deck.js 69 let showAllMobileCatalog = false;
+./js/deck.js 70 window.toggleShowAllMobileCatalog = function () { showAllMobileCatalog = !showAllMobileCatalog; renderPage(11); };
+./js/deck.js 115 function getRecentTabs() {
+./js/deck.js 116 try {
+./js/deck.js 117 const raw = localStorage.getItem('tyr_recent_tabs_v1');
+./js/deck.js 118 return raw ? JSON.parse(raw) : [1, 11, 20, 21];
+./js/deck.js 119 } catch {
+./js/deck.js 125 const list = getRecentTabs().filter((n) => n !== pageNum);
+./js/deck.js 126 list.unshift(pageNum);
+./js/deck.js 127 localStorage.setItem('tyr_recent_tabs_v1', JSON.stringify(list.slice(0, 6)));
+./js/deck.js 128 }
+./js/deck.js 129 
+./js/deck.js 175 if (!['personal', 'business', 'monthly'].includes(tier)) return;
+./js/deck.js 176 activeTier = activeTier === tier ? 'all' : tier;
+./js/deck.js 177 localStorage.setItem('tyr_active_tier_v2', activeTier);
+./js/deck.js 178 if (activeTier === 'personal' || activeTier === 'business') {
+./js/deck.js 179 storefrontMode = activeTier;
+./js/deck.js 178 if (activeTier === 'personal' || activeTier === 'business') {
+./js/deck.js 179 storefrontMode = activeTier;
+./js/deck.js 180 localStorage.setItem('tyr_storefront_mode_v2', storefrontMode);
+./js/deck.js 181 const brandLogo = document.getElementById('header-brand-logo');
+./js/deck.js 182 if (brandLogo) {
+./js/deck.js 191 if (!['all', 'web', 'network', 'admin'].includes(serviceType)) return;
+./js/deck.js 192 activeServiceType = serviceType;
+./js/deck.js 193 localStorage.setItem('tyr_active_type_v2', activeServiceType);
+./js/deck.js 194 currentPage = 11;
+./js/deck.js 195 renderPage(11);
+./js/deck.js 198 window.resetTierFilter = function () {
+./js/deck.js 199 activeTier = 'all';
+./js/deck.js 200 localStorage.setItem('tyr_active_tier_v2', 'all');
+./js/deck.js 201 currentPage = 11;
+./js/deck.js 202 renderPage(11);
+./js/deck.js 205 window.resetServiceTypeFilter = function () {
+./js/deck.js 206 activeServiceType = 'all';
+./js/deck.js 207 localStorage.setItem('tyr_active_type_v2', 'all');
+./js/deck.js 208 currentPage = 11;
+./js/deck.js 209 renderPage(11);
+./js/deck.js 214 if (currentPage === 0) {
+./js/deck.js 215 storefrontMode = mode === 'business' ? 'business' : 'personal';
+./js/deck.js 216 localStorage.setItem('tyr_storefront_mode_v1', storefrontMode);
+./js/deck.js 217 document.documentElement.setAttribute('data-storefront-mode', storefrontMode);
+./js/deck.js 218 const brandLogo = document.getElementById('header-brand-logo');
+./js/deck.js 237 window.toggleCompactMode = function () {
+./js/deck.js 238 compactMode = !compactMode;
+./js/deck.js 239 localStorage.setItem('tyr_compact_mode_v1', String(compactMode));
+./js/deck.js 240 updateDockAndCompactUi();
+./js/deck.js 241 renderPage(currentPage);
+./js/deck.js 260 const urlParams = new URLSearchParams(window.location.search);
+./js/deck.js 261 const paramUrl = urlParams.get('catalog_url') || urlParams.get('endpoint');
+./js/deck.js 262 const storedUrl = localStorage.getItem('tyr_catalog_endpoint');
+./js/deck.js 263 
+./js/deck.js 264 const candidateUrl = overrideUrl || paramUrl || storedUrl; const targetUrl = (candidateUrl && isTrustedCatalogUrl(candidateUrl)) ? candidateUrl : LOCAL_DYNAMIC_ENDPOINT;
+./js/deck.js 318 if (modeParam === 'personal' || modeParam === 'business') {
+./js/deck.js 319 storefrontMode = modeParam;
+./js/deck.js 320 localStorage.setItem('tyr_storefront_mode_v1', storefrontMode);
+./js/deck.js 321 updateModeSwitcherUi();
+./js/deck.js 322 }
+./js/deck.js 416 const newUrl = input ? input.value.trim() : '';
+./js/deck.js 417 if (newUrl) {
+./js/deck.js 418 localStorage.setItem('tyr_catalog_endpoint', newUrl);
+./js/deck.js 419 await loadCatalog(newUrl);
+./js/deck.js 420 } else {
+./js/deck.js 425 
+./js/deck.js 426 window.resetCatalogEndpoint = async function () {
+./js/deck.js 427 localStorage.removeItem('tyr_catalog_endpoint');
+./js/deck.js 428 await loadCatalog(LOCAL_DYNAMIC_ENDPOINT);
+./js/deck.js 429 window.closeCatalogSyncModal();
+./js/deck.js 2156 function getStoredOrders() {
+./js/deck.js 2157 try {
+./js/deck.js 2158 const data = localStorage.getItem('tyr_work_orders');
+./js/deck.js 2159 return data ? JSON.parse(data) : [];
+./js/deck.js 2160 } catch {
+./js/deck.js 2166 const orders = getStoredOrders();
+./js/deck.js 2167 orders.unshift(order);
+./js/deck.js 2168 localStorage.setItem('tyr_work_orders', JSON.stringify(orders));
+./js/deck.js 2169 }
+./js/deck.js 2170 
+./js/deck.js 2678 card.style.display = 'block';
+./js/deck.js 2679 card.style.gridColumn = '1 / -1';
+./js/deck.js 2680 const savedWebhook = localStorage.getItem('tyr_gchat_webhook') || '';
+./js/deck.js 2681 card.innerHTML = `
+./js/deck.js 2682 <div style="max-width:720px;margin:0 auto;">
+./js/deck.js 2683 <h3 style="margin:0 0 8px 0;">📡 Google Chat Relay (Zero-Custody Scrubbed)</h3>
+./js/deck.js 2684 <input type="url" id="relay-webhook-url" value="${escapeHtml(savedWebhook)}" placeholder="https://chat.googleapis.com/v1/spaces/.../messages?key=..." style="width:100%;padding:8px;font-size:11px;background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;margin-bottom:8px;">
+./js/deck.js 2685 <button onclick="localStorage.setItem('tyr_gchat_webhook', document.getElementById('relay-webhook-url').value.trim()); alert('Saved webhook URL');" class="btn-secondary" style="font-size:10px;padding:4px 10px;margin-bottom:10px;">Save Webhook</button>
+./js/deck.js 2686 <div style="display:flex;gap:8px;">
+./js/deck.js 2687 <input type="text" id="relay-input" placeholder="Type message for management relay..." style="flex:1;padding:9px;font-size:12px;background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;">
+./js/deck.js 2763 };
+./js/deck.js 2764 window.setCookieConsent = function (choice) {
+./js/deck.js 2765 try { window.localStorage.setItem('tyr_gtag_consent', choice); } catch (e) {}
+./js/deck.js 2766 if (typeof window.gtag === 'function') {
+./js/deck.js 2767 window.gtag('consent', 'update', { ad_storage: choice, analytics_storage: 'granted', ad_user_data: choice, ad_personalization: choice });
+./js/deck.js 2771 };
+./js/deck.js 2772 try {
+./js/deck.js 2773 if (!window.localStorage.getItem('tyr_gtag_consent')) {
+./js/deck.js 2774 var cb = document.getElementById('cookie-consent-banner');
+./js/deck.js 2775 if (cb) cb.hidden = false;
+./js/deck.js 2881 function init() {
+./js/deck.js 2882 if (!document.getElementById('deck-grid')) return;
+./js/deck.js 2883 try { localStorage.removeItem('tyr_active_tier'); } catch (e) {}
+./js/deck.js 2884 fetch('data/catalog.json').then(function (r) {
+./js/deck.js 2885 if (!r.ok) throw new Error('catalog'); return r.json(); })
+./js/growth-kit.js 278 // --- Data Stores ---
+./js/growth-kit.js 279 function getOwnReferralCode() {
+./js/growth-kit.js 280 return (localStorage.getItem(STORAGE_OWN_REF_KEY) || 'TYR-843-REF').trim().toUpperCase();
+./js/growth-kit.js 281 }
+./js/growth-kit.js 282 
+./js/growth-kit.js 286 .toUpperCase()
+./js/growth-kit.js 287 .replace(/[^A-Z0-9_-]/g, '-');
+./js/growth-kit.js 288 localStorage.setItem(STORAGE_OWN_REF_KEY, clean || 'TYR-843-REF');
+./js/growth-kit.js 289 return getOwnReferralCode();
+./js/growth-kit.js 290 }
+./js/growth-kit.js 291 
+./js/growth-kit.js 292 function getActiveReferralCode() {
+./js/growth-kit.js 293 return (localStorage.getItem(STORAGE_ACTIVE_REF_KEY) || '').trim().toUpperCase();
+./js/growth-kit.js 294 }
+./js/growth-kit.js 295 
+./js/growth-kit.js 299 .toUpperCase()
+./js/growth-kit.js 300 .replace(/[^A-Z0-9_-]/g, '-');
+./js/growth-kit.js 301 if (clean) localStorage.setItem(STORAGE_ACTIVE_REF_KEY, clean);
+./js/growth-kit.js 302 else localStorage.removeItem(STORAGE_ACTIVE_REF_KEY);
+./js/growth-kit.js 303 return getActiveReferralCode();
+./js/growth-kit.js 300 .replace(/[^A-Z0-9_-]/g, '-');
+./js/growth-kit.js 301 if (clean) localStorage.setItem(STORAGE_ACTIVE_REF_KEY, clean);
+./js/growth-kit.js 302 else localStorage.removeItem(STORAGE_ACTIVE_REF_KEY);
+./js/growth-kit.js 303 return getActiveReferralCode();
+./js/growth-kit.js 304 }
+./js/growth-kit.js 306 function getGrowthLedger() {
+./js/growth-kit.js 307 try {
+./js/growth-kit.js 308 const raw = localStorage.getItem(STORAGE_GROWTH_LEDGER_KEY);
+./js/growth-kit.js 309 if (raw) return JSON.parse(raw);
+./js/growth-kit.js 310 } catch {}
+./js/growth-kit.js 331 });
+./js/growth-kit.js 332 ledger.events = ledger.events.slice(0, 20);
+./js/growth-kit.js 333 localStorage.setItem(STORAGE_GROWTH_LEDGER_KEY, JSON.stringify(ledger));
+./js/growth-kit.js 334 return ledger;
+./js/growth-kit.js 335 }
+./js/growth-kit.js 527 function getChecklistState() {
+./js/growth-kit.js 528 try {
+./js/growth-kit.js 529 const raw = localStorage.getItem(STORAGE_GBP_CHECKLIST_KEY);
+./js/growth-kit.js 530 return raw ? JSON.parse(raw) : {};
+./js/growth-kit.js 531 } catch {
+./js/growth-kit.js 537 const state = getChecklistState();
+./js/growth-kit.js 538 state[id] = !state[id];
+./js/growth-kit.js 539 localStorage.setItem(STORAGE_GBP_CHECKLIST_KEY, JSON.stringify(state));
+./js/growth-kit.js 540 return state;
+./js/growth-kit.js 541 }
+./js/stripe-checkout.js 212 function getCustomSkuPriceMap() {
+./js/stripe-checkout.js 213 try {
+./js/stripe-checkout.js 214 const raw = localStorage.getItem(STORAGE_SKU_PRICES_KEY);
+./js/stripe-checkout.js 215 return raw ? JSON.parse(raw) : {};
+./js/stripe-checkout.js 216 } catch {
+./js/stripe-checkout.js 227 map[sku] = clean;
+./js/stripe-checkout.js 228 }
+./js/stripe-checkout.js 229 localStorage.setItem(STORAGE_SKU_PRICES_KEY, JSON.stringify(map));
+./js/stripe-checkout.js 230 return map;
+./js/stripe-checkout.js 231 }
+./js/stripe-checkout.js 232 
+./js/stripe-checkout.js 233 function clearAllCustomSkuPriceIds() {
+./js/stripe-checkout.js 234 localStorage.removeItem(STORAGE_SKU_PRICES_KEY);
+./js/stripe-checkout.js 235 return {};
+./js/stripe-checkout.js 236 }
+./js/stripe-checkout.js 239 
+./js/stripe-checkout.js 240 function getBackendEndpoint() {
+./js/stripe-checkout.js 241 const raw = (localStorage.getItem(STORAGE_BACKEND_URL_KEY) || '').trim(); return isTrustedBackendUrl(raw) ? raw : '';
+./js/stripe-checkout.js 242 }
+./js/stripe-checkout.js 243 
+./js/stripe-checkout.js 244 function setBackendEndpoint(url) {
+./js/stripe-checkout.js 245 const clean = String(url || '').trim();
+./js/stripe-checkout.js 246 if (clean && isTrustedBackendUrl(clean)) localStorage.setItem(STORAGE_BACKEND_URL_KEY, clean);
+./js/stripe-checkout.js 247 else localStorage.removeItem(STORAGE_BACKEND_URL_KEY);
+./js/stripe-checkout.js 248 return clean;
+./js/stripe-checkout.js 245 const clean = String(url || '').trim();
+./js/stripe-checkout.js 246 if (clean && isTrustedBackendUrl(clean)) localStorage.setItem(STORAGE_BACKEND_URL_KEY, clean);
+./js/stripe-checkout.js 247 else localStorage.removeItem(STORAGE_BACKEND_URL_KEY);
+./js/stripe-checkout.js 248 return clean;
+./js/stripe-checkout.js 249 }
+./js/stripe-checkout.js 251 function getReceipts() {
+./js/stripe-checkout.js 252 try {
+./js/stripe-checkout.js 253 const raw = localStorage.getItem(STORAGE_RECEIPTS_KEY);
+./js/stripe-checkout.js 254 return raw ? JSON.parse(raw) : [];
+./js/stripe-checkout.js 255 } catch {
+./js/stripe-checkout.js 263 const filtered = list.filter((r) => r.receiptNumber !== record.receiptNumber);
+./js/stripe-checkout.js 264 filtered.unshift({ ...record, clientName: maskNamePii(record.clientName), clientEmail: maskEmailPii(record.clientEmail) });
+./js/stripe-checkout.js 265 localStorage.setItem(STORAGE_RECEIPTS_KEY, JSON.stringify(filtered));
+./js/stripe-checkout.js 266 return filtered;
+./js/stripe-checkout.js 267 }
+./js/stripe-checkout.js 268 
+./js/stripe-checkout.js 269 function purgeReceipts() {
+./js/stripe-checkout.js 270 localStorage.removeItem(STORAGE_RECEIPTS_KEY);
+./js/stripe-checkout.js 271 return [];
+./js/stripe-checkout.js 272 }
+./js/stripe-checkout.js 274 function getCart() {
+./js/stripe-checkout.js 275 try {
+./js/stripe-checkout.js 276 const raw = localStorage.getItem(STORAGE_CART_KEY);
+./js/stripe-checkout.js 277 return raw ? JSON.parse(raw) : [];
+./js/stripe-checkout.js 278 } catch {
+./js/stripe-checkout.js 282 
+./js/stripe-checkout.js 283 function saveCart(cartItems) {
+./js/stripe-checkout.js 284 localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cartItems || []));
+./js/stripe-checkout.js 285 }
+./js/stripe-checkout.js 286 
+./js/intake-notify.js 26 function saveLocal(order) {
+./js/intake-notify.js 27 try {
+./js/intake-notify.js 28 var orders = JSON.parse(localStorage.getItem('tyr_work_orders') || '[]');
+./js/intake-notify.js 29 orders.unshift(order);
+./js/intake-notify.js 30 localStorage.setItem('tyr_work_orders', JSON.stringify(orders.slice(0, 50)));
+./js/intake-notify.js 28 var orders = JSON.parse(localStorage.getItem('tyr_work_orders') || '[]');
+./js/intake-notify.js 29 orders.unshift(order);
+./js/intake-notify.js 30 localStorage.setItem('tyr_work_orders', JSON.stringify(orders.slice(0, 50)));
+./js/intake-notify.js 31 } catch (e) { /* local save is best-effort */ }
+./js/intake-notify.js 32 }
+GREP naicsDescriptions|541611
+./index.html 419 <h3>⚖️ OPSEC &amp; Legal Vault</h3>
+./index.html 420 <div class="vault-tabs" role="tablist"><button type="button" class="vault-tab active" data-vault-tab="buyer" onclick="switchVaultTab('buyer')" role="tab" aria-selected="true">Standards &amp; Entity</button><button type="button" class="vault-tab" data-vault-tab="internal" onclick="switchVaultTab('internal')" role="tab" aria-selected="false">Catalog &amp; Diagnostics</button></div><div id="vault-pan
+./index.html 421 </div>
+./README.md 43 | **Static Hosting** | GitHub Pages with custom domain (`CNAME`) and HTTPS | `CNAME` |
+./README.md 44 | **Entity & Tax** | CALEB TR HOLCOMB d/b/a TYR (NAICS `541512`, `541611`) | `OPSEC & Legal Vault` |
+./README.md 45 
+./README.md 108 
+./README.md 109 Removed from site display: 541611 Administrative Management and General Management Consulting Services - shown on site but not in SAM record.
+./README.md 110 
+./README.md 112 
+./README.md 113 Proposed assessment (2022 NAICS titles): Add 541690 Other Scientific and Technical Consulting Services (diagnostics/technical consulting beyond computer-specific work, e.g. telecom plant audit) - priority. Add 541611 Administrative Management and General Management Consulting Services only if pursuing billing/admin/general management consulting for government - already marketed, so either register
+./README.md 114 
+./CHANGELOG.md 3 ## 2026-12-21
+./CHANGELOG.md 4 - NAICS aligned to SAM.gov record: 541511 (primary), 541512, 541519, 811210; PSC DA01, DJ01, DF01, DE10, DG10. Removed 541611 from site display (not registered; listed only as proposed in README assessment). Capability statement 811212 flagged as not registered, not added. SAM.gov not edited; add/remove recommendations in README await Caleb approval and renewal-lock check.
+./CHANGELOG.md 5 
+./data/catalog.json 7 "naics": ["541511", "541512", "541519", "811210"],
+./data/catalog.json 8 "naicsDescriptions": [
+./data/catalog.json 9 "541512 — Computer Systems Design Services",
+./data/catalog.json 21 "zeroCustodyPolicy": "0 Raw Financial Data Stored — Raw bank/utility statements are purged immediately (0-Day) upon audit completion; only the sanitized flat-grid ledger and savings report are retained.",
+./data/catalog.json 22 "statutoryDisclaimer": "Tyr Technical Consulting is an independent technical & administrative consulting practice (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541611), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions."
+./data/catalog.json 23 },
+./js/deck.js 772 btnCls: 'active-tyr',
+./js/deck.js 773 attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
+./js/deck.js 774 heading: 'ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR',
+GREP function esc|escHtml|escapeHtml
+./js/deck.js 94 
+./js/deck.js 95 
+./js/deck.js 96 function escapeHtml(str) {
+./js/deck.js 97 return String(str ?? '')
+./js/deck.js 98 .replace(/&/g, '&amp;')
+./js/deck.js 454 const entry = PAGE_DIRECTORY.find((d) => d.page === pg);
+./js/deck.js 455 if (!entry) return '';
+./js/deck.js 456 return `<button type="button" class="filter-pill ${pg === currentPage ? 'active' : ''}" data-drawer-page="${pg}">${escapeHtml(entry.rune || '')} ${escapeHtml(entry.title)}</button>`;
+./js/deck.js 457 })
+./js/deck.js 458 .join('');
+./js/deck.js 464 return `
+./js/deck.js 465 <div class="drawer-group">
+./js/deck.js 466 <div class="drawer-group-title">${escapeHtml(grp)}</div>
+./js/deck.js 467 <div class="drawer-grid">
+./js/deck.js 468 ${items
+./js/deck.js 469 .map(
+./js/deck.js 470 (d) =>
+./js/deck.js 471 `<button type="button" class="drawer-item-btn ${d.page === currentPage ? 'active' : ''}" data-drawer-page="${d.page}" style="--drawer-realm-color:${escapeHtml(d.color || '#dc2626')};"><span class="drawer-item-rune">${escapeHtml(d.rune || 'ᛏ')}</span><span>${escapeHtml(d.title)}</span></button>`
+./js/deck.js 472 )
+./js/deck.js 473 .join('')}
+./js/deck.js 573 card.style.setProperty('--card-sec', realmColors[1]);
+./js/deck.js 574 
+./js/deck.js 575 const bulletsHtml = (svc.deliverables || svc.bullets || []).slice(0, 3).map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+./js/deck.js 576 const outcomeHtml = svc.outcomeSummary ? `<p class="card-outcome">${escapeHtml(svc.outcomeSummary)}</p>` : '';
+./js/deck.js 577 
+./js/deck.js 574 
+./js/deck.js 575 const bulletsHtml = (svc.deliverables || svc.bullets || []).slice(0, 3).map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+./js/deck.js 576 const outcomeHtml = svc.outcomeSummary ? `<p class="card-outcome">${escapeHtml(svc.outcomeSummary)}</p>` : '';
+./js/deck.js 577 
+./js/deck.js 578 card.innerHTML = `
+./js/deck.js 579 <div class="card-top">
+./js/deck.js 580 <div class="card-top-left">
+./js/deck.js 581 <span class="rune-pill">${escapeHtml(svc.rune)}</span>
+./js/deck.js 582 <span class="realm-meaning">${escapeHtml(svc.realm)}</span>
+./js/deck.js 583 </div>
+./js/deck.js 580 <div class="card-top-left">
+./js/deck.js 581 <span class="rune-pill">${escapeHtml(svc.rune)}</span>
+./js/deck.js 582 <span class="realm-meaning">${escapeHtml(svc.realm)}</span>
+./js/deck.js 583 </div>
+./js/deck.js 584 <div class="price-box">
+./js/deck.js 583 </div>
+./js/deck.js 584 <div class="price-box">
+./js/deck.js 585 <div class="price-val">${escapeHtml(svc.price)}</div>
+./js/deck.js 586 <div class="turnaround-val">${escapeHtml(svc.turnaround)}</div>
+./js/deck.js 587 </div>
+./js/deck.js 584 <div class="price-box">
+./js/deck.js 585 <div class="price-val">${escapeHtml(svc.price)}</div>
+./js/deck.js 586 <div class="turnaround-val">${escapeHtml(svc.turnaround)}</div>
+./js/deck.js 587 </div>
+./js/deck.js 588 </div>
+./js/deck.js 588 </div>
+./js/deck.js 589 <div class="card-top-titles">
+./js/deck.js 590 <h3>${escapeHtml(PLAIN_TITLES[svc.sku] || svc.title)}</h3>
+./js/deck.js 591 ${PLAIN_TITLES[svc.sku] && PLAIN_TITLES[svc.sku] !== svc.title ? `<div class="card-brand-name">${escapeHtml(svc.title)}</div>` : ''}
+./js/deck.js 592 </div>
+./js/deck.js 589 <div class="card-top-titles">
+./js/deck.js 590 <h3>${escapeHtml(PLAIN_TITLES[svc.sku] || svc.title)}</h3>
+./js/deck.js 591 ${PLAIN_TITLES[svc.sku] && PLAIN_TITLES[svc.sku] !== svc.title ? `<div class="card-brand-name">${escapeHtml(svc.title)}</div>` : ''}
+./js/deck.js 592 </div>
+./js/deck.js 593 ${outcomeHtml}
+./js/deck.js 594 <ul class="card-bullets">${bulletsHtml}</ul>
+./js/deck.js 595 <div class="card-footer">
+./js/deck.js 596 <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Start Intake</button>
+./js/deck.js 597 </div>
+./js/deck.js 598 `;
+./js/deck.js 817 ([k, v]) => `
+./js/deck.js 818 <div class="attr-item">
+./js/deck.js 819 <span class="attr-label">${escapeHtml(k)}</span>
+./js/deck.js 820 <span class="attr-value">${escapeHtml(v)}</span>
+./js/deck.js 821 </div>`
+./js/deck.js 818 <div class="attr-item">
+./js/deck.js 819 <span class="attr-label">${escapeHtml(k)}</span>
+./js/deck.js 820 <span class="attr-value">${escapeHtml(v)}</span>
+./js/deck.js 821 </div>`
+./js/deck.js 822 )
+./js/deck.js 838 <div style="display:flex;gap:6px;flex-wrap:wrap;">
+./js/deck.js 839 <button type="button" class="btn-secondary" style="font-size:11px;padding:6px 10px;" onclick="window.flipEmbeddedCard()">⇄ Flip Personal ↔ Business</button>
+./js/deck.js 840 <a href="./assets/3d_card.html?mode=${escapeHtml(storefrontMode)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:11px;padding:6px 10px;">↗ Fullscreen Card</a>
+./js/deck.js 841 </div>
+./js/deck.js 842 </div>
+./js/deck.js 867 ${deityTabsHtml(false)}
+./js/deck.js 868 <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-left:3px solid ${fData.accent};border-radius:8px;padding:8px 10px;font-size:11px;color:var(--text-secondary);">
+./js/deck.js 869 <div style="font-weight:800;color:#fbbf24;margin-bottom:2px;">${escapeHtml(fData.heading)}</div>
+./js/deck.js 870 <div>${escapeHtml(fData.body)}</div>
+./js/deck.js 871 </div>
+./js/deck.js 868 <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-left:3px solid ${fData.accent};border-radius:8px;padding:8px 10px;font-size:11px;color:var(--text-secondary);">
+./js/deck.js 869 <div style="font-weight:800;color:#fbbf24;margin-bottom:2px;">${escapeHtml(fData.heading)}</div>
+./js/deck.js 870 <div>${escapeHtml(fData.body)}</div>
+./js/deck.js 871 </div>
+./js/deck.js 872 </div>
+./js/deck.js 874 <button type="button" class="omni-qr-box" onclick="window.toggleEmbeddedCardQr()" title="Tap QR to toggle Storefront URL vs Offline Contact">
+./js/deck.js 875 <div class="omni-qr-frame">${qrSvg}</div>
+./js/deck.js 876 <span style="font-family:var(--font-mono);font-size:10px;font-weight:800;color:#fbbf24;margin-top:5px;">${escapeHtml(qrLabel)}</span>
+./js/deck.js 877 <span style="font-size:9px;color:var(--text-muted);">Tap QR to switch</span>
+./js/deck.js 878 </button>
+./js/deck.js 915 ${deityTabsHtml(true)}
+./js/deck.js 916 <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-left:3px solid ${bData.accent};border-radius:8px;padding:8px 10px;font-size:11px;color:var(--text-secondary);">
+./js/deck.js 917 <div style="font-weight:800;color:#fbbf24;margin-bottom:2px;">${escapeHtml(bData.heading)}</div>
+./js/deck.js 918 <div>${escapeHtml(bData.body)}</div>
+./js/deck.js 919 </div>
+./js/deck.js 916 <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-left:3px solid ${bData.accent};border-radius:8px;padding:8px 10px;font-size:11px;color:var(--text-secondary);">
+./js/deck.js 917 <div style="font-weight:800;color:#fbbf24;margin-bottom:2px;">${escapeHtml(bData.heading)}</div>
+./js/deck.js 918 <div>${escapeHtml(bData.body)}</div>
+./js/deck.js 919 </div>
+./js/deck.js 920 </div>
+./js/deck.js 922 <button type="button" class="omni-qr-box" onclick="window.toggleEmbeddedCardQr()" title="Tap QR to toggle Storefront URL vs Offline Contact">
+./js/deck.js 923 <div class="omni-qr-frame">${qrSvg}</div>
+./js/deck.js 924 <span style="font-family:var(--font-mono);font-size:10px;font-weight:800;color:#fbbf24;margin-top:5px;">${escapeHtml(qrLabel)}</span>
+./js/deck.js 925 <span style="font-size:9px;color:var(--text-muted);">Tap QR to switch</span>
+./js/deck.js 926 </button>
+./js/deck.js 1096 wfCard.className = 'workflow-card';
+./js/deck.js 1097 wfCard.innerHTML = `
+./js/deck.js 1098 <div class="workflow-step">${escapeHtml(wf.step)}</div>
+./js/deck.js 1099 <h3>${escapeHtml(wf.title)}</h3>
+./js/deck.js 1100 <p>${escapeHtml(wf.desc)}</p>
+./js/deck.js 1097 wfCard.innerHTML = `
+./js/deck.js 1098 <div class="workflow-step">${escapeHtml(wf.step)}</div>
+./js/deck.js 1099 <h3>${escapeHtml(wf.title)}</h3>
+./js/deck.js 1100 <p>${escapeHtml(wf.desc)}</p>
+./js/deck.js 1101 `;
+./js/deck.js 1098 <div class="workflow-step">${escapeHtml(wf.step)}</div>
+./js/deck.js 1099 <h3>${escapeHtml(wf.title)}</h3>
+./js/deck.js 1100 <p>${escapeHtml(wf.desc)}</p>
+./js/deck.js 1101 `;
+./js/deck.js 1102 workflowGrid.appendChild(wfCard);
+./js/deck.js 1108 zeroBox.innerHTML = `
+./js/deck.js 1109 <h3>ᛏ Zero-Custody Covenant Pledge</h3>
+./js/deck.js 1110 <p>${escapeHtml(catalogData.entity.zeroCustodyPolicy)}</p>
+./js/deck.js 1111 <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+./js/deck.js 1112 <button onclick="openClientIntakeModal()" class="btn-primary">📝 Launch Client Intake</button>
+./js/deck.js 1148 filtered.sort((a, b) => parseLowestPrice(a.price) - parseLowestPrice(b.price));
+./js/deck.js 1149 const filterLabels = [
+./js/deck.js 1150 `Tier: ${activeTier === 'all' ? 'All' : escapeHtml(activeTier)}`,
+./js/deck.js 1151 `Service Type: ${activeServiceType === 'all' ? 'All' : escapeHtml(activeServiceType)}`
+./js/deck.js 1152 ];
+./js/deck.js 1149 const filterLabels = [
+./js/deck.js 1150 `Tier: ${activeTier === 'all' ? 'All' : escapeHtml(activeTier)}`,
+./js/deck.js 1151 `Service Type: ${activeServiceType === 'all' ? 'All' : escapeHtml(activeServiceType)}`
+./js/deck.js 1152 ];
+./js/deck.js 1153 if (q) filterLabels.push(`Search: "${escapeHtml(allRealmsSearch.trim())}"`);
+./js/deck.js 1151 `Service Type: ${activeServiceType === 'all' ? 'All' : escapeHtml(activeServiceType)}`
+./js/deck.js 1152 ];
+./js/deck.js 1153 if (q) filterLabels.push(`Search: "${escapeHtml(allRealmsSearch.trim())}"`);
+./js/deck.js 1154 
+./js/deck.js 1155 const statusStrip = document.createElement('div');
+./js/deck.js 1254 <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-attr);border:1px solid var(--border-subtle);padding:10px;border-radius:var(--radius-sm);gap:8px;">
+./js/deck.js 1255 <div>
+./js/deck.js 1256 <div style="font-size:12px;font-weight:700;color:#fff;">${escapeHtml(s.title)}</div>
+./js/deck.js 1257 <div style="font-size:10px;color:var(--text-gold);">${escapeHtml(s.sku)} • ${escapeHtml(s.price)}</div>
+./js/deck.js 1258 </div>
+./js/deck.js 1255 <div>
+./js/deck.js 1256 <div style="font-size:12px;font-weight:700;color:#fff;">${escapeHtml(s.title)}</div>
+./js/deck.js 1257 <div style="font-size:10px;color:var(--text-gold);">${escapeHtml(s.sku)} • ${escapeHtml(s.price)}</div>
+./js/deck.js 1258 </div>
+./js/deck.js 1259 <button class="btn-secondary" style="font-size:10px;padding:4px 8px;color:#f87171;" onclick="window.toggleCartSku('${escapeHtml(s.sku)}')">Remove</button>
+./js/deck.js 1257 <div style="font-size:10px;color:var(--text-gold);">${escapeHtml(s.sku)} • ${escapeHtml(s.price)}</div>
+./js/deck.js 1258 </div>
+./js/deck.js 1259 <button class="btn-secondary" style="font-size:10px;padding:4px 8px;color:#f87171;" onclick="window.toggleCartSku('${escapeHtml(s.sku)}')">Remove</button>
+./js/deck.js 1260 </div>
+./js/deck.js 1261 `
+./js/deck.js 1265 <div style="background:rgba(99,91,255,0.12);border:1px solid #635bff;border-radius:var(--radius-sm);padding:12px;margin-bottom:14px;">
+./js/deck.js 1266 <div style="font-size:12px;color:#e2e8f0;">One-Time Deliverable Capital: <strong>${window.TyrStripe.formatCentsUsd(rawOneTimeCents)}</strong></div>
+./js/deck.js 1267 ${activeRef ? `<div style="font-size:12px;color:#34d399;margin-top:2px;">10% Referral Credit (${escapeHtml(activeRef)}): <strong>-${window.TyrStripe.formatCentsUsd(refDiscountCents)}</strong></div>` : ''}
+./js/deck.js 1268 <div style="font-size:12px;color:#e2e8f0;margin-top:2px;">Monthly Recurring Retainers: <strong>${window.TyrStripe.formatCentsUsd(monthlyCents)}/mo</strong></div>
+./js/deck.js 1269 <div style="font-size:14px;color:#fff;font-weight:800;margin-top:6px;">Estimated Total Due Today: ${window.TyrStripe.formatCentsUsd(totalToday)}</div>
+./js/deck.js 1307 if (sumEl) {
+./js/deck.js 1308 sumEl.innerHTML = stripeModalServices
+./js/deck.js 1309 .map((s) => `<div><strong>${escapeHtml(s.sku)}</strong> — ${escapeHtml(s.title)} <span style="color:var(--text-gold);font-family:var(--font-mono);">${escapeHtml(s.price)}</span></div>`)
+./js/deck.js 1310 .join('');
+./js/deck.js 1311 }
+./js/deck.js 1316 (opt) => `
+./js/deck.js 1317 <button type="button" class="filter-pill ${opt.id === selectedSplitId ? 'active' : ''}" onclick="window.selectStripeSplit('${opt.id}')">
+./js/deck.js 1318 ${escapeHtml(opt.label)}
+./js/deck.js 1319 </button>`
+./js/deck.js 1320 ).join('');
+./js/deck.js 1437 <div style="background:var(--bg-attr);border:1px solid #10b981;border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;">
+./js/deck.js 1438 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+./js/deck.js 1439 <span style="font-family:var(--font-mono);font-weight:800;color:#34d399;font-size:12px;">✓ ${escapeHtml(r.receiptNumber)}</span>
+./js/deck.js 1440 <span style="font-family:var(--font-mono);font-weight:800;color:#fff;font-size:13px;">${window.TyrStripe.formatCentsUsd(r.totalChargedTodayCents)}</span>
+./js/deck.js 1441 </div>
+./js/deck.js 1440 <span style="font-family:var(--font-mono);font-weight:800;color:#fff;font-size:13px;">${window.TyrStripe.formatCentsUsd(r.totalChargedTodayCents)}</span>
+./js/deck.js 1441 </div>
+./js/deck.js 1442 <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(r.clientName)} (${escapeHtml(r.clientEmail)}) • ${escapeHtml(r.timestampIso)}</div>
+./js/deck.js 1443 <div style="font-size:11px;color:var(--text-gold);margin-top:2px;">SKUs: ${escapeHtml((r.skus || []).join(', '))} • Session: ${escapeHtml(r.checkoutSessionId)}</div>
+./js/deck.js 1444 <div style="font-family:var(--font-mono);font-size:9px;color:#38bdf8;margin-top:6px;word-break:break-all;">SHA-384: ${escapeHtml(r.sha384IntegrityHash)}</div>
+./js/deck.js 1441 </div>
+./js/deck.js 1442 <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(r.clientName)} (${escapeHtml(r.clientEmail)}) • ${escapeHtml(r.timestampIso)}</div>
+./js/deck.js 1443 <div style="font-size:11px;color:var(--text-gold);margin-top:2px;">SKUs: ${escapeHtml((r.skus || []).join(', '))} • Session: ${escapeHtml(r.checkoutSessionId)}</div>
+./js/deck.js 1444 <div style="font-family:var(--font-mono);font-size:9px;color:#38bdf8;margin-top:6px;word-break:break-all;">SHA-384: ${escapeHtml(r.sha384IntegrityHash)}</div>
+./js/deck.js 1445 </div>`
+./js/deck.js 1442 <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(r.clientName)} (${escapeHtml(r.clientEmail)}) • ${escapeHtml(r.timestampIso)}</div>
+./js/deck.js 1443 <div style="font-size:11px;color:var(--text-gold);margin-top:2px;">SKUs: ${escapeHtml((r.skus || []).join(', '))} • Session: ${escapeHtml(r.checkoutSessionId)}</div>
+./js/deck.js 1444 <div style="font-family:var(--font-mono);font-size:9px;color:#38bdf8;margin-top:6px;word-break:break-all;">SHA-384: ${escapeHtml(r.sha384IntegrityHash)}</div>
+./js/deck.js 1445 </div>`
+./js/deck.js 1446 )
+./js/deck.js 1463 <label style="font-size:10px;color:var(--text-gold);font-weight:700;display:block;margin-bottom:4px;">OPTIONAL BACKEND CHECKOUT ENDPOINT URL (Add once server + webhook secret are live)</label>
+./js/deck.js 1464 <div style="display:flex;gap:8px;flex-wrap:wrap;">
+./js/deck.js 1465 <input type="url" id="stripe-backend-url-input" value="${escapeHtml(backendEndpoint)}" placeholder="https://api.tyrprotocol.pro/checkout/sessions" style="flex:1;min-width:220px;padding:8px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#fff;font-size:11px;font-family:monospace;">
+./js/deck.js 1466 <button class="btn-primary" onclick="window.saveStripeBackendUrl()">Save Endpoint</button>
+./js/deck.js 1467 </div>
+./js/deck.js 1478 <div style="display:flex;align-items:center;gap:8px;background:var(--bg-attr);border:1px solid var(--border-subtle);padding:8px;border-radius:var(--radius-sm);flex-wrap:wrap;">
+./js/deck.js 1479 <div style="flex:1;min-width:180px;">
+./js/deck.js 1480 <div style="font-size:11px;font-weight:700;color:#fff;">${escapeHtml(s.sku)} — ${escapeHtml(s.title)}</div>
+./js/deck.js 1481 <div style="font-size:10px;color:var(--text-gold);">${escapeHtml(s.price)}</div>
+./js/deck.js 1482 </div>
+./js/deck.js 1479 <div style="flex:1;min-width:180px;">
+./js/deck.js 1480 <div style="font-size:11px;font-weight:700;color:#fff;">${escapeHtml(s.sku)} — ${escapeHtml(s.title)}</div>
+./js/deck.js 1481 <div style="font-size:10px;color:var(--text-gold);">${escapeHtml(s.price)}</div>
+./js/deck.js 1482 </div>
+./js/deck.js 1483 <input type="text" id="price-map-${escapeHtml(s.sku)}" value="${escapeHtml(priceMap[s.sku] || '')}" placeholder="price_1..." style="width:180px;padding:6px 8px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#fff;font-size:11px;font-family:monospace;">
+./js/deck.js 1481 <div style="font-size:10px;color:var(--text-gold);">${escapeHtml(s.price)}</div>
+./js/deck.js 1482 </div>
+./js/deck.js 1483 <input type="text" id="price-map-${escapeHtml(s.sku)}" value="${escapeHtml(priceMap[s.sku] || '')}" placeholder="price_1..." style="width:180px;padding:6px 8px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#fff;font-size:11px;font-family:monospace;">
+./js/deck.js 1484 <button class="btn-secondary" style="font-size:10px;padding:5px 9px;" onclick="window.saveSkuPriceMapping('${escapeHtml(s.sku)}')">Save</button>
+./js/deck.js 1485 </div>`
+./js/deck.js 1482 </div>
+./js/deck.js 1483 <input type="text" id="price-map-${escapeHtml(s.sku)}" value="${escapeHtml(priceMap[s.sku] || '')}" placeholder="price_1..." style="width:180px;padding:6px 8px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#fff;font-size:11px;font-family:monospace;">
+./js/deck.js 1484 <button class="btn-secondary" style="font-size:10px;padding:5px 9px;" onclick="window.saveSkuPriceMapping('${escapeHtml(s.sku)}')">Save</button>
+./js/deck.js 1485 </div>`
+./js/deck.js 1486 )
+./js/deck.js 1604 (chk) => `
+./js/deck.js 1605 <label style="display:flex;align-items:flex-start;gap:8px;background:#07070b;padding:8px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-size:11px;cursor:pointer;">
+./js/deck.js 1606 <input type="checkbox" class="rca-chk-box" value="${escapeHtml(chk.id)}" checked style="margin-top:2px;">
+./js/deck.js 1607 <div>
+./js/deck.js 1608 <strong style="color:#fff;">[${escapeHtml(chk.id)}] ${escapeHtml(chk.title)}</strong>
+./js/deck.js 1606 <input type="checkbox" class="rca-chk-box" value="${escapeHtml(chk.id)}" checked style="margin-top:2px;">
+./js/deck.js 1607 <div>
+./js/deck.js 1608 <strong style="color:#fff;">[${escapeHtml(chk.id)}] ${escapeHtml(chk.title)}</strong>
+./js/deck.js 1609 <pre style="margin:4px 0 0 0;font-size:10px;color:#38bdf8;white-space:pre-wrap;">${escapeHtml(chk.cliSnippet)}</pre>
+./js/deck.js 1610 </div>
+./js/deck.js 1607 <div>
+./js/deck.js 1608 <strong style="color:#fff;">[${escapeHtml(chk.id)}] ${escapeHtml(chk.title)}</strong>
+./js/deck.js 1609 <pre style="margin:4px 0 0 0;font-size:10px;color:#38bdf8;white-space:pre-wrap;">${escapeHtml(chk.cliSnippet)}</pre>
+./js/deck.js 1610 </div>
+./js/deck.js 1611 </label>`
+./js/deck.js 1655 if (out) {
+./js/deck.js 1656 out.style.display = 'block';
+./js/deck.js 1657 out.innerHTML = `File: ${escapeHtml(res.fileName)} (${res.byteSize} bytes)<br>KDF Baseline: ${escapeHtml(res.kdfSpec)}<br>SHA-384: ${escapeHtml(res.sha384Digest)}`;
+./js/deck.js 1658 }
+./js/deck.js 1659 } catch (err) {
+./js/deck.js 1669 if (out) {
+./js/deck.js 1670 out.style.display = 'block';
+./js/deck.js 1671 out.innerHTML = `Payload (${val.length} chars)<br>SHA-384: ${escapeHtml(digest)}`;
+./js/deck.js 1672 }
+./js/deck.js 1673 } catch (err) {
+./js/deck.js 1684 out.style.display = 'block';
+./js/deck.js 1685 out.innerHTML = `
+./js/deck.js 1686 <div><strong>✓ Metadata Stripped:</strong> ${escapeHtml(res.sourceLabel)} (${escapeHtml(res.dimensions)})</div>
+./js/deck.js 1687 <div>Region Normalized: <strong>${escapeHtml(res.normalizedLocation)}</strong></div>
+./js/deck.js 1688 <div style="font-family:var(--font-mono);font-size:9px;margin-top:4px;word-break:break-all;">Original SHA-384: ${escapeHtml(res.originalSha384)}</div>
+./js/deck.js 1685 out.innerHTML = `
+./js/deck.js 1686 <div><strong>✓ Metadata Stripped:</strong> ${escapeHtml(res.sourceLabel)} (${escapeHtml(res.dimensions)})</div>
+./js/deck.js 1687 <div>Region Normalized: <strong>${escapeHtml(res.normalizedLocation)}</strong></div>
+./js/deck.js 1688 <div style="font-family:var(--font-mono);font-size:9px;margin-top:4px;word-break:break-all;">Original SHA-384: ${escapeHtml(res.originalSha384)}</div>
+./js/deck.js 1689 <div style="font-family:var(--font-mono);font-size:9px;margin-top:2px;word-break:break-all;">Clean SHA-384: ${escapeHtml(res.scrubbedSha384)}</div>
+./js/deck.js 1686 <div><strong>✓ Metadata Stripped:</strong> ${escapeHtml(res.sourceLabel)} (${escapeHtml(res.dimensions)})</div>
+./js/deck.js 1687 <div>Region Normalized: <strong>${escapeHtml(res.normalizedLocation)}</strong></div>
+./js/deck.js 1688 <div style="font-family:var(--font-mono);font-size:9px;margin-top:4px;word-break:break-all;">Original SHA-384: ${escapeHtml(res.originalSha384)}</div>
+./js/deck.js 1689 <div style="font-family:var(--font-mono);font-size:9px;margin-top:2px;word-break:break-all;">Clean SHA-384: ${escapeHtml(res.scrubbedSha384)}</div>
+./js/deck.js 1690 <div style="margin-top:8px;">
+./js/deck.js 1687 <div>Region Normalized: <strong>${escapeHtml(res.normalizedLocation)}</strong></div>
+./js/deck.js 1688 <div style="font-family:var(--font-mono);font-size:9px;margin-top:4px;word-break:break-all;">Original SHA-384: ${escapeHtml(res.originalSha384)}</div>
+./js/deck.js 1689 <div style="font-family:var(--font-mono);font-size:9px;margin-top:2px;word-break:break-all;">Clean SHA-384: ${escapeHtml(res.scrubbedSha384)}</div>
+./js/deck.js 1690 <div style="margin-top:8px;">
+./js/deck.js 1691 <a href="${escapeHtml(res.cleanBlobUrl)}" download="${escapeHtml(res.sourceLabel)}" class="btn-primary" style="display:inline-flex;padding:6px 12px;font-size:11px;text-decoration:none;">⬇️ Download Scrubbed Clean PNG</a>
+./js/deck.js 1689 <div style="font-family:var(--font-mono);font-size:9px;margin-top:2px;word-break:break-all;">Clean SHA-384: ${escapeHtml(res.scrubbedSha384)}</div>
+./js/deck.js 1690 <div style="margin-top:8px;">
+./js/deck.js 1691 <a href="${escapeHtml(res.cleanBlobUrl)}" download="${escapeHtml(res.sourceLabel)}" class="btn-primary" style="display:inline-flex;padding:6px 12px;font-size:11px;text-decoration:none;">⬇️ Download Scrubbed Clean PNG</a>
+./js/deck.js 1692 </div>
+./js/deck.js 1693 `;
+./js/deck.js 1772 (q) => `
+./js/deck.js 1773 <div style="background:#07070b;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px;">
+./js/deck.js 1774 <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:8px;">${escapeHtml(q.prompt)}</div>
+./js/deck.js 1775 <div style="display:flex;flex-direction:column;gap:6px;">
+./js/deck.js 1776 ${q.options
+./js/deck.js 1777 .map((opt, idx) => {
+./js/deck.js 1778 const active = Number(quizAnswers[q.id] ?? 0) === idx;
+./js/deck.js 1779 return `<button type="button" class="filter-pill ${active ? 'active' : ''}" style="text-align:left;justify-content:flex-start;padding:8px 10px;border-radius:var(--radius-sm);" onclick="window.setQuizAnswer('${escapeHtml(q.id)}', ${idx})">${active ? '✓ ' : ''}${escapeHtml(opt.label)}</button>`;
+./js/deck.js 1780 })
+./js/deck.js 1781 .join('')}
+./js/deck.js 1795 <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-attr);border:1px solid var(--border-subtle);padding:8px 10px;border-radius:var(--radius-sm);gap:8px;flex-wrap:wrap;">
+./js/deck.js 1796 <div>
+./js/deck.js 1797 <strong style="color:#fff;font-size:12px;">${escapeHtml(s.sku)} — ${escapeHtml(s.title)}</strong>
+./js/deck.js 1798 <div style="font-size:10px;color:var(--text-secondary);">${escapeHtml(s.badge)}</div>
+./js/deck.js 1799 </div>
+./js/deck.js 1796 <div>
+./js/deck.js 1797 <strong style="color:#fff;font-size:12px;">${escapeHtml(s.sku)} — ${escapeHtml(s.title)}</strong>
+./js/deck.js 1798 <div style="font-size:10px;color:var(--text-secondary);">${escapeHtml(s.badge)}</div>
+./js/deck.js 1799 </div>
+./js/deck.js 1800 <span style="font-family:var(--font-mono);color:var(--text-gold);font-weight:800;font-size:12px;">${escapeHtml(s.price)}</span>
+./js/deck.js 1798 <div style="font-size:10px;color:var(--text-secondary);">${escapeHtml(s.badge)}</div>
+./js/deck.js 1799 </div>
+./js/deck.js 1800 <span style="font-family:var(--font-mono);color:var(--text-gold);font-weight:800;font-size:12px;">${escapeHtml(s.price)}</span>
+./js/deck.js 1801 </div>`
+./js/deck.js 1802 )
+./js/deck.js 1831 .map(
+./js/deck.js 1832 (s) =>
+./js/deck.js 1833 `<option value="${escapeHtml(s.sku)}" ${s.sku === pitchSku ? 'selected' : ''}>${escapeHtml(s.sku)} — ${escapeHtml(s.title)} (${escapeHtml(s.price)})</option>`
+./js/deck.js 1834 )
+./js/deck.js 1835 .join('')}
+./js/deck.js 1836 </select>
+./js/deck.js 1837 <label style="font-size:11px;color:var(--text-gold);display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;">
+./js/deck.js 1838 <input type="checkbox" ${pitchIncludeRef ? 'checked' : ''} onchange="window.togglePitchRef(this.checked)"> +10% Ref (${escapeHtml(ownRef)})
+./js/deck.js 1839 </label>
+./js/deck.js 1840 </div>
+./js/deck.js 1840 </div>
+./js/deck.js 1841 <div style="font-family:var(--font-mono);font-size:10px;color:#38bdf8;background:#020617;padding:7px 10px;border-radius:var(--radius-sm);margin-bottom:8px;word-break:break-all;">
+./js/deck.js 1842 Deep Link: ${escapeHtml(deepLink)}
+./js/deck.js 1843 </div>
+./js/deck.js 1844 <textarea id="growth-pitch-textarea" rows="6" style="width:100%;padding:10px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#fff;font-size:12px;line-height:1.45;margin-bottom:10px;">${escapeHtml(pitchText)}</textarea>
+./js/deck.js 1842 Deep Link: ${escapeHtml(deepLink)}
+./js/deck.js 1843 </div>
+./js/deck.js 1844 <textarea id="growth-pitch-textarea" rows="6" style="width:100%;padding:10px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#fff;font-size:12px;line-height:1.45;margin-bottom:10px;">${escapeHtml(pitchText)}</textarea>
+./js/deck.js 1845 <div style="display:flex;gap:8px;flex-wrap:wrap;">
+./js/deck.js 1846 <button class="btn-primary" onclick="window.copyPitchText()">📋 Copy Pitch + Deep Link</button>
+./js/deck.js 1880 .map(
+./js/deck.js 1881 (s) =>
+./js/deck.js 1882 `<option value="${escapeHtml(s.sku)}" ${s.sku === flyerSku ? 'selected' : ''}>${escapeHtml(s.sku)} — ${escapeHtml(s.title)} (${escapeHtml(s.price)})</option>`
+./js/deck.js 1883 )
+./js/deck.js 1884 .join('')}
+./js/deck.js 1887 }
+./js/deck.js 1888 <label style="font-size:11px;color:var(--text-gold);display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;cursor:pointer;">
+./js/deck.js 1889 <input type="checkbox" ${flyerIncludeRef ? 'checked' : ''} onchange="window.toggleFlyerRef(this.checked)"> Stamp Referral Code ${escapeHtml(ownRef)} (10% Welcome Credit)
+./js/deck.js 1890 </label>
+./js/deck.js 1891 
+./js/deck.js 1893 <div>
+./js/deck.js 1894 <div style="font-size:10px;color:var(--text-gold);font-weight:800;">PREVIEW • ${flyerMode === 'CARD' ? '3.5×2 LEAVE-BEHIND' : '8.5×11 FLYER'}</div>
+./js/deck.js 1895 <div style="font-size:14px;font-weight:800;color:#fff;margin-top:4px;">${flyerTargetType === 'SKU' && selectedSvc ? escapeHtml(selectedSvc.title + ' — ' + selectedSvc.price) : 'TYR Technical Consulting (NW Alabama & Remote)'}</div>
+./js/deck.js 1896 <div style="font-family:var(--font-mono);font-size:10px;color:#38bdf8;margin-top:6px;word-break:break-all;">${escapeHtml(targetUrl)}</div>
+./js/deck.js 1897 <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
+./js/deck.js 1894 <div style="font-size:10px;color:var(--text-gold);font-weight:800;">PREVIEW • ${flyerMode === 'CARD' ? '3.5×2 LEAVE-BEHIND' : '8.5×11 FLYER'}</div>
+./js/deck.js 1895 <div style="font-size:14px;font-weight:800;color:#fff;margin-top:4px;">${flyerTargetType === 'SKU' && selectedSvc ? escapeHtml(selectedSvc.title + ' — ' + selectedSvc.price) : 'TYR Technical Consulting (NW Alabama & Remote)'}</div>
+./js/deck.js 1896 <div style="font-family:var(--font-mono);font-size:10px;color:#38bdf8;margin-top:6px;word-break:break-all;">${escapeHtml(targetUrl)}</div>
+./js/deck.js 1897 <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
+./js/deck.js 1898 </div>
+./js/deck.js 1915 <div style="background:#07070b;padding:8px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+./js/deck.js 1916 <div style="font-size:9px;color:var(--text-muted);">YOUR REF CODE</div>
+./js/deck.js 1917 <div style="font-family:var(--font-mono);font-size:13px;font-weight:800;color:#fbbf24;">${escapeHtml(ownRef)}</div>
+./js/deck.js 1918 </div>
+./js/deck.js 1919 <div style="background:#07070b;padding:8px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+./js/deck.js 1927 </div>
+./js/deck.js 1928 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+./js/deck.js 1929 <input type="text" id="own-ref-code-input" value="${escapeHtml(ownRef)}" placeholder="TYR-843-REF" style="flex:1;min-width:150px;padding:7px 9px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#fff;font-family:monospace;font-size:12px;">
+./js/deck.js 1930 <button class="btn-secondary" onclick="window.saveOwnRefCode()">Update Share Code</button>
+./js/deck.js 1931 </div>
+./js/deck.js 1931 </div>
+./js/deck.js 1932 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+./js/deck.js 1933 <input type="text" id="active-ref-code-input" value="${escapeHtml(activeRef)}" placeholder="Apply a neighbor's referral code (10% off)" style="flex:1;min-width:190px;padding:7px 9px;border-radius:var(--radius-sm);background:#07070b;border:1px solid var(--border-subtle);color:#34d399;font-family:monospace;font-size:12px;">
+./js/deck.js 1934 <button class="btn-primary" style="background:#059669;" onclick="window.applyManualActiveRef()">Apply 10% Credit</button>
+./js/deck.js 1935 ${activeRef ? `<button class="btn-secondary" onclick="window.TyrGrowth.setActiveReferralCode(''); renderPage(22);">Clear</button>` : ''}
+./js/deck.js 1943 <div style="background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:12px;">
+./js/deck.js 1944 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+./js/deck.js 1945 <span style="font-family:var(--font-mono);font-size:10px;color:#34d399;font-weight:700;">${escapeHtml(cs.id)}</span>
+./js/deck.js 1946 <span style="font-size:10px;color:var(--text-gold);">${escapeHtml(cs.sku)}</span>
+./js/deck.js 1947 </div>
+./js/deck.js 1944 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+./js/deck.js 1945 <span style="font-family:var(--font-mono);font-size:10px;color:#34d399;font-weight:700;">${escapeHtml(cs.id)}</span>
+./js/deck.js 1946 <span style="font-size:10px;color:var(--text-gold);">${escapeHtml(cs.sku)}</span>
+./js/deck.js 1947 </div>
+./js/deck.js 1948 <div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:4px;">${escapeHtml(cs.headline)}</div>
+./js/deck.js 1946 <span style="font-size:10px;color:var(--text-gold);">${escapeHtml(cs.sku)}</span>
+./js/deck.js 1947 </div>
+./js/deck.js 1948 <div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:4px;">${escapeHtml(cs.headline)}</div>
+./js/deck.js 1949 <div style="font-size:10px;color:#38bdf8;margin-bottom:6px;">${escapeHtml(cs.region)}</div>
+./js/deck.js 1950 <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;"><strong>Before:</strong> ${escapeHtml(cs.beforeState)}</div>
+./js/deck.js 1947 </div>
+./js/deck.js 1948 <div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:4px;">${escapeHtml(cs.headline)}</div>
+./js/deck.js 1949 <div style="font-size:10px;color:#38bdf8;margin-bottom:6px;">${escapeHtml(cs.region)}</div>
+./js/deck.js 1950 <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;"><strong>Before:</strong> ${escapeHtml(cs.beforeState)}</div>
+./js/deck.js 1951 <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;"><strong>Deliverable:</strong> ${escapeHtml(cs.deliverable)}</div>
+./js/deck.js 1948 <div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:4px;">${escapeHtml(cs.headline)}</div>
+./js/deck.js 1949 <div style="font-size:10px;color:#38bdf8;margin-bottom:6px;">${escapeHtml(cs.region)}</div>
+./js/deck.js 1950 <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;"><strong>Before:</strong> ${escapeHtml(cs.beforeState)}</div>
+./js/deck.js 1951 <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;"><strong>Deliverable:</strong> ${escapeHtml(cs.deliverable)}</div>
+./js/deck.js 1952 <div style="font-size:11px;color:#34d399;font-weight:700;">✓ ${escapeHtml(cs.verifiedOutcome)}</div>
+./js/deck.js 1949 <div style="font-size:10px;color:#38bdf8;margin-bottom:6px;">${escapeHtml(cs.region)}</div>
+./js/deck.js 1950 <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;"><strong>Before:</strong> ${escapeHtml(cs.beforeState)}</div>
+./js/deck.js 1951 <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;"><strong>Deliverable:</strong> ${escapeHtml(cs.deliverable)}</div>
+./js/deck.js 1952 <div style="font-size:11px;color:#34d399;font-weight:700;">✓ ${escapeHtml(cs.verifiedOutcome)}</div>
+./js/deck.js 1953 </div>
+./js/deck.js 1950 <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;"><strong>Before:</strong> ${escapeHtml(cs.beforeState)}</div>
+./js/deck.js 1951 <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;"><strong>Deliverable:</strong> ${escapeHtml(cs.deliverable)}</div>
+./js/deck.js 1952 <div style="font-size:11px;color:#34d399;font-weight:700;">✓ ${escapeHtml(cs.verifiedOutcome)}</div>
+./js/deck.js 1953 </div>
+./js/deck.js 1954 `
+./js/deck.js 1973 (item) => `
+./js/deck.js 1974 <label style="display:flex;align-items:flex-start;gap:10px;background:#07070b;border:1px solid ${checkState[item.id] ? '#059669' : 'var(--border-subtle)'};border-radius:var(--radius-sm);padding:10px;cursor:pointer;">
+./js/deck.js 1975 <input type="checkbox" ${checkState[item.id] ? 'checked' : ''} onchange="window.toggleGbpChecklist('${escapeHtml(item.id)}')" style="margin-top:3px;">
+./js/deck.js 1976 <div style="flex:1;">
+./js/deck.js 1977 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+./js/deck.js 1976 <div style="flex:1;">
+./js/deck.js 1977 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+./js/deck.js 1978 <strong style="font-size:12px;color:#fff;">${escapeHtml(item.title)}</strong>
+./js/deck.js 1979 <span style="font-family:var(--font-mono);font-size:10px;color:#34d399;">${escapeHtml(item.cost)}</span>
+./js/deck.js 1980 </div>
+./js/deck.js 1977 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+./js/deck.js 1978 <strong style="font-size:12px;color:#fff;">${escapeHtml(item.title)}</strong>
+./js/deck.js 1979 <span style="font-family:var(--font-mono);font-size:10px;color:#34d399;">${escapeHtml(item.cost)}</span>
+./js/deck.js 1980 </div>
+./js/deck.js 1981 <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;line-height:1.4;">${escapeHtml(item.detail)}</div>
+./js/deck.js 1979 <span style="font-family:var(--font-mono);font-size:10px;color:#34d399;">${escapeHtml(item.cost)}</span>
+./js/deck.js 1980 </div>
+./js/deck.js 1981 <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;line-height:1.4;">${escapeHtml(item.detail)}</div>
+./js/deck.js 1982 </div>
+./js/deck.js 1983 </label>
+./js/deck.js 2225 const all = getAllServices();
+./js/deck.js 2226 const optionsHtml = all
+./js/deck.js 2227 .map((s) => `<option value="${escapeHtml(s.sku)}">${escapeHtml(s.sku)}: ${escapeHtml(s.title)} (${escapeHtml(s.price)})</option>`)
+./js/deck.js 2228 .join('');
+./js/deck.js 2229 
+./js/deck.js 2368 <div style="background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;">
+./js/deck.js 2369 <div style="display:flex;justify-content:space-between;align-items:center;">
+./js/deck.js 2370 <span style="font-family:var(--font-mono);font-weight:700;color:var(--text-gold);font-size:12px;">${escapeHtml(o.id)}</span>
+./js/deck.js 2371 <span style="background:rgba(5,150,105,0.2);color:#34d399;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;">${escapeHtml(o.status)}</span>
+./js/deck.js 2372 </div>
+./js/deck.js 2369 <div style="display:flex;justify-content:space-between;align-items:center;">
+./js/deck.js 2370 <span style="font-family:var(--font-mono);font-weight:700;color:var(--text-gold);font-size:12px;">${escapeHtml(o.id)}</span>
+./js/deck.js 2371 <span style="background:rgba(5,150,105,0.2);color:#34d399;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;">${escapeHtml(o.status)}</span>
+./js/deck.js 2372 </div>
+./js/deck.js 2373 <div style="margin-top:6px;font-size:13px;font-weight:600;color:#fff;">${escapeHtml(o.clientName)} ${o.businessName ? '• ' + escapeHtml(o.businessName) : ''}</div>
+./js/deck.js 2371 <span style="background:rgba(5,150,105,0.2);color:#34d399;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;">${escapeHtml(o.status)}</span>
+./js/deck.js 2372 </div>
+./js/deck.js 2373 <div style="margin-top:6px;font-size:13px;font-weight:600;color:#fff;">${escapeHtml(o.clientName)} ${o.businessName ? '• ' + escapeHtml(o.businessName) : ''}</div>
+./js/deck.js 2374 <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">SKU: ${escapeHtml(o.serviceSku)} | Timeline: ${escapeHtml(o.timeline)}</div>
+./js/deck.js 2375 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+./js/deck.js 2372 </div>
+./js/deck.js 2373 <div style="margin-top:6px;font-size:13px;font-weight:600;color:#fff;">${escapeHtml(o.clientName)} ${o.businessName ? '• ' + escapeHtml(o.businessName) : ''}</div>
+./js/deck.js 2374 <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">SKU: ${escapeHtml(o.serviceSku)} | Timeline: ${escapeHtml(o.timeline)}</div>
+./js/deck.js 2375 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+./js/deck.js 2376 <a href="${escapeHtml(links.mailtoPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_primary' })" style="font-size:11px;color:var(--text-gold);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Email tyr@tyrprotocol.pro</a>
+./js/deck.js 2374 <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">SKU: ${escapeHtml(o.serviceSku)} | Timeline: ${escapeHtml(o.timeline)}</div>
+./js/deck.js 2375 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+./js/deck.js 2376 <a href="${escapeHtml(links.mailtoPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_primary' })" style="font-size:11px;color:var(--text-gold);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Email tyr@tyrprotocol.pro</a>
+./js/deck.js 2377 <a href="${escapeHtml(links.mailtoBackup)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_backup' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Fallback: clover97@muse.ai<
+./js/deck.js 2378 <a href="${escapeHtml(links.smsPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'sms_primary' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">💬 SMS (659) 666-9099</a>
+./js/deck.js 2375 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+./js/deck.js 2376 <a href="${escapeHtml(links.mailtoPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_primary' })" style="font-size:11px;color:var(--text-gold);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Email tyr@tyrprotocol.pro</a>
+./js/deck.js 2377 <a href="${escapeHtml(links.mailtoBackup)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_backup' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Fallback: clover97@muse.ai<
+./js/deck.js 2378 <a href="${escapeHtml(links.smsPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'sms_primary' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">💬 SMS (659) 666-9099</a>
+./js/deck.js 2379 </div>
+./js/deck.js 2376 <a href="${escapeHtml(links.mailtoPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_primary' })" style="font-size:11px;color:var(--text-gold);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Email tyr@tyrprotocol.pro</a>
+./js/deck.js 2377 <a href="${escapeHtml(links.mailtoBackup)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'mailto_backup' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">✉ Fallback: clover97@muse.ai<
+./js/deck.js 2378 <a href="${escapeHtml(links.smsPrimary)}" onclick="window.trackIntakeEvent?.('intake_dispatch_click', { work_order_id: '${escapeHtml(o.id)}', service_sku: '${escapeHtml(o.serviceSku)}', dispatch_channel: 'sms_primary' })" style="font-size:11px;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border-subtle);border-radius:4px;padding:3px 8px;">💬 SMS (659) 666-9099</a>
+./js/deck.js 2379 </div>
+./js/deck.js 2380 </div>`;
+./js/deck.js 2419 <div>
+./js/deck.js 2420 <label style="font-size:10px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">Signer Legal Name *</label>
+./js/deck.js 2421 <input type="text" id="web-signer-name" value="${escapeHtml(preName)}" placeholder="Jane Doe" style="width:100%;padding:8px;font-size:12px;background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;">
+./js/deck.js 2422 </div>
+./js/deck.js 2423 <div>
+./js/deck.js 2423 <div>
+./js/deck.js 2424 <label style="font-size:10px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">Organization</label>
+./js/deck.js 2425 <input type="text" id="web-signer-org" value="${escapeHtml(preOrg)}" placeholder="Acme Systems" style="width:100%;padding:8px;font-size:12px;background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;">
+./js/deck.js 2426 </div>
+./js/deck.js 2427 <div>
+./js/deck.js 2431 <div>
+./js/deck.js 2432 <label style="font-size:10px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">Official Email *</label>
+./js/deck.js 2433 <input type="email" id="web-signer-email" value="${escapeHtml(preEmail)}" placeholder="signer@example.com" style="width:100%;padding:8px;font-size:12px;background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;">
+./js/deck.js 2434 </div>
+./js/deck.js 2435 </div>
+./js/deck.js 2539 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+./js/deck.js 2540 <span style="color:#10b981;font-weight:700;font-size:11px;">✓ EXECUTED CONTRACT CERTIFICATE</span>
+./js/deck.js 2541 <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-gold);">${escapeHtml(docCode)}</span>
+./js/deck.js 2542 </div>
+./js/deck.js 2543 <div style="font-size:12px;font-weight:600;color:#fff;">${escapeHtml(name)} (${escapeHtml(title)}) • ${escapeHtml(org)}</div>
+./js/deck.js 2541 <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-gold);">${escapeHtml(docCode)}</span>
+./js/deck.js 2542 </div>
+./js/deck.js 2543 <div style="font-size:12px;font-weight:600;color:#fff;">${escapeHtml(name)} (${escapeHtml(title)}) • ${escapeHtml(org)}</div>
+./js/deck.js 2544 <div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">Email: ${escapeHtml(email)} • ${escapeHtml(timestamp)}</div>
+./js/deck.js 2545 <div style="background:#020617;border:1px solid #1e293b;border-radius:4px;padding:6px 8px;margin-top:8px;">
+./js/deck.js 2542 </div>
+./js/deck.js 2543 <div style="font-size:12px;font-weight:600;color:#fff;">${escapeHtml(name)} (${escapeHtml(title)}) • ${escapeHtml(org)}</div>
+./js/deck.js 2544 <div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">Email: ${escapeHtml(email)} • ${escapeHtml(timestamp)}</div>
+./js/deck.js 2545 <div style="background:#020617;border:1px solid #1e293b;border-radius:4px;padding:6px 8px;margin-top:8px;">
+./js/deck.js 2546 <div style="font-size:9px;color:#94a3b8;font-weight:700;">WEBCRYPTO SHA-384 FINGERPRINT:</div>
+./js/deck.js 2545 <div style="background:#020617;border:1px solid #1e293b;border-radius:4px;padding:6px 8px;margin-top:8px;">
+./js/deck.js 2546 <div style="font-size:9px;color:#94a3b8;font-weight:700;">WEBCRYPTO SHA-384 FINGERPRINT:</div>
+./js/deck.js 2547 <div style="font-family:var(--font-mono);font-size:9px;color:#38bdf8;word-break:break-all;">${escapeHtml(sha384Seal)}</div>
+./js/deck.js 2548 </div>
+./js/deck.js 2549 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+./js/deck.js 2548 </div>
+./js/deck.js 2549 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+./js/deck.js 2550 <button type="button" class="btn-stripe" style="flex:1;justify-content:center;" onclick="window.openStripeForSku('${escapeHtml(targetSku)}')">
+./js/deck.js 2551 💳 Step 3: Proceed to Stripe Deposit / Full Settlement
+./js/deck.js 2552 </button>
+./js/deck.js 2551 💳 Step 3: Proceed to Stripe Deposit / Full Settlement
+./js/deck.js 2552 </button>
+./js/deck.js 2553 <a href="mailto:tyr@tyrprotocol.pro?subject=Executed%20Contract%20[${escapeHtml(docCode)}]&body=SHA-384%20Seal:%20${escapeHtml(sha384Seal)}" class="btn-primary" style="padding:8px 12px;font-size:11px;">Email Seal</a>
+./js/deck.js 2554 </div>
+./js/deck.js 2555 `;
+./js/deck.js 2603 if (outBox) {
+./js/deck.js 2604 outBox.style.display = 'block';
+./js/deck.js 2605 outBox.innerHTML = `<div style="font-size:10px;color:#a7f3d0;font-weight:700;margin-bottom:4px;">✓ SANITIZED (${redactions.length} Redactions)</div><pre style="font-family:var(--font-mono);font-size:11px;color:#fff;margin:0;white-space:pre-wrap;">${escapeHtml(text)}</pre>`;
+./js/deck.js 2606 }
+./js/deck.js 2607 };
+./js/deck.js 2682 <div style="max-width:720px;margin:0 auto;">
+./js/deck.js 2683 <h3 style="margin:0 0 8px 0;">📡 Google Chat Relay (Zero-Custody Scrubbed)</h3>
+./js/deck.js 2684 <input type="url" id="relay-webhook-url" value="${escapeHtml(savedWebhook)}" placeholder="https://chat.googleapis.com/v1/spaces/.../messages?key=..." style="width:100%;padding:8px;font-size:11px;background:var(--bg-attr);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;margin-bottom:8px;">
+./js/deck.js 2685 <button onclick="localStorage.setItem('tyr_gchat_webhook', document.getElementById('relay-webhook-url').value.trim()); alert('Saved webhook URL');" class="btn-secondary" style="font-size:10px;padding:4px 10px;margin-bottom:10px;">Save Webhook</button>
+./js/deck.js 2686 <div style="display:flex;gap:8px;">
+./js/deck.js 2791 window.gtag('event', name, params || {});
+./js/deck.js 2792 }
+./js/deck.js 2793 function esc(s) { return String(s == null ? '' : s)
+./js/deck.js 2794 .replace(/[&<>"']/g, function (c) { return
+./js/deck.js 2795 ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]||c);});}
+GREP Full legal
+./index.html 383 <p class="legal-links" style="max-width:900px;margin:1rem auto;font-size:.9rem;line-height:1.6">Full legal, privacy, and service terms: <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <a href="proof-of-work.html">Proof of work</a></p><p><a href="privacy-policy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a></p><p class="legal-alignm
+./examples.html 49 <p class="legal-links" style="max-width:900px;margin:1rem auto;font-size:.9rem;line-height:1.6">Full legal, privacy, and service terms: <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <a href="proof-of-work.html">Proof of work</a></p><p class="legal-alignment" style="max-width:900px;margin:1rem auto;font-size:.9rem;line-height:1.6">Service-area busine
+GREP PCI|SAQ
+./index.html 420 <div class="vault-tabs" role="tablist"><button type="button" class="vault-tab active" data-vault-tab="buyer" onclick="switchVaultTab('buyer')" role="tab" aria-selected="true">Standards &amp; Entity</button><button type="button" class="vault-tab" data-vault-tab="internal" onclick="switchVaultTab('internal')" role="tab" aria-selected="false">Catalog &amp; Diagnostics</button></div><div id="vault-pan
+./assets/3d_card.html 899 attrs: [["Ownership", "100% Client"], ["Billing", "PCI-DSS SAQ-A"], ["Defense", "Schedule C / ISP"]],
+./js/deck.js 710 if (pageHeaderSub) pageHeaderSub.textContent = 'PCI-DSS v4.0 SAQ-A gateway, Price ID mapper, split calculator & IRS Schedule C CSV/MD exports.';
+./js/deck.js 781 attrs: [['Ownership', '100% Client'], ['Billing', 'PCI-DSS SAQ-A'], ['Defense', 'Schedule C / ISP']],
+./js/deck.js 1523 alert(val.trim() ? 'Backend Checkout Session endpoint saved.' : 'Cleared backend URL (client SAQ-A mode active).');
+./js/stripe-checkout.js 4 * PCI-DSS v4.0 SAQ-A Compliant: Zero raw PAN/CVV or live secret keys stored on static client.
+./js/stripe-checkout.js 358 paymentMethodLabel = 'Stripe Hosted Checkout (PCI-DSS v4.0 SAQ-A)'
+./js/stripe-checkout.js 400 let gatewayMode = 'Client-Side SAQ-A Receipt Ledger (Server Pending Webhook Secret)';
+./js/stripe-checkout.js 428 console.warn('Configured Stripe backend endpoint unreachable; issuing offline SAQ-A receipt:', err);
+./js/stripe-checkout.js 468 gatewayMode = 'Stripe Package Payment Link (SAQ-A Live)';
+./js/stripe-checkout.js 473 gatewayMode = 'Stripe Hosted Payment Link (SAQ-A Live)';
+./js/stripe-checkout.js 477 const stripeTokenId = `tok_saqa_${suffix.toLowerCase()}${now.getUTCSeconds()}`;
+./js/stripe-checkout.js 479 const maskedInstrument = 'Stripe Hosted Token •••• SAQ-A';
+./js/stripe-checkout.js 522 pciComplianceBadge: 'PCI-DSS v4.0 SAQ-A • Zero Raw PAN/CVV Stored',
+./js/stripe-checkout.js 600 pciComplianceBadge: 'PCI-DSS v4.0 SAQ-A • Zero Raw PAN/CVV Stored',
+./js/stripe-checkout.js 626 '- **PCI-DSS Posture:** v4.0 SAQ-A Tokenized Gateway (0 Raw PAN/CVV Stored)',
+GREP clean.?loop|DOC-002
+./proof-of-work.html 37 <h2>2. Methods</h2>
+./proof-of-work.html 38 <ul><li>CAT IV-rated digital multimeter and amp clamp measurements at the NID.</li><li>Dry-weather and wet-weather line voltage and loop-resistance readings.</li><li>Gateway telemetry snapshots, with counters reset between observations so changes could be compared rather than inherited.</li><li>Visual inspection of customer-side and lawfully visible outside-plant conditions.</li><li>A modeled clea
+./proof-of-work.html 39 <h2>3. Evidence classes: what each can and cannot prove</h2>
+./proof-of-work.html 43 <tr><td>Visual observation</td><td>Visible defects such as moisture, debris, unsupported or kinked drop cable, missing bonding, and routing problems.</td><td>Internal conductor condition or faults inside sealed carrier plant.</td></tr>
+./proof-of-work.html 44 <tr><td>Modeled baseline</td><td>Whether measured resistance is plausibly explained by a clean loop or is in excess of it.</td><td>A measured fact; a model is an estimate with assumptions.</td></tr>
+./proof-of-work.html 45 </tbody></table>
+./proof-of-work.html 47 <h3>Electrical measurements</h3>
+./proof-of-work.html 48 <p>Dry-weather line voltage measured <strong>52 V</strong>. In wet weather it measured <strong>46 V</strong>, a <strong>6 V drop</strong> correlated with the failure condition. Loop resistance measured <strong>238 ohms</strong>, above the temperature-adjusted modeled clean-loop baseline. Excess resistance of that kind is consistent with added splices, corrosion, moisture ingress, or a combination 
+./proof-of-work.html 49 <h3>Telemetry</h3>
+./js/deck.js 2413 <option value="DOC-001_WO-2026-1028-02">DOC-001_RET-2026: Executive Architecture Retainer Agreement</option>
+./js/deck.js 2414 <option value="DOC-002_NDA-2026-0001">DOC-002_NDA-2026: Mutual NDA &amp; Zero-Custody Covenant</option>
+./js/deck.js 2415 </select>
+GREP canonical|name=.description
+./index.html 7 <meta name="description" content="CALEB TR HOLCOMB d/b/a TYR — Defensive cybersecurity, $0/mo static websites, B2B contracts, and expense auditing in Northwest Alabama &amp; Remote.">
+./index.html 8 <link rel="canonical" href="https://tyrprotocol.pro/">
+./README.md 86 - **Source of truth:** `data/catalog.json` is the canonical catalog. The app embeds mirrors of site files under `app/src/main/assets/` — those copies must be re-copied/reconciled whenever the root files change. `data/skus/*.json` are per-SKU files generated from `data/catalog.json`.
+./small-business-cybersecurity-consulting.html 7 <meta name="description" content="Cybersecurity consulting for small businesses, trades, and creators in Northwest Alabama and 100% remote across the US. Email protection, account security, and privacy cleanup in plain English — flat-rate, no monthly lock-in.">
+./small-business-cybersecurity-consulting.html 8 <link rel="canonical" href="https://tyrprotocol.pro/small-business-cybersecurity-consulting">
+./tyr-investment-privacy.html 9 <meta name="description" content="Privacy policy for TYR Investment, an investing education app in plain English. Your data stays on your phone. No ads, no tracking, no selling data.">
+./tyr-investment-privacy.html 10 <link rel="canonical" href="https://tyrprotocol.pro/tyr-investment-privacy">
+./career-conversion-privacy.html 7 <meta name="description" content="Privacy policy for the Career Conversion app: your resume, questionnaire answers, skills profile, application log, and credential wallet entries stay in private storage on your device. No accounts, no server, no advertising, no analytics.">
+./career-conversion-privacy.html 8 <link rel="canonical" href="https://tyrprotocol.pro/career-conversion-privacy">
+./static-website-development.html 7 <meta name="description" content="Static website development for small businesses, trades, and creators in Northwest Alabama and 100% remote across the US. Flat-rate, fast, and yours outright — no monthly platform rent or lock-in.">
+./static-website-development.html 8 <link rel="canonical" href="https://tyrprotocol.pro/static-website-development">
+./examples.html 7 <meta name="description" content="See what you get: watermarked sample deliverables from TYR Technical Consulting — billing dispute dossier, domain and email shield, privacy scrub, website handover, and more. Fictional data.">
+./examples.html 8 <link rel="canonical" href="https://tyrprotocol.pro/examples">
+./proof-of-work.html 7 <meta name="description" content="Anonymized proof of work: a shared POTS and VDSL2 pair that failed in wet weather, diagnosed at the NID with 52 V dry, 46 V wet, and 238 ohm loop resistance, with methods, evidence limits, and regulatory framework.">
+./proof-of-work.html 8 <link rel="canonical" href="https://tyrprotocol.pro/proof-of-work">
+./terms.html 7 <meta name="description" content="Terms of Service and service agreement disclosure for TYR Technical Consulting: scope, flat-rate and hourly work, ownership with no lock-in, payment, revisions, service area, hours, disclaimers, and liability limits in plain English.">
+./terms.html 8 <link rel="canonical" href="https://tyrprotocol.pro/terms">
+./digital-business-card-qr-code.html 7 <meta name="description" content="A digital business card with QR code that you own outright — no monthly platform rent. One scan saves your contact details, opens your links, and starts the conversation. Built by TYR Technical Consulting, Northwest Alabama & 100% remote US.">
+./digital-business-card-qr-code.html 8 <link rel="canonical" href="https://tyrprotocol.pro/digital-business-card-qr-code">
+./privacy-policy.html 7 <meta name="description" content="Privacy Policy for TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR): how intake, email delivery, browser storage, analytics consent, and hosted Stripe payments actually work.">
+./privacy-policy.html 8 <link rel="canonical" href="https://tyrprotocol.pro/privacy-policy">
+./assets/3d_card.html 360 /* Canonical Storefront 3-Column Attribute Strip */
+./css/base.css 1 /* TYR Protocol — Canonical Base & 10-Realm Color Matrix */
+./js/deck.js 680 if (pageHeaderSub) pageHeaderSub.textContent = 'Synthesize canonical Norse mythology prompts and visual imagery.';
+./js/stripe-checkout.js 16 // Canonical v3.2.0-dwarven-forge 36-SKU effort-calibrated base floor (in USD cents, >= $65.00)
+./docs/repo-layout.md 23 - `data/catalog.json` (root) is the canonical service catalog. The app copy at
+GREP gtag|intake_start
+./index.html 19 function gtag(){dataLayer.push(arguments);}
+./index.html 21 try { _savedConsent = window.localStorage.getItem('tyr_gtag_consent'); } catch (e) {}
+./index.html 23 gtag('consent', 'default', {
+./index.html 30 gtag('js', new Date());
+./index.html 32 gtag('config', 'G-15V05RL7XF', { send_page_view: true, anonymize_ip: true, allow_google_signals: _allowSignals, allow_ad_personalization_signals: _allowSignals, restricted_data_processing: !_allowSignals });
+./index.html 33 gtag('config', 'AW-18518856067', { allow_google_signals: _allowSignals, allow_ad_personalization_signals: _allowSignals, restricted_data_processing: !_allowSignals });
+./index.html 35 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-PZZMQNH9"></script>
+./js/consent-init.js 2 Google Consent Mode v2. Runs synchronously BEFORE gtag.js: anonymized analytics granted by default; advertising/personal data denied until consent, then restores a stored "granted" choice. */
+./js/consent-init.js 5 window.__pendingGtagEvents = window.__pendingGtagEvents || [];
+./js/consent-init.js 6 function gtag() {
+./js/consent-init.js 9 window.gtag = gtag;
+./js/consent-init.js 12 window._tyr_gtag_consent =
+./js/consent-init.js 14 window.localStorage.getItem("tyr_gtag_consent") === "granted";
+./js/consent-init.js 16 window._tyr_gtag_consent = false;
+./js/consent-init.js 19 gtag("consent", "default", {
+./js/consent-init.js 20 ad_storage: window._tyr_gtag_consent ? "granted" : "denied",
+./js/consent-init.js 22 ad_user_data: window._tyr_gtag_consent ? "granted" : "denied",
+./js/consent-init.js 23 ad_personalization: window._tyr_gtag_consent ? "granted" : "denied",
+./js/consent-init.js 28 if (window._tyr_gtag_consent) {
+./js/consent-init.js 29 gtag("consent", "update", {
+./js/consent-init.js 40 gtag("js", new Date());
+./js/consent-init.js 41 gtag("config", "AW-18518856067");
+./js/consent-init.js 42 gtag("config", "G-15V05RL7XF", { anonymize_ip: true, allow_google_signals: window._tyr_gtag_consent, allow_ad_personalization_signals: window._tyr_gtag_consent, restricted_data_processing: !window._tyr_gtag_consent });
+./js/consent-init.js 45 gtag("event", "conversion", {
+./js/analytics.js 6 var KEY = "tyr_gtag_consent";
+./js/analytics.js 12 function safeGtag() {
+./js/analytics.js 13 if (typeof window.gtag === "function") {
+./js/analytics.js 14 window.gtag.apply(window, arguments);
+./js/analytics.js 56 window._tyr_gtag_consent = choice === "granted";
+./js/analytics.js 58 safeGtag("consent", "update", {
+./js/analytics.js 65 safeGtag("set", { allow_google_signals: isGranted, allow_ad_personalization_signals: isGranted, restricted_data_processing: !isGranted });
+./js/analytics.js 66 safeGtag("event", "consent_choice", { consent_state: choice });
+./js/analytics.js 90 safeGtag("event", eventName, payload);
+./js/analytics.js 94 window.gtag_report_conversion = function (url) {
+./js/analytics.js 113 safeGtag("event", "conversion", convParams);
+./js/analytics.js 135 window.gtag_report_conversion(href);
+./js/analytics.js 152 safeGtag("event", "begin_checkout", {
+./js/analytics.js 159 safeGtag("event", "contact_click", {
+./js/analytics.js 172 safeGtag("event", "site_performance", {
+./js/analytics.js 190 getItem('tyr_gtag_consent')==='granted';}
+./js/deck.js 2765 try { window.localStorage.setItem('tyr_gtag_consent', choice); } catch (e) {}
+./js/deck.js 2766 if (typeof window.gtag === 'function') {
+./js/deck.js 2767 window.gtag('consent', 'update', { ad_storage: choice, analytics_storage: 'granted', ad_user_data: choice, ad_personalization: choice });
+./js/deck.js 2773 if (!window.localStorage.getItem('tyr_gtag_consent')) {
+./js/deck.js 2790 if (typeof window.gtag === 'function')
+./js/deck.js 2791 window.gtag('event', name, params || {});
+GREP sticky|mobile-cta|tab-bar
+./css/deck.css 13 position: sticky;
+./css/responsive.css 3 /* Sticky Quick Action Mobile Dial Bar */
+GREP <img
+./index.html 234 <img id="header-brand-logo" src="./assets/logo-240.webp" alt="TYR Technical Consulting 3D Neon Shield Logo" width="38" height="38">
+./examples.html 31 <img src="./assets/tyr-shield-logo-digital.png" alt="TYR shield logo">
+./assets/3d_card.html 692 <img class="emblem-img" src="./patron-triad-emblem.svg" alt="Patron Triad Neon Bind-Rune Emblem">
+./assets/3d_card.html 763 <img class="emblem-img" src="./logo-512.jpg" alt="TYR Technical Consulting 3D Neon Shield Logo">
+./js/deck.js 859 <img src="./assets/patron-triad-emblem.svg" alt="Patron Triad Neon Bind-Rune Emblem" style="width:58px;height:58px;border-radius:10px;border:1.5px solid #fde047;background:#090a0f;object-fit:cover;flex-shrink:0;box-shadow:0 0 16px rgba(236,72,153,0.42);">
+./js/deck.js 907 <img src="./assets/logo-240.webp" alt="TYR Technical Consulting Shield" style="width:58px;height:58px;border-radius:10px;border:1.5px solid #fbbf24;object-fit:cover;flex-shrink:0;box-shadow:0 0 16px rgba(251,191,36,0.3);">
+WORKFLOWS ['stale.yml', 'pages-verify.yml', 'jekyll-gh-pages.yml', 'build-android-apk.yml', 'storefront-fix.yml', 'release-build.yml']
+--- build-android-apk.yml
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
+    branches: [ "main", "master" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Java 21
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Bundle Storefront Web Assets into APK
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp -r index.html 404.html manifest.webmanifest sw.js css js data assets android/app/src/main/assets/
+
+      - name: Setup Keystore
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.keystore
+          else
+            echo "Generating fallback build keystore..."
+            keytool -genkeypair -v -keystore release.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=TYR Protocol, OU=Engineering, O=TYR, L=Northwest, ST=Alabama, C=US"
+          fi
+
+      - name: Build Release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'androiddebugkey' }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'android' }}
+        run: |
+          chmod +x ./gradlew 2>/dev/null || true
+          gradle assembleRelease --no-daemon
+
+      - name: Sign & Verify Universal APK (v2 + v3)
+        working-directory: android
+        run: |
+          UNIVERSAL_APK=$(find app/build/outputs/apk/release -name "*universal*.apk" -o -name "app-release.apk" | head -n 1)
+          if [ -f "$UNIVERSAL_APK" ]; then
+            cp "$UNIVERSAL_APK" tyr-protocol-universal-v3.1.apk
+            sha384sum tyr-protocol-universal-v3.1.apk > tyr-protocol-universal-v3.1.apk.sha384
+          fi
+
+      - name: Upload Universal APK Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tyr-protocol-universal-v3.1-apk
+          path: |
+            android/tyr-protocol-universal-v3.1.apk
+            android/tyr-protocol-universal-v3.1.apk.sha384
+
+--- jekyll-gh-pages.yml
+name: Deploy Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: mkdir -p _site && for f in CNAME .nojekyll robots.txt sitemap.xml index.html examples.html 404.html privacy-policy.html terms.html proof-of-work.html digital-business-card-qr-code.html static-website-development.html small-business-cybersecurity-consulting.html tyr-investment-privacy.html tyros-privacy.html career-conversion-privacy.html llms.txt manifest.webmanifest sw.js css js data assets components public icons .well-known images fonts android; do [ -e "$f" ] && cp -R "$f" _site/; done
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: _site
+      - name: Wait for artifact propagation
+        run: sleep 15
+      - id: dep
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+--- pages-verify.yml
+name: Pages Verify
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Guard Pages allowlist drift
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          deploy_yml = open('.github/workflows/jekyll-gh-pages.yml').read()
+          m = re.search(r'for f in ([^;]+); do', deploy_yml)
+          if not m:
+              print('::error::Could not find Pages deploy allowlist in jekyll-gh-pages.yml')
+              sys.exit(1)
+          deploy = sorted(x.strip() for x in m.group(1).split())
+          verify_yml = open('.github/workflows/pages-verify.yml').read()
+          m2 = re.search(r'Upload Pages Artifact.*?path: \|\n((?: {12}\S.*\n?)+)', verify_yml, re.S)
+          if not m2:
+              print('::error::Could not find Pages Verify allowlist')
+              sys.exit(1)
+          verify = sorted(x.strip().rstrip('/') for x in m2.group(1).splitlines() if x.strip())
+          if deploy != verify:
+              print('::error::Pages allowlist drift: deploy and verify lists must be updated together.')
+              print('Deploy only:', sorted(set(deploy) - set(verify)))
+              print('Verify only:', sorted(set(verify) - set(deploy)))
+              sys.exit(1)
+          print('Pages deploy/verify allowlists match:', len(deploy), 'entries')
+          PY
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Verify Web Catalog Integrity
+        run: |
+          test -f data/catalog.json
+          node -e "JSON.parse(require('fs').readFileSync('data/catalog.json','utf8'))"
+          echo "Web Catalog Integrity Check Passed"
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tyr-storefront-pages
+          path: |
+            CNAME
+            .nojekyll
+            robots.txt
+            sitemap.xml
+            index.html
+            examples.html
+            404.html
+            privacy-policy.html
+            terms.html
+            proof-of-work.html
+            digital-business-card-qr-code.html
+            static-website-development.html
+            small-business-cybersecurity-consulting.html
+            tyr-investment-privacy.html
+            tyros-privacy.html
+            career-conversion-privacy.html
+            llms.txt
+            manifest.webmanifest
+            sw.js
+            css/
+            js/
+            data/
+            assets/
+            components/
+            public/
+            icons/
+            .well-known/
+            images/
+            fonts/
+            android/
+            
+
+--- release-build.yml
+name: Release Build
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Package storefront release
+        run: mkdir -p dist && tar -czf dist/tyr-storefront.tar.gz CNAME .nojekyll robots.txt sitemap.xml index.html 404.html manifest.webmanifest sw.js css js data assets components public
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tyr-storefront-release
+          path: dist/tyr-storefront.tar.gz
+
+--- stale.yml
+# This workflow warns and then closes issues and PRs that have had no activity for a specified amount of time.
+#
+# You can adjust the behavior by modifying this file.
+# For more information, see:
+# https://github.com/actions/stale
+name: Mark stale issues and pull requests
+
+on:
+  schedule:
+  - cron: '24 5 * * *'
+
+permissions:
+  contents: read
+jobs:
+  stale:
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      issues: write
+      pull-requests: write
+
+    steps:
+    - uses: actions/stale@f7176fd3007623b69d27091f9b9d4ab7995f0a06 # v5
+      with:
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
+        stale-issue-message: 'Stale issue message'
+        stale-pr-message: 'Stale pull request message'
+        stale-issue-label: 'no-issue-activity'
+        stale-pr-label: 'no-pr-activity'
+
+--- storefront-fix.yml
+name: Storefront Fix Temp
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/storefront-integrity-messaging]
+    paths: [_fix.py]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/storefront-integrity-messaging
+      - run: python3 _fix.py
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m 'fix: storefront integrity and messaging corrections'
+          git push
+
+MIRRORS
+android/app/src/main/assets True
+android/app/src/main/assets/404.html
+android/app/src/main/assets/career-conversion-privacy.html
+android/app/src/main/assets/digital-business-card-qr-code.html
+android/app/src/main/assets/examples.html
+android/app/src/main/assets/index.html
+android/app/src/main/assets/llms.txt
+android/app/src/main/assets/manifest.webmanifest
+android/app/src/main/assets/privacy-policy.html
+android/app/src/main/assets/proof-of-work.html
+android/app/src/main/assets/robots.txt
+android/app/src/main/assets/small-business-cybersecurity-consulting.html
+android/app/src/main/assets/static-website-development.html
+android/app/src/main/assets/sw.js
+android/app/src/main/assets/terms.html
+android/app/src/main/assets/tyr-investment-privacy.html
+android/app/src/main/assets/assets/apple-touch-icon.png
+android/app/src/main/assets/assets/favicon.ico
+android/app/src/main/assets/assets/logo-512.jpg
+android/app/src/main/assets/assets/tyr-shield-logo-digital.png
+android/app/src/main/assets/assets/tyr-shield-logo-print.png
+android/app/src/main/assets/assets/examples/billing-dispute-dossier-sample.pdf
+android/app/src/main/assets/assets/examples/budget-tracker-sample.pdf
+android/app/src/main/assets/assets/examples/domain-email-shield-sample.pdf
+android/app/src/main/assets/assets/examples/free-software-switch-sample.pdf
+android/app/src/main/assets/assets/examples/invoice-sample.pdf
+android/app/src/main/assets/assets/examples/legacy-vault-sample.pdf
+android/app/src/main/assets/assets/examples/privacy-scrub-sample.pdf
+android/app/src/main/assets/assets/examples/website-handover-sample.pdf
+android/app/src/main/assets/css/base.css
+android/app/src/main/assets/css/components.css
+android/app/src/main/assets/css/deck.css
+android/app/src/main/assets/css/responsive.css
+android/app/src/main/assets/data/catalog.json
+android/app/src/main/assets/js/analytics.js
+android/app/src/main/assets/js/app.js
+android/app/src/main/assets/js/catalog-loader.js
+android/app/src/main/assets/js/client-hints.js
+android/app/src/main/assets/js/component-loader.js
+android/app/src/main/assets/js/consent-init.js
+android/app/src/main/assets/js/deck.js
+android/app/src/main/assets/js/device-init.js
+android/app/src/main/assets/js/dialog-focus.js
+android/app/src/main/assets/js/fallback-snapshot.js
+android/app/src/main/assets/js/forensics.js
+android/app/src/main/assets/js/growth-kit.js
+android/app/src/main/assets/js/intake-notify.js
+android/app/src/main/assets/js/stripe-checkout.js
+app/src/main/assets True
+app/src/main/assets/3d_card.html
+app/src/main/assets/404.html
+app/src/main/assets/career-conversion-privacy.html
+app/src/main/assets/digital-business-card-qr-code.html
+app/src/main/assets/examples.html
+app/src/main/assets/index.html
+app/src/main/assets/llms.txt
+app/src/main/assets/manifest.webmanifest
+app/src/main/assets/privacy-policy.html
+app/src/main/assets/proof-of-work.html
+app/src/main/assets/robots.txt
+app/src/main/assets/small-business-cybersecurity-consulting.html
+app/src/main/assets/static-website-development.html
+app/src/main/assets/sw.js
+app/src/main/assets/terms.html
+app/src/main/assets/tyr-investment-privacy.html
+app/src/main/assets/assets/apple-touch-icon.png
+app/src/main/assets/assets/favicon.ico
+app/src/main/assets/assets/logo-512.jpg
+app/src/main/assets/assets/tyr-shield-logo-digital.png
+app/src/main/assets/assets/tyr-shield-logo-print.png
+app/src/main/assets/assets/examples/billing-dispute-dossier-sample.pdf
+app/src/main/assets/assets/examples/budget-tracker-sample.pdf
+app/src/main/assets/assets/examples/domain-email-shield-sample.pdf
+app/src/main/assets/assets/examples/free-software-switch-sample.pdf
+app/src/main/assets/assets/examples/invoice-sample.pdf
+app/src/main/assets/assets/examples/legacy-vault-sample.pdf
+app/src/main/assets/assets/examples/privacy-scrub-sample.pdf
+app/src/main/assets/assets/examples/website-handover-sample.pdf
+app/src/main/assets/css/base.css
+app/src/main/assets/css/components.css
+app/src/main/assets/css/deck.css
+app/src/main/assets/css/responsive.css
+app/src/main/assets/data/catalog.json
+app/src/main/assets/data/skus/RET-ALL-07.json
+app/src/main/assets/data/skus/SUB-ADM-06.json
+app/src/main/assets/data/skus/SUB-BIL-05.json
+app/src/main/assets/data/skus/SUB-DOM-02.json
+app/src/main/assets/data/skus/SUB-FIN-04.json
+app/src/main/assets/data/skus/SUB-OPS-03.json
+app/src/main/assets/data/skus/SUB-WEB-01.json
+app/src/main/assets/data/skus/SVC-AUD-09.json
+app/src/main/assets/data/skus/SVC-BUY-06.json
+app/src/main/assets/data/skus/SVC-CAR-04.json
+app/src/main/assets/data/skus/SVC-CMD-07.json
+app/src/main/assets/data/skus/SVC-DOM-02.json
+app/src/main/assets/data/skus/SVC-KIT-03.json
+app/src/main/assets/data/skus/SVC-OPS-05.json
+app/src/main/assets/data/skus/SVC-VLT-08.json
+app/src/main/assets/data/skus/SVC-WEB-01.json
+app/src/main/assets/js/analytics.js
+app/src/main/assets/js/app.js
+app/src/main/assets/js/catalog-loader.js
+app/src/main/assets/js/client-hints.js
+app/src/main/assets/js/component-loader.js
+app/src/main/assets/js/consent-init.js
+app/src/main/assets/js/deck.js
+app/src/main/assets/js/device-init.js
+app/src/main/assets/js/dialog-focus.js
+app/src/main/assets/js/fallback-snapshot.js
+app/src/main/assets/js/forensics.js
+app/src/main/assets/js/growth-kit.js
+app/src/main/assets/js/intake-notify.js
+app/src/main/assets/js/stripe-checkout.js
