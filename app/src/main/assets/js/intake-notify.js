@@ -47,7 +47,13 @@
       + '&body=' + encodeURIComponent(body);
   }
 
-  function submit(prefix) {
+  var intakeInFlight=false;
+function submit(prefix) {
+ if(intakeInFlight)return;
+ intakeInFlight=true;
+ var btns=document.querySelectorAll('button[type="submit"]');
+ btns.forEach(function(b){b.dataset.tyrText=b.textContent;b.disabled=true;b.textContent='Sending...';});
+ function done(){intakeInFlight=false;btns.forEach(function(b){b.disabled=false;if(b.dataset.tyrText)b.textContent=b.dataset.tyrText;});}
     var d = gather(prefix);
     if (!d.service) { alert('Please choose a service — or pick "I\'m not sure what I need".'); return; }
     if (!d.name || !d.email) {
@@ -58,15 +64,17 @@
     saveLocal({
       id: id, clientName: d.name, businessName: d.business, email: d.email,
       phone: d.phone, serviceSku: d.service, timeline: d.timeline,
-      description: d.description, status: 'Submitted', createdAt: new Date().toISOString()
+      description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
     if (window.closeClientIntakeModal) window.closeClientIntakeModal();
-    window.trackIntakeEvent && window.trackIntakeEvent('intake_attempt', {
+    updateStatus(id,'Submitted'); window.trackIntakeEvent && window.trackIntakeEvent('intake_attempt', {
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'formsubmit_ajax'
     });
 
-    fetch(ENDPOINT, {
+    var ctrl=new AbortController();
+ var timer=setTimeout(function(){ctrl.abort();},15000);
+ fetch(ENDPOINT, {signal:ctrl.signal,
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
@@ -88,14 +96,14 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (data) {
-      if (data && data.success === 'false') throw new Error(data.message || 'not activated');
-      window.trackIntakeEvent && window.trackIntakeEvent('generate_lead', {
+      clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated');
+      updateStatus(id,'Submitted'); window.trackIntakeEvent && window.trackIntakeEvent('generate_lead', {
         work_order_id: id, service_sku: d.service, timeline: d.timeline,
         dispatch_channel: 'formsubmit_ajax'
       });
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
       if (window.navigateToPage) window.navigateToPage(14);
-    }).catch(function () {
+    }).catch(function () {clearTimeout(timer);done();updateStatus(id,'Failed - preserved locally');
       alert('Direct submission failed — opening your email app as a backup so your request still reaches TYR.');
       mailtoFallback(d, id);
     });

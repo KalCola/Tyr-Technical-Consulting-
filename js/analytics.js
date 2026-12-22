@@ -180,3 +180,29 @@ safeGtag("event", eventName, payload);
     }, 0);
   });
 })();
+
+/* Microsoft Clarity zvty86o3l2: ConsentV2 denied
+   (no consent cookies, anonymized) until the same
+   Accept choice that grants GA personal-data
+   analytics; granted only after Accept. */
+(function(){
+ function granted(){try{return localStorage.
+  getItem('tyr_gtag_consent')==='granted';}
+  catch(e){return false;}}
+ window.clarity=window.clarity||function(){
+  (window.clarity.q=window.clarity.q||[]).
+  push(arguments);};
+ function consent(){var g=granted();
+  window.clarity('consentv2',{
+   ad_Storage:g?'granted':'denied',
+   analytics_Storage:g?'granted':'denied'});}
+ consent();
+ var s=document.createElement('script');
+ s.async=1;
+ s.src='https://www.clarity.ms/tag/zvty86o3l2';
+ document.head.appendChild(s);
+ document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest(
+   '#cookie-consent-accept,#cookie-consent-decline'))
+   setTimeout(consent,0);});
+})();

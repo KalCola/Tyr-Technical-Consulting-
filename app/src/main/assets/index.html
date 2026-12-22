@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tyrprotocol.pro https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com; font-src 'self' data:; connect-src 'self' https://formsubmit.co https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net; form-action 'self' https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.clarity.ms https://c.bing.com https://tyrprotocol.pro https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com; font-src 'self' data:; connect-src 'self' https://www.clarity.ms https://scripts.clarity.ms https://c.bing.com https://formsubmit.co https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net; form-action 'self' https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com; object-src 'none'; base-uri 'self';">
 
   <!-- Google Tag (Consent Mode v2: anonymized analytics granted by default; advertising/personal data denied until consent) -->
   <script>
@@ -342,7 +342,7 @@
               <span>TYR Technical Consulting • tyr@tyrprotocol.pro • Primary: (659) 666-9099 • Secondary: (659) 257-8043</span>
              <a href="./privacy-policy.html" class="footer-quiet-link">Privacy Policy</a> <button type="button" id="footer-opsec-btn" class="footer-quiet-link" onclick="toggleLegalModal(true)">OPSEC &amp; Legal</button>
         </div>
-    </footer>
+    <section class="legal-reference-notice" aria-label="Legal and Regulatory Reference Notice"><h3>Legal and Regulatory Reference Notice</h3><p>This report contains factual observations, technical measurements, investigative findings, and references to laws, regulations, statutes, codes, standards, and other materials identified as potentially relevant to the matters examined.</p><p>These references are provided for informational and investigative purposes only. They are not legal advice, a legal opinion, or a determination of any party's legal rights, obligations, liability, or available remedies. Laws, regulations, interpretations, and applicable requirements may change, and their applicability may depend on jurisdiction, circumstances, exceptions, and other limitations.</p><p>The factual accuracy, current validity, interpretation, and applicability of cited legal and regulatory materials should be independently verified by a qualified legal representative before reliance or use in any legal, regulatory, or administrative proceeding.</p><p>Please consult your legal representative to verify the cited authorities and determine their applicability to your circumstances.</p><p>TYR Technical Consulting provides technical investigation, documentation, and research services. It does not provide legal representation or legal services.</p></section></footer>
 
     <!-- Pinned 6-Action Quick Dock -->
       <nav class="bottom-service-nav" aria-label="Service Categories">
@@ -556,7 +556,7 @@
 
   <aside id="cookie-consent-banner" role="dialog" aria-label="Cookie and Telemetry Consent" hidden>
     <div class="consent-title">🛡️ Zero-Custody Cookie &amp; Consent Scheme</div>
-  <p>Anonymous analytics are active by default and stay on either way. Declining keeps demographics, Google Signals, and conversion/advertising cookies off; accepting turns those on.</p>  
+  <p>Anonymous analytics (including Microsoft Clarity without consent cookies) are active by default and stay on either way. Declining keeps demographics, Google Signals, Microsoft Clarity cookies and session identification, and conversion/advertising cookies off; accepting turns those on.</p>  
     <div class="consent-actions">
       <button type="button" id="cookie-consent-decline" class="consent-btn-decline" onclick="window.setCookieConsent && window.setCookieConsent('denied')">Decline — anonymous analytics only</button>
       <button type="button" id="cookie-consent-accept" class="consent-btn-accept" onclick="window.setCookieConsent && window.setCookieConsent('granted')">Accept Telemetry</button>
@@ -566,9 +566,9 @@
   <script src="./js/forensics.js?v=4.25"></script>
   <script src="./js/growth-kit.js?v=4.25"></script>
   <script src="./js/deck.js?v=4.26"></script>
-  <script src="./js/intake-notify.js?v=2"></script>
+  <script src="./js/intake-notify.js?v=3"></script>
   <script src="./js/dialog-focus.js?v=1"></script>
   <script src="./js/app.js?v=4.25"></script>
-  <script src="./js/analytics.js?v=4.25"></script>
+  <script src="./js/analytics.js?v=4.26"></script>
 </body>
 </html>
