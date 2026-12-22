@@ -770,7 +770,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-tyr',
           accent: '#dc2626',
           btnCls: 'active-tyr',
-          attrs: [['NAICS', '541512 • 541512'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
+          attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
           heading: 'ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR',
           body: 'Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation.'
         },
@@ -2775,3 +2775,122 @@ try {
     if (cb) cb.hidden = false;
   }
   } catch (e) {}
+/* Storefront spec: featured/problem catalog */
+(function () {
+'use strict';
+var FEATURED = ['MOD-DNS-03','WEB-LP-01','SVC-KIT-03',
+'SVC-DOM-02','WEB-ST-02','SVC-WEB-01'];
+var PROBLEMS = {
+'junk-email': ['SVC-GRM-11','MOD-DNS-03','SVC-DOM-02'],
+'mystery-charges': ['SVC-AUD-09','SVC-FEN-12'],
+'need-website': ['WEB-LP-01','WEB-ST-02','SVC-WEB-01'],
+'family-paperwork': ['SVC-VLT-08']};
+var services = [], mode = 'featured', problem = null;
+function track(name, params) {
+if (typeof window.gtag === 'function')
+window.gtag('event', name, params || {});
+}
+function esc(s) { return String(s == null ? '' : s)
+.replace(/[&<>"']/g, function (c) { return
+({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]||c);});}
+function bySku(list) { var m = {}; services.forEach(
+function (s) { m[s.sku] = s; });
+return list.map(function (k) { return m[k]; })
+.filter(Boolean); }
+function listHtml(items) { if (!items || !items.length) return '';
+return '<ul>' + items.map(function (x) {
+return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+function card(s) {
+return '<article class="storefront-card" data-sku="' + esc(s.sku) + '">'
++ '<p class="card-sku">' + esc(s.sku) + '</p>'
++ '<h3>' + esc(s.title) + '</h3>'
++ '<p class="card-price">$' + esc(s.price) + '</p>'
++ '<p class="card-turnaround">' + esc(s.turnaround) + '</p>'
++ '<p class="card-outcome">' + esc(s.outcomeSummary) + '</p>'
++ '<details class="card-details"><summary>Scope &amp; deliverables</summary>'
++ '<p>' + esc(s.spec) + '</p>' + listHtml(s.bullets)
++ '<h4>Deliverables</h4>' + listHtml(s.deliverables) + '</details>'
++ '<button type="button" class="card-cta" data-intake-sku="'
++ esc(s.sku) + '">Start with this service</button></article>'; }
+function currentList() {
+if (mode === 'all') return services;
+if (mode === 'problem') return bySku(PROBLEMS[problem]);
+return bySku(FEATURED); }
+function render() {
+var grid = document.getElementById('deck-grid');
+if (!grid) return;
+var list = currentList();
+grid.innerHTML = list.map(card).join('');
+grid.setAttribute('data-catalog-mode', mode);
+var st = document.getElementById('catalog-status');
+if (st) st.textContent = 'Showing ' + list.length +
+' of ' + services.length + ' services';
+var ex = document.getElementById('catalog-expand');
+if (ex) { var open = mode === 'all';
+ex.setAttribute('aria-expanded', String(open));
+ex.textContent = open ? 'Show featured six' :
+'See all ' + services.length + ' services'; }
+document.querySelectorAll('.problem-btn').forEach(
+function (b) { b.setAttribute('aria-pressed',
+String(mode === 'problem' && b.dataset.problem === problem)); });
+}
+function openIntake(tag, sku) {
+try { sessionStorage.setItem('tyr_intake_prefill',
+JSON.stringify({tag: tag || '', sku: sku || ''})); } catch (e) {}
+var svc = document.getElementById('modal-intake-service');
+if (svc && sku) svc.value = sku;
+var desc = document.getElementById('modal-intake-desc');
+if (desc && tag && desc.value.indexOf(tag) < 0)
+desc.value = '[' + tag + '] ' + desc.value;
+var btn = document.getElementById('header-intake-btn');
+if (btn) btn.click(); }
+function bind() {
+document.querySelectorAll('[data-ga]').forEach(function (a) {
+a.addEventListener('click', function () {
+if (a.dataset.gaFired) return; a.dataset.gaFired = '1';
+track(a.dataset.ga, {source: 'hero_evidence',
+destination: a.getAttribute('href')}); }); });
+document.querySelectorAll('.problem-btn').forEach(function (b) {
+b.addEventListener('click', function () {
+var p = b.dataset.problem;
+if (mode === 'problem' && problem === p) {
+mode = 'featured'; problem = null;
+track('problem_select', {problem: p, action: 'clear',
+skus: FEATURED.join(',')});
+} else { mode = 'problem'; problem = p;
+track('problem_select', {problem: p, action: 'select',
+skus: PROBLEMS[p].join(',')}); }
+render(); }); });
+var ex = document.getElementById('catalog-expand');
+if (ex) ex.addEventListener('click', function () {
+if (mode === 'all') { mode = 'featured'; problem = null;
+track('catalog_expand', {expanded: false,
+count: FEATURED.length}); }
+else { mode = 'all'; problem = null;
+track('catalog_expand', {expanded: true,
+count: services.length}); } render(); });
+var tr = document.getElementById('catalog-triage');
+if (tr) tr.addEventListener('click', function () {
+openIntake('triage:not-sure-which-one', ''); });
+var grid = document.getElementById('deck-grid');
+if (grid) grid.addEventListener('click', function (ev) {
+var b = ev.target.closest('[data-intake-sku]');
+if (b) openIntake('service:' + b.dataset.intakeSku,
+b.dataset.intakeSku); });
+}
+function init() {
+if (!document.getElementById('deck-grid')) return;
+try { localStorage.removeItem('tyr_active_tier'); } catch (e) {}
+fetch('data/catalog.json').then(function (r) {
+if (!r.ok) throw new Error('catalog'); return r.json(); })
+.then(function (d) {
+services = (d.pages || []).reduce(function (a, p) {
+return a.concat(p.services || []); }, []);
+if (!services.length) throw new Error('empty');
+mode = 'featured'; problem = null; bind(); render(); })
+.catch(function () { /* fail-open: leave deck as-is */ });
+}
+if (document.readyState === 'loading')
+document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
