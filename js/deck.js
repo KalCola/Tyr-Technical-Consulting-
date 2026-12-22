@@ -770,7 +770,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-tyr',
           accent: '#dc2626',
           btnCls: 'active-tyr',
-          attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
+          attrs: [['NAICS', '541512'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
           heading: 'ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR',
           body: 'Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation.'
         },
@@ -778,7 +778,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-freyja',
           accent: '#fbbf24',
           btnCls: 'active-freyja',
-          attrs: [['Ownership', '100% Client'], ['Billing', 'PCI-DSS SAQ-A'], ['Defense', 'Schedule C / ISP']],
+          attrs: [['Ownership', '100% Client'], ['Billing', 'Stripe hosted checkout; TYR SAQ-A questionnaire (not a certification)'], ['Defense', 'Schedule C / ISP']],
           heading: 'ᚠ FREYJA QUALITY — 100% CLIENT CUSTODY & ZERO LOCK-IN',
           body: 'Complete administrative sovereignty. Clients hold full domain, repo, and asset custody outright—never held hostage by SaaS fees.'
         },
@@ -2790,7 +2790,8 @@ function track(name, params) {
 if (typeof window.gtag === 'function')
 window.gtag('event', name, params || {});
 }
-function esc(s) { return String(s == null ? '' : s)
+function turnaroundLabel(s) { var v=String(s||''); var m=v.match(/(24|48)\s*[-–]\s*(48|72)/); if (m) return m[1]+'–'+m[2]+'h target'; if (/24\s*(-hour|h| hour)/.test(v)) return '24h target'; return v.replace(/\s*\(not guaranteed\)/,''); }
+  function esc(s) { return String(s == null ? '' : s)
 .replace(/[&<>"']/g, function (c) { return
 ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]||c);});}
 function bySku(list) { var m = {}; services.forEach(

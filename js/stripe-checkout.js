@@ -1,7 +1,7 @@
 // File: js/stripe-checkout.js
 /**
  * TYR Protocol — Web Storefront Stripe Checkout & SHA-384 Digital Receipt Ledger
- * PCI-DSS v4.0 SAQ-A Compliant: Zero raw PAN/CVV or live secret keys stored on static client.
+ * Stripe hosted checkout infrastructure; TYR completes the merchant SAQ-A validation questionnaire (not a PCI certification badge): Zero raw PAN/CVV or live secret keys stored on static client.
  */
 (function () {
   'use strict';
