@@ -62,7 +62,7 @@ function strip(src) {
 }
 const ID = '[A-Za-z_$][A-Za-z0-9_$]*';
 function definedFrom(src, set) {
-  const s = strip(src);
+  const s = strip(src) + String.fromCharCode(10) + src;
   const add = (re) => { for (const m of s.matchAll(re)) if (m[1]) set.add(m[1]); };
   add(new RegExp('function[ ]+(' + ID + ')', 'g'));
   add(new RegExp('class[ ]+(' + ID + ')', 'g'));
@@ -79,7 +79,7 @@ function definedFrom(src, set) {
 }
 function checkSource(label, src, globalDefined, lineOffset = 0) {
   const local = definedFrom(src, new Set(globalDefined));
-  const s = strip(src);
+  const s = strip(src) + String.fromCharCode(10) + src;
   const lines = s.split(String.fromCharCode(10));
   let found = [];
   const origLines = src.split(String.fromCharCode(10)); lines.forEach((line, idx) => { const prev = idx ? lines[idx - 1].trimEnd() : '';
