@@ -54,7 +54,7 @@ function strip(src) {
     if (state === 'block') { out += c === String.fromCharCode(10) ? c : ' '; if (c === '*' && n === '/') { out += ' '; i += 2; state = ''; continue; } i++; continue; }
     if (state) { if (state === BT && c === '$' && n === '{') { out += '  '; i += 2; stack.push(1); state = ''; continue; } out += c === String.fromCharCode(10) ? c : ' '; if (c === String.fromCharCode(92)) { out += ' '; i += 2; continue; } if (c === state) state = ''; i++; continue; }
     if (stack.length) { if (c === '{') stack[stack.length - 1]++; else if (c === '}') { stack[stack.length - 1]--; if (stack[stack.length - 1] === 0) { stack.pop(); state = BT; out += ' '; i++; continue; } } } if (c === '/' && n === '/') { state = 'line'; out += '  '; i += 2; continue; }
-    if (c === '/' && n === '*') { state = 'block'; out += '  '; i += 2; continue; }
+    if (c === '/' && n === '*') { state = 'block'; out += '  '; i += 2; continue; } if (c === '/') { const prev = out.trimEnd().slice(-1); if (!prev || '(=,:[!&|?{};+-*%<>^~'.includes(prev)) { let j = i + 1, inClass = false, closed = false; while (j < src.length) { const d = src[j]; if (d === String.fromCharCode(92)) { j += 2; continue; } if (d === '[') inClass = true; else if (d === ']') inClass = false; else if (d === '/' && !inClass) { closed = true; break; } else if (d === String.fromCharCode(10)) break; j++; } if (closed) { out += ' '.repeat(j - i + 1); i = j + 1; continue; } } }
     if (c === String.fromCharCode(39) || c === String.fromCharCode(34) || c === String.fromCharCode(96)) { state = c; out += ' '; i++; continue; }
     out += c; i++;
   }
