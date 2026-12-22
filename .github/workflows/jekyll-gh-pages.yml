@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - run: mkdir -p _site && for f in CNAME .nojekyll robots.txt sitemap.xml index.html examples.html 404.html privacy-policy.html digital-business-card-qr-code.html static-website-development.html small-business-cybersecurity-consulting.html tyr-investment-privacy.html tyros-privacy.html career-conversion-privacy.html llms.txt manifest.webmanifest sw.js css js data assets components public icons .well-known; do if [ -e "$f" ]; then cp -R "$f" _site/; fi; done; ls -R _site | head -100
+      - run: mkdir -p _site && for f in CNAME .nojekyll robots.txt sitemap.xml index.html examples.html 404.html small-business-cybersecurity-consulting.html static-website-development.html digital-business-card-qr-code.html career-conversion-privacy.html privacy-policy.html terms.html proof-of-work.html tyr-investment-privacy.html manifest.webmanifest sw.js llms.txt; do [ -e "$f" ] && cp "$f" _site/; done; for d in css js data components assets images fonts android; do [ -e "$d" ] && cp -R "$d" _site/; done
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
