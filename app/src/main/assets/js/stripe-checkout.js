@@ -521,7 +521,7 @@ if (!hostedCheckoutUrl) {
       gatewayMode,
       pciComplianceBadge: 'PCI-DSS v4.0 SAQ-A • Zero Raw PAN/CVV Stored',
       sha384IntegrityHash,
-      scheduleCCategory: 'NAICS 541512 & 541611 • Gross Receipts (Line 1)',
+      scheduleCCategory: 'SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512 • Gross Receipts (Line 1)',
       intrusionStatus: 'PENDING_SETTLEMENT'
     };
 
@@ -599,7 +599,7 @@ if (!hostedCheckoutUrl) {
         gatewayMode: 'Deep-Link / URL Return Reconciliation',
         pciComplianceBadge: 'PCI-DSS v4.0 SAQ-A • Zero Raw PAN/CVV Stored',
         sha384IntegrityHash,
-        scheduleCCategory: 'NAICS 541512 & 541611 • Gross Receipts (Line 1)',
+        scheduleCCategory: 'SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512 • Gross Receipts (Line 1)',
         intrusionStatus: 'RECONCILED_RETURN_VERIFIED'
       };
       saveReceipt(reconciled);
@@ -621,7 +621,7 @@ if (!hostedCheckoutUrl) {
       `# TYR Protocol — Commercial Transaction & Digital Receipt Audit Ledger (${year})`,
       '',
       '- **Entity:** CALEB TR HOLCOMB d/b/a TYR (TYR Technical Consulting)',
-      '- **NAICS Codes:** 541512 & 541611 | **EIN:** 42-XXX-X843 (CP 575 G)',
+      '- **NAICS Codes:** 541512 & 541512 | **EIN:** 42-XXX-X843 (CP 575 G)',
       '- **Cryptographic Baseline:** WebCrypto `SHA-384` (96-char hex digest)',
       '- **PCI-DSS Posture:** v4.0 SAQ-A Tokenized Gateway (0 Raw PAN/CVV Stored)',
       ''

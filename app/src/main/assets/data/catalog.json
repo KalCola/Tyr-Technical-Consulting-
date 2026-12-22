@@ -4,10 +4,10 @@
     "legalName": "CALEB TR HOLCOMB d/b/a TYR",
     "tradeName": "TYR Technical Consulting",
     "applicationId": "pro.tyrprotocol.storefront",
-    "naics": ["541512", "541611"],
+    "naics": ["541511", "541512", "541519", "811210"],
     "naicsDescriptions": [
       "541512 — Computer Systems Design Services",
-      "541611 — Administrative & General Management Consulting"
+      "541512 — Administrative & General Management Consulting"
     ],
     "einDisplay": "EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Executed Engagement)",
     "geography": "100% Remote Digital Delivery & Northwest Alabama (Lamar County, AL | Marion County, AL | United States)",
@@ -19,7 +19,7 @@
     "webUrl": "https://tyrprotocol.pro/",
     "githubUrl": "https://github.com/kalcola/tyrs-technical-consultation-",
     "zeroCustodyPolicy": "0 Raw Financial Data Stored — Raw bank/utility statements are purged immediately (0-Day) upon audit completion; only the sanitized flat-grid ledger and savings report are retained.",
-    "statutoryDisclaimer": "Tyr Technical Consulting is an independent technical & administrative consulting practice (NAICS 541512 & 541611), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions."
+    "statutoryDisclaimer": "Tyr Technical Consulting is an independent technical & administrative consulting practice (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions."
   },
   "deities": {
     "tyr": {
