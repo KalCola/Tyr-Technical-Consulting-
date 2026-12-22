@@ -1,4 +1,4 @@
-// Prevention checks: undefined bare functions, syntax, cache versions, intake stub.
+// Prevention checks (CI): undefined bare functions, syntax, cache versions, intake stub.
 // Fail-safe rule: analytics/status/localStorage helpers must never block intake/checkout fetch.
 import fs from 'node:fs';
 import path from 'node:path';
