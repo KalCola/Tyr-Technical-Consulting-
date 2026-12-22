@@ -1407,3 +1407,19 @@
 .storefront-card{border:1px solid currentColor;border-radius:1rem;padding:1rem}
 .card-price{font-size:1.5rem;font-weight:800}.card-details{margin:.75rem 0}
 @media (max-width:640px){.evidence-row,.engagement-process ol{grid-template-columns:1fr}}
+
+/* Storefront integrity theme polish: navy/cyan/gold/red, focus, tap targets */
+.storefront-card{background:linear-gradient(160deg,#0a1628,#050b16);border:1px solid rgba(34,211,238,.45);border-radius:14px;box-shadow:0 0 0 1px rgba(212,175,55,.12),0 10px 28px rgba(0,0,0,.45)}
+.storefront-card:hover{border-color:#22d3ee;box-shadow:0 0 18px rgba(34,211,238,.25)}
+.storefront-card:focus-within{outline:2px solid #d4af37;outline-offset:2px}
+.storefront-card-price{color:#d4af37;font-weight:800}
+.storefront-card-cta,.card-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;border-radius:999px;background:#b91c1c;color:#fff;font-weight:700;text-decoration:none}
+.storefront-card-cta:hover{background:#dc2626}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+.problem-btn,.tier-btn,.catalog-action,.problem-chip{min-height:44px;min-width:44px}
+.proof-of-work-link{display:inline-flex;min-height:44px;align-items:center;padding:.6rem 1rem;border:1px solid #d4af37;border-radius:999px;color:#f5d67b;font-weight:700}
+.sample-preview-thumb{position:relative;border:1px solid rgba(34,211,238,.5);border-radius:10px;padding:1.2rem .8rem;margin-bottom:.8rem;background:linear-gradient(150deg,#0a1628,#111827);color:#a5f3fc;font-weight:800;letter-spacing:.08em;text-align:center;overflow:hidden}
+.sample-preview-watermark{display:block;margin-top:.4rem;color:#d4af37;font-size:.75rem;transform:rotate(-3deg)}
+.sticky-quote-cta{display:none}
+@media (max-width:760px){.sticky-quote-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:900;min-height:48px;border:1px solid #d4af37;border-radius:999px;background:#b91c1c;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5)}body{padding-bottom:140px}}
+.evidence-card img,.headshot img{aspect-ratio:4/3;object-fit:cover}

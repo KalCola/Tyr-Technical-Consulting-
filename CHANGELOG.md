@@ -1,3 +1,13 @@
+## Unreleased — Storefront Integrity & Messaging Corrections
+
+- Fixed `&` in card titles rendering as `undefined` (esc ASI bug) in featured/catalog/modal/intake preselect.
+- Removed duplicate 541512 and unlisted NAICS claims; registered NAICS are 541511, 541512, 541519, 811210.
+- Corrected privacy, encrypted-channel, deliverability, turnaround-target and PCI SAQ-A messaging.
+- Explained 37 services vs 23 storefront views; proof clean-loop baseline remains deferred (DOC-002), no invented number.
+- Removed duplicate footer legal hyperlink rows; kept pill buttons and in-paragraph legal links.
+- Theme polish (navy/cyan/gold/red), sticky mobile Request a Quote, sample fictional preview labels, intake_start event, a11y focus/tap targets, lazy images.
+- Added storefront-integrity CI assertions to Pages Verify; synced both APK asset mirrors.
+
 # Changelog
 
 ## 2026-12-21

@@ -1,0 +1,28 @@
+{
+  "page": 1,
+  "cardIndex": 2,
+  "realm": "vanaheim",
+  "runePill": "ᚱ VANAHEIM",
+  "meaning": "Intake & Telemetry",
+  "title": "Vanaheim QR & Form Kit",
+  "price": "$165",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚱ Vanaheim"
+    ],
+    [
+      "Hosting",
+      "Self-Hosted / Cloud-Form"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "Digital Intake",
+  "specTag": "SVG QR • Formspree • Webhook",
+  "sku": "SVC-KIT-03",
+  "themeClass": "theme-vanaheim"
+}

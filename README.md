@@ -116,3 +116,10 @@ Proposed assessment (2022 NAICS titles): Add 541690 Other Scientific and Technic
 Home shows Proof/Samples evidence, featured six by default,
 problem filters, and See all 37. Catalog renders from data/catalog.json;
 sync site edits to both APK asset mirrors before release.
+
+
+## Catalog counts
+
+37 services vs 23 storefront views: `data/catalog.json` is the source of truth for the 37 individual service SKUs, pricing and categories. The 23 storefront views are grouped pages/drawer views that organize those SKUs; views are not additional services. This README is explanatory only.
+
+Registered NAICS: 541511, 541512, 541519, 811210.

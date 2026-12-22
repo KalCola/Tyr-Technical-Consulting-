@@ -3,26 +3,26 @@
   "cardIndex": 1,
   "realm": "nidavellir",
   "runePill": "ᚷ NIDAVELLIR",
-  "meaning": "Master Forge • Ironclad Written Agreements",
-  "title": "3-Doc Fillable E-Sign Contract Kit",
-  "price": "$185",
-  "priceSub": "3-Doc Suite",
+  "meaning": "Binding Agreements",
+  "title": "Nidavellir 3-Doc E-Sign Kit",
+  "price": "$195",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᚷ Nidavellir"
     ],
     [
-      "Signing",
-      "Phone or PC"
+      "Hosting",
+      "Template Deliverable"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "48h Delivery"
     ]
   ],
-  "badge": "Deliverable: 3 Interactive Fillable PDFs",
-  "specTag": "AcroForm • ESIGN/UETA",
+  "badge": "Contract Vault",
+  "specTag": "MSA • SOW • Mutual NDA",
   "sku": "SVC-OPS-05",
   "themeClass": "theme-nidavellir"
 }

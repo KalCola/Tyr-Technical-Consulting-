@@ -1,0 +1,28 @@
+{
+  "page": 3,
+  "cardIndex": 0,
+  "realm": "svartalfheim",
+  "runePill": "ᚠ SVARTALFHEIM",
+  "meaning": "Ledger Sovereign",
+  "title": "Svartalfheim Budget & Schedule C Hub",
+  "price": "$195",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚠ Svartalfheim"
+    ],
+    [
+      "Hosting",
+      "Offline Ledger Hub"
+    ],
+    [
+      "Turnaround",
+      "72h Delivery"
+    ]
+  ],
+  "badge": "Zero-Custody Ledger",
+  "specTag": "Excel • Sheets • Schedule C",
+  "sku": "SVC-CMD-07",
+  "themeClass": "theme-svartalfheim"
+}

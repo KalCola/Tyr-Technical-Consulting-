@@ -3,26 +3,26 @@
   "cardIndex": 2,
   "realm": "vanaheim",
   "runePill": "ᚱ VANAHEIM",
-  "meaning": "Realm of Trade & Harvest • Fast Customer Intake",
-  "title": "QR Menus & Online Form Kits",
-  "price": "$150",
-  "priceSub": "One-Time Kit",
+  "meaning": "Intake & Telemetry",
+  "title": "Vanaheim QR & Form Kit",
+  "price": "$165",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᚱ Vanaheim"
     ],
     [
-      "Monthly Fee",
-      "$0 / Month"
+      "Hosting",
+      "Self-Hosted / Cloud-Form"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "24–48h Delivery"
     ]
   ],
-  "badge": "Deliverable: QR Standee + Form + Sheet",
-  "specTag": "Print PDF • Auto-Sheet",
+  "badge": "Digital Intake",
+  "specTag": "SVG QR • Formspree • Webhook",
   "sku": "SVC-KIT-03",
   "themeClass": "theme-vanaheim"
 }

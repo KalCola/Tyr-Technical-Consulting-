@@ -1,0 +1,28 @@
+{
+  "page": 7,
+  "cardIndex": 2,
+  "realm": "svartalfheim",
+  "runePill": "ᚠ SVARTALFHEIM",
+  "meaning": "Schedule C Shield",
+  "title": "1099 Contractor Schedule C Ledger",
+  "price": "$175",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚠ Svartalfheim"
+    ],
+    [
+      "Hosting",
+      "Custom Workbook"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "Custom Workbook + W-9 Master",
+  "specTag": ".XLSX • Schedule C • Tax Reserve",
+  "sku": "SVC-TAX-13",
+  "themeClass": "theme-svartalfheim"
+}
