@@ -93,10 +93,10 @@ function submit(prefix) {
         'Submitted From': window.location.href
       })
     }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status); trackSafe('generate_lead', {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (data) {
-      clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated'); trackSafe('generate_lead', {
+      clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated'); trackSafe('generate_lead', { trackSafe('generate_lead', {
       
         work_order_id: id, service_sku: d.service, timeline: d.timeline,
         dispatch_channel: 'formsubmit_ajax'
