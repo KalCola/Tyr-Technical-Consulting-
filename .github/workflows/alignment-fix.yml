@@ -28,4 +28,4 @@ jobs:
           git add -A
           git diff --cached --stat
           git commit -m 'Fix privacy policy effective date' || echo 'nothing to commit'
-          git push origin legal-pages-cleanup
+          git push origin HEAD:legal-pages-cleanup
