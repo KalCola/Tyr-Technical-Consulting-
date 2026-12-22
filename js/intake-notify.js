@@ -55,9 +55,9 @@ function submit(prefix) {
  btns.forEach(function(b){b.dataset.tyrText=b.textContent;b.disabled=true;b.textContent='Sending...';});
  function done(){intakeInFlight=false;btns.forEach(function(b){b.disabled=false;if(b.dataset.tyrText)b.textContent=b.dataset.tyrText;});}
     var d = gather(prefix);
-    if (!d.service) { alert('Please choose a service — or pick "I\'m not sure what I need".'); return; }
+    if (!d.service) { alert('Please choose a service — or pick "I\'m not sure what I need".'); done(); return; }
     if (!d.name || !d.email) {
-      alert('Please fill out Client Full Name and Email first.');
+      alert('Please fill out Client Full Name and Email first.'); done();
       return;
     }
     var id = 'WO-' + Date.now().toString(36).toUpperCase();
@@ -66,7 +66,7 @@ function submit(prefix) {
       phone: d.phone, serviceSku: d.service, timeline: d.timeline,
       description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
-    if (window.closeClientIntakeModal) window.closeClientIntakeModal();
+    try { if (window.closeClientIntakeModal) window.closeClientIntakeModal(); } catch (e) {}
     
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'formsubmit_ajax'
