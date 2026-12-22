@@ -67,7 +67,7 @@ function submit(prefix) {
       description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
     if (window.closeClientIntakeModal) window.closeClientIntakeModal();
-    updateStatus(id,'Submitted'); if(typeof window.closeClientIntakeModal==='function')window.closeClientIntakeModal(); window.trackIntakeEvent && window.trackIntakeEvent('intake_attempt', {
+    
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'formsubmit_ajax'
     });
@@ -97,13 +97,13 @@ function submit(prefix) {
       return res.json();
     }).then(function (data) {
       clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated');
-      updateStatus(id,'Submitted'); if(typeof window.closeClientIntakeModal==='function')window.closeClientIntakeModal(); window.trackIntakeEvent && window.trackIntakeEvent('generate_lead', {
+      
         work_order_id: id, service_sku: d.service, timeline: d.timeline,
         dispatch_channel: 'formsubmit_ajax'
       });
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
       if (window.navigateToPage) window.navigateToPage(14);
-    }).catch(function () {clearTimeout(timer);done();updateStatus(id,'Failed - preserved locally');
+    }).catch(function () {clearTimeout(timer);done();
       alert('Direct submission failed — opening your email app as a backup so your request still reaches TYR.');
       mailtoFallback(d, id);
     });
