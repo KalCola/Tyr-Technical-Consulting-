@@ -85,3 +85,7 @@ jobs:
             public/
             icons/
             .well-known/
+            images/
+            fonts/
+            android/
+            
