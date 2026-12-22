@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Fixed dead intake: deleted three undefined `updateStatus()` calls in `js/intake-notify.js` (no consumer; status list element is absent) that threw before the FormSubmit fetch; added `_replyto` from the customer email; fail-safe analytics/modal/nav helpers; button re-enabled on validation. Synced both APK mirrors; all asset versions + service worker bumped to 4.27.
+- Fixed dead intake: deleted three undefined `updateStatus()` calls in `js/intake-notify.js` (no consumer; status list element is absent) that threw before the FormSubmit fetch; added `_replyto` from the customer email; fail-safe analytics/modal/nav helpers; button re-enabled on validation. Synced both APK mirrors; all asset versions + service worker bumped to 20261222c.
 - Prevention CI (`scripts/prevention.mjs`, `scripts/smoke.mjs` in Pages Verify): undefined bare-function static check with file:line, `node --check` all JS root+mirrors, cache-version consistency, intake stub and headless homepage/intake smoke with stubbed FormSubmit. — Storefront Integrity & Messaging Corrections
 
 - Fixed `&` in card titles rendering as `undefined` (esc ASI bug) in featured/catalog/modal/intake preselect.
