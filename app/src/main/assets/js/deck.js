@@ -770,7 +770,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-tyr',
           accent: '#dc2626',
           btnCls: 'active-tyr',
-          attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
+          attrs: [['NAICS', '541512'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
           heading: 'ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR',
           body: 'Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation.'
         },
@@ -778,7 +778,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-freyja',
           accent: '#fbbf24',
           btnCls: 'active-freyja',
-          attrs: [['Ownership', '100% Client'], ['Billing', 'PCI-DSS SAQ-A'], ['Defense', 'Schedule C / ISP']],
+          attrs: [['Ownership', '100% Client'], ['Billing', 'Stripe hosted checkout; TYR SAQ-A questionnaire (not a certification)'], ['Defense', 'Schedule C / ISP']],
           heading: 'ᚠ FREYJA QUALITY — 100% CLIENT CUSTODY & ZERO LOCK-IN',
           body: 'Complete administrative sovereignty. Clients hold full domain, repo, and asset custody outright—never held hostage by SaaS fees.'
         },
@@ -2790,9 +2790,8 @@ function track(name, params) {
 if (typeof window.gtag === 'function')
 window.gtag('event', name, params || {});
 }
-function esc(s) { return String(s == null ? '' : s)
-.replace(/[&<>"']/g, function (c) { return
-({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]||c);});}
+function turnaroundLabel(s) { var v=String(s||''); var m=v.match(/(24|48)\s*[-–]\s*(48|72)/); if (m) return m[1]+'–'+m[2]+'h target'; if (/24\s*(-hour|h| hour)/.test(v)) return '24h target'; return v.replace(/\s*\(not guaranteed\)/,''); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] || c); }); }
 function bySku(list) { var m = {}; services.forEach(
 function (s) { m[s.sku] = s; });
 return list.map(function (k) { return m[k]; })
@@ -2805,7 +2804,7 @@ return '<article class="storefront-card" data-sku="' + esc(s.sku) + '">'
 + '<p class="card-sku">' + esc(s.sku) + '</p>'
 + '<h3>' + esc(s.title) + '</h3>'
 + '<p class="card-price">' + esc(s.price) + '</p>'
-+ '<p class="card-turnaround">' + esc(s.turnaround) + '</p>'
++ '<p class="card-turnaround">' + esc(turnaroundLabel(s.turnaround)) + '</p>'
 + '<p class="card-outcome">' + esc(s.outcomeSummary) + '</p>'
 + '<details class="card-details"><summary>Scope &amp; deliverables</summary>'
 + '<p>' + esc(s.spec) + '</p>' + listHtml(s.bullets)
@@ -2834,7 +2833,7 @@ document.querySelectorAll('.problem-btn').forEach(
 function (b) { b.setAttribute('aria-pressed',
 String(mode === 'problem' && b.dataset.problem === problem)); });
 }
-function openIntake(tag, sku) {
+function openIntake(tag, sku) { try { track('intake_start', {sku: sku || '', tag: tag || ''}); } catch (e) {}
 try { sessionStorage.setItem('tyr_intake_prefill',
 JSON.stringify({tag: tag || '', sku: sku || ''})); } catch (e) {}
 var svc = document.getElementById('modal-intake-service');
@@ -2844,7 +2843,7 @@ if (desc && tag && desc.value.indexOf(tag) < 0)
 desc.value = '[' + tag + '] ' + desc.value;
 var btn = document.getElementById('header-intake-btn');
 if (btn) btn.click(); }
-function bind() {
+function bind() { var sq=document.getElementById('sticky-quote-btn'); if (sq) sq.addEventListener('click', function(){ openIntake('', ''); });
 document.querySelectorAll('[data-ga]').forEach(function (a) {
 a.addEventListener('click', function () {
 if (a.dataset.gaFired) return; a.dataset.gaFired = '1';

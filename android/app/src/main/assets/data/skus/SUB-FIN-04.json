@@ -1,0 +1,28 @@
+{
+  "page": 6,
+  "cardIndex": 0,
+  "realm": "svartalfheim",
+  "runePill": "ᚠ SVARTALFHEIM",
+  "meaning": "Ledger Sentinel",
+  "title": "Expense Optimizer Retainer",
+  "price": "$95-$135 / mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚠ Svartalfheim"
+    ],
+    [
+      "Hosting",
+      "Monthly Audit"
+    ],
+    [
+      "Turnaround",
+      "Monthly Reconciliation"
+    ]
+  ],
+  "badge": "Finance Retainer",
+  "specTag": "Monthly Expense Audit",
+  "sku": "SUB-FIN-04",
+  "themeClass": "theme-svartalfheim"
+}

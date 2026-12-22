@@ -1,9 +1,28 @@
 {
-  "stewardPrice": "$165–$215",
-  "stewardPersonal": "$165/mo",
-  "stewardBusiness": "$215/mo",
-  "techOnlyPass": "$135–$165/mo",
-  "threeRealmLaunch": "$495 Flat",
-  "threeRealmSavings": "Save $225",
-  "sku": "RET-ALL-07"
+  "page": 6,
+  "cardIndex": 3,
+  "realm": "yggdrasil",
+  "runePill": "ᛇ YGGDRASIL",
+  "meaning": "All-Realm Steward",
+  "title": "Yggdrasil Complete Retainer",
+  "price": "$545 Launch | $185-$245 / mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛇ Yggdrasil"
+    ],
+    [
+      "Hosting",
+      "Full Spectrum"
+    ],
+    [
+      "Turnaround",
+      "Priority 12h SLA"
+    ]
+  ],
+  "badge": "Sovereign Crown",
+  "specTag": "Universal Covenant Retainer",
+  "sku": "RET-ALL-07",
+  "themeClass": "theme-yggdrasil"
 }

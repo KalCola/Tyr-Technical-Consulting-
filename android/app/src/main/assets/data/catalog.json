@@ -4,10 +4,17 @@
     "legalName": "CALEB TR HOLCOMB d/b/a TYR",
     "tradeName": "TYR Technical Consulting",
     "applicationId": "pro.tyrprotocol.storefront",
-    "naics": ["541511", "541512", "541519", "811210"],
+    "naics": [
+      "541511",
+      "541512",
+      "541519",
+      "811210"
+    ],
     "naicsDescriptions": [
+      "541511 — Custom Computer Programming Services",
       "541512 — Computer Systems Design Services",
-      "541512 — Administrative & General Management Consulting"
+      "541519 — Other Computer Related Services",
+      "811210 — Electronic and Precision Equipment Repair and Maintenance"
     ],
     "einDisplay": "EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Executed Engagement)",
     "geography": "100% Remote Digital Delivery & Northwest Alabama (Lamar County, AL | Marion County, AL | United States)",
@@ -19,7 +26,7 @@
     "webUrl": "https://tyrprotocol.pro/",
     "githubUrl": "https://github.com/kalcola/tyrs-technical-consultation-",
     "zeroCustodyPolicy": "0 Raw Financial Data Stored — Raw bank/utility statements are purged immediately (0-Day) upon audit completion; only the sanitized flat-grid ledger and savings report are retained.",
-    "statutoryDisclaimer": "Tyr Technical Consulting is an independent technical & administrative consulting practice (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541611), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions."
+    "statutoryDisclaimer": "Tyr Technical Consulting is an independent technical & administrative consulting practice (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541511), not a law firm, CPA firm, or licensed insurance adjuster, and does not provide legal representation or formal tax/attestation opinions."
   },
   "deities": {
     "tyr": {
@@ -44,16 +51,118 @@
     }
   },
   "realms": [
-    { "index": "01", "name": "Midgard", "rune": "ᛗ", "meaning": "Mortal Realm / Web Foundations", "primary": "#dc2626", "secondary": "#f87171" },
-    { "index": "02", "name": "Asgard", "rune": "ᛉ", "meaning": "Godly Citadel / Email & Domain Shield", "primary": "#d97706", "secondary": "#fbbf24" },
-    { "index": "03", "name": "Vanaheim", "rune": "ᚱ", "meaning": "Nature & Flow / Intake & QR Systems", "primary": "#059669", "secondary": "#34d399" },
-    { "index": "04", "name": "Alfheim", "rune": "ᚨ", "meaning": "Light & Intellect / Career & Bids", "primary": "#0284c7", "secondary": "#38bdf8" },
-    { "index": "05", "name": "Nidavellir", "rune": "ᚷ", "meaning": "Dwarven Forge / Ironclad Contracts", "primary": "#ea580c", "secondary": "#fb923c" },
-    { "index": "06", "name": "Muspelheim", "rune": "ᚲ", "meaning": "Fire & Energy / Buyer Dossiers & Ads", "primary": "#e11d48", "secondary": "#fb7185" },
-    { "index": "07", "name": "Svartalfheim", "rune": "ᚠ", "meaning": "Subterranean Wealth / Ledgers & Audits", "primary": "#9333ea", "secondary": "#c084fc" },
-    { "index": "08", "name": "Niflheim", "rune": "ᛟ", "meaning": "Primordial Mists / Vaults & Privacy Freeze", "primary": "#0d9488", "secondary": "#2dd4bf" },
-    { "index": "09", "name": "Jotunheim", "rune": "ᚦ", "meaning": "Giants & Titans / Dispute Kit & FOSS Freedom", "primary": "#4f46e5", "secondary": "#818cf8" },
-    { "index": "10", "name": "Yggdrasil", "rune": "ᛇ", "meaning": "Cosmic Ash / Total Ecosystem Retainer", "primary": "#d97706", "secondary": "#fde047" }, {"index": "11", "name": "11. Sindri's Hearth", "rune": "ᛊ", "meaning": "Dwarven Forge • Rapid DNS & SPF Quick-Lock", "primary": "#d97706", "secondary": "#fbbf24"}, {"index": "12", "name": "12. Brokkr's Bellows", "rune": "ᚦ", "meaning": "Master Bellows • Custom Domain Email Alias", "primary": "#c2410c", "secondary": "#fb923c"}, {"index": "13", "name": "13. Ívaldi's Workshop", "rune": "ᛚ", "meaning": "Precision Craft • Fillable Forms & Starter Pages", "primary": "#0891b2", "secondary": "#22d3ee"}, {"index": "14", "name": "14. Dvalinn's Vault", "rune": "ᛞ", "meaning": "Runic Artisan • High-Speed Link-in-Bio Hub", "primary": "#7c3aed", "secondary": "#a78bfa"}
+    {
+      "index": "01",
+      "name": "Midgard",
+      "rune": "ᛗ",
+      "meaning": "Mortal Realm / Web Foundations",
+      "primary": "#dc2626",
+      "secondary": "#f87171"
+    },
+    {
+      "index": "02",
+      "name": "Asgard",
+      "rune": "ᛉ",
+      "meaning": "Godly Citadel / Email & Domain Shield",
+      "primary": "#d97706",
+      "secondary": "#fbbf24"
+    },
+    {
+      "index": "03",
+      "name": "Vanaheim",
+      "rune": "ᚱ",
+      "meaning": "Nature & Flow / Intake & QR Systems",
+      "primary": "#059669",
+      "secondary": "#34d399"
+    },
+    {
+      "index": "04",
+      "name": "Alfheim",
+      "rune": "ᚨ",
+      "meaning": "Light & Intellect / Career & Bids",
+      "primary": "#0284c7",
+      "secondary": "#38bdf8"
+    },
+    {
+      "index": "05",
+      "name": "Nidavellir",
+      "rune": "ᚷ",
+      "meaning": "Dwarven Forge / Ironclad Contracts",
+      "primary": "#ea580c",
+      "secondary": "#fb923c"
+    },
+    {
+      "index": "06",
+      "name": "Muspelheim",
+      "rune": "ᚲ",
+      "meaning": "Fire & Energy / Buyer Dossiers & Ads",
+      "primary": "#e11d48",
+      "secondary": "#fb7185"
+    },
+    {
+      "index": "07",
+      "name": "Svartalfheim",
+      "rune": "ᚠ",
+      "meaning": "Subterranean Wealth / Ledgers & Audits",
+      "primary": "#9333ea",
+      "secondary": "#c084fc"
+    },
+    {
+      "index": "08",
+      "name": "Niflheim",
+      "rune": "ᛟ",
+      "meaning": "Primordial Mists / Vaults & Privacy Freeze",
+      "primary": "#0d9488",
+      "secondary": "#2dd4bf"
+    },
+    {
+      "index": "09",
+      "name": "Jotunheim",
+      "rune": "ᚦ",
+      "meaning": "Giants & Titans / Dispute Kit & FOSS Freedom",
+      "primary": "#4f46e5",
+      "secondary": "#818cf8"
+    },
+    {
+      "index": "10",
+      "name": "Yggdrasil",
+      "rune": "ᛇ",
+      "meaning": "Cosmic Ash / Total Ecosystem Retainer",
+      "primary": "#d97706",
+      "secondary": "#fde047"
+    },
+    {
+      "index": "11",
+      "name": "11. Sindri's Hearth",
+      "rune": "ᛊ",
+      "meaning": "Dwarven Forge • Rapid DNS & SPF Quick-Lock",
+      "primary": "#d97706",
+      "secondary": "#fbbf24"
+    },
+    {
+      "index": "12",
+      "name": "12. Brokkr's Bellows",
+      "rune": "ᚦ",
+      "meaning": "Master Bellows • Custom Domain Email Alias",
+      "primary": "#c2410c",
+      "secondary": "#fb923c"
+    },
+    {
+      "index": "13",
+      "name": "13. Ívaldi's Workshop",
+      "rune": "ᛚ",
+      "meaning": "Precision Craft • Fillable Forms & Starter Pages",
+      "primary": "#0891b2",
+      "secondary": "#22d3ee"
+    },
+    {
+      "index": "14",
+      "name": "14. Dvalinn's Vault",
+      "rune": "ᛞ",
+      "meaning": "Runic Artisan • High-Speed Link-in-Bio Hub",
+      "primary": "#7c3aed",
+      "secondary": "#a78bfa"
+    }
   ],
   "pages": [
     {
@@ -62,14 +171,22 @@
       "subtitle": "Hardened sites, email security, and instant digital intake. Built to own, not rent.",
       "services": [
         {
-          "sku": "SVC-WEB-01", "tier": "personal", "serviceType": "web", "outcomeSummary": "Ditch slow, fee-heavy site builders. Get a fast, custom site you own outright. It goes live on your domain. It works on phones. Zero monthly platform fees.", "deliverables": ["Custom responsive website tailored to your brand", "Custom domain connection and search-ready page setup", "Full source files handed over to you"],
+          "sku": "SVC-WEB-01",
+          "tier": "personal",
+          "serviceType": "web",
+          "outcomeSummary": "Ditch slow, fee-heavy site builders. Get a fast, custom site you own outright. It goes live on your domain. It works on phones. Zero monthly platform fees.",
+          "deliverables": [
+            "Custom responsive website tailored to your brand",
+            "Custom domain connection and search-ready page setup",
+            "Full source files handed over to you"
+          ],
           "title": "Midgard Website Launch",
           "realm": "01. Midgard",
           "rune": "ᛗ",
           "realmMeaning": "Static Web Core",
           "price": "$265",
           "hosting": "Static GitHub / Cloudflare Pages",
-          "turnaround": "48–72h Delivery",
+          "turnaround": "48–72h target (not guaranteed)",
           "bullets": [
             "Hand-coded static storefront. Fits all screens. No bloated CMS. No weak plugins.",
             "Loads in under 0.6s. Full access for all (WCAG AA). SEO tags built in.",
@@ -79,14 +196,22 @@
           "spec": "HTML5 / Vanilla CSS / JS"
         },
         {
-          "sku": "SVC-DOM-02", "tier": "personal", "serviceType": "network", "outcomeSummary": "Stops your email landing in spam. Blocks outsiders faking your domain. You get checked email routing and locked DNS records.", "deliverables": ["Authenticated domain email delivery setup", "Custom email forwarding to your existing inbox", "Post-setup verification report"],
+          "sku": "SVC-DOM-02",
+          "tier": "personal",
+          "serviceType": "network",
+          "outcomeSummary": "Stops your email landing in spam. Blocks outsiders faking your domain. You get checked email routing and locked DNS records.",
+          "deliverables": [
+            "Authenticated domain email delivery setup",
+            "Custom email forwarding to your existing inbox",
+            "Post-setup verification report"
+          ],
           "title": "Asgard Domain & Email Shield",
           "realm": "02. Asgard",
           "rune": "ᛉ",
           "realmMeaning": "DNS & Email Armor",
           "price": "$175",
           "hosting": "Cloudflare / Registrar DNS",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Full email lock setup. Strict SPF. 2048-bit DKIM. DMARC set to reject fakes.",
             "Stops faking, spam rejects, and domain hijack. DNSSEC records hardened.",
@@ -96,14 +221,22 @@
           "spec": "SPF / DKIM / DMARC / DNSSEC"
         },
         {
-          "sku": "SVC-KIT-03", "tier": "personal", "serviceType": "web", "outcomeSummary": "Turn flyers, signs, or cards into instant leads. You get print-ready QR codes. They link to a working online form.", "deliverables": ["High-resolution QR code files for print and digital use", "Custom online intake form routed to your inbox", "Spam-protected submission setup"],
+          "sku": "SVC-KIT-03",
+          "tier": "personal",
+          "serviceType": "web",
+          "outcomeSummary": "Turn flyers, signs, or cards into instant leads. You get print-ready QR codes. They link to a working online form.",
+          "deliverables": [
+            "High-resolution QR code files for print and digital use",
+            "Custom online intake form routed to your inbox",
+            "Spam-protected submission setup"
+          ],
           "title": "Vanaheim QR & Form Kit",
           "realm": "03. Vanaheim",
           "rune": "ᚱ",
           "realmMeaning": "Intake & Telemetry",
           "price": "$165",
           "hosting": "Self-Hosted / Cloud-Form",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Sharp vector QR codes. Made for print, vehicle decals, and digital cards.",
             "Safe serverless form. Leads go straight to your locked email inbox.",
@@ -113,7 +246,15 @@
           "spec": "SVG QR / Formspree / Webhook"
         },
         {
-          "sku": "WEB-CARD-03", "tier": "personal", "serviceType": "web", "outcomeSummary": "Gives you an interactive 3D digital business card like the one on tyrprotocol.pro — your name, links, and QR code on a card people can flip, tap, and save. Add it to any website build or order it on its own. There is no set price: the cost depends on how much content and customization the card carries, so inquire first and you get a clear quote before any work starts.", "deliverables": ["Interactive 3D card with your details, links, and QR code", "Personal and business faces, or a layout matched to your content", "Full source files handed over to you — no monthly platform fee"],
+          "sku": "WEB-CARD-03",
+          "tier": "personal",
+          "serviceType": "web",
+          "outcomeSummary": "Gives you an interactive 3D digital business card like the one on tyrprotocol.pro — your name, links, and QR code on a card people can flip, tap, and save. Add it to any website build or order it on its own. There is no set price: the cost depends on how much content and customization the card carries, so inquire first and you get a clear quote before any work starts.",
+          "deliverables": [
+            "Interactive 3D card with your details, links, and QR code",
+            "Personal and business faces, or a layout matched to your content",
+            "Full source files handed over to you — no monthly platform fee"
+          ],
           "title": "Custom 3D Business Card",
           "realm": "13. Ívaldi's Workshop",
           "rune": "ᛟ",
@@ -137,7 +278,15 @@
       "subtitle": "Professional bid positioning, ironclad binding agreements, and thorough purchasing analyses.",
       "services": [
         {
-          "sku": "SVC-CAR-04", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Fixes format flaws and weak wording. Those flaws get resumes and bids filtered out. You get a polished pack, ready to send.", "deliverables": ["Rewritten resume or project bid with clear impact metrics", "Print-ready PDF and editable text master", "Tailored keyword alignment for your target role or bid"],
+          "sku": "SVC-CAR-04",
+          "tier": "personal",
+          "serviceType": "admin",
+          "outcomeSummary": "Fixes format flaws and weak wording. Those flaws get resumes and bids filtered out. You get a polished pack, ready to send.",
+          "deliverables": [
+            "Rewritten resume or project bid with clear impact metrics",
+            "Print-ready PDF and editable text master",
+            "Tailored keyword alignment for your target role or bid"
+          ],
           "title": "Alfheim Resume & Bid Overhaul",
           "realm": "04. Alfheim",
           "rune": "ᚨ",
@@ -154,7 +303,15 @@
           "spec": "ATS Compliant / Clean Typography"
         },
         {
-          "sku": "SVC-OPS-05", "tier": "business", "serviceType": "admin", "outcomeSummary": "Guard your business from verbal mix-ups and scope creep. Set terms before work starts. You get three client agreement templates, ready to sign.", "deliverables": ["Master Services Agreement template", "Project Statement of Work template", "Mutual Non-Disclosure Agreement template"],
+          "sku": "SVC-OPS-05",
+          "tier": "business",
+          "serviceType": "admin",
+          "outcomeSummary": "Guard your business from verbal mix-ups and scope creep. Set terms before work starts. You get three client agreement templates, ready to sign.",
+          "deliverables": [
+            "Master Services Agreement template",
+            "Project Statement of Work template",
+            "Mutual Non-Disclosure Agreement template"
+          ],
           "title": "Nidavellir 3-Doc E-Sign Kit",
           "realm": "05. Nidavellir",
           "rune": "ᚷ",
@@ -171,7 +328,15 @@
           "spec": "MSA / SOW / Mutual NDA"
         },
         {
-          "sku": "SVC-BUY-06", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Prevents costly surprises before you buy a vehicle, equipment, or major asset. You receive a clear side-by-side comparison and negotiation brief.", "deliverables": ["Recall, defect, and reliability history check", "Fair-market price comparison across options", "Negotiation checklist highlighting cost leverage"],
+          "sku": "SVC-BUY-06",
+          "tier": "personal",
+          "serviceType": "admin",
+          "outcomeSummary": "Prevents costly surprises before you buy a vehicle, equipment, or major asset. You receive a clear side-by-side comparison and negotiation brief.",
+          "deliverables": [
+            "Recall, defect, and reliability history check",
+            "Fair-market price comparison across options",
+            "Negotiation checklist highlighting cost leverage"
+          ],
           "title": "Muspelheim Buyer's Dossier",
           "realm": "06. Muspelheim",
           "rune": "ᚲ",
@@ -195,7 +360,15 @@
       "subtitle": "Sanitized expense ledgers, encrypted emergency vaults, and aggressive dispute recovery.",
       "services": [
         {
-          "sku": "SVC-CMD-07", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Ends scattered receipts and guesswork when tracking household or solo business finances. You receive an offline-ready workbook that organizes income and expenses automatically.", "deliverables": ["Pre-built income and expense tracking workbook", "Automated quarterly tax reserve estimates", "Clean category summaries ready for year-end review"],
+          "sku": "SVC-CMD-07",
+          "tier": "personal",
+          "serviceType": "admin",
+          "outcomeSummary": "Ends scattered receipts and guesswork when tracking household or solo business finances. You receive an offline-ready workbook that organizes income and expenses automatically.",
+          "deliverables": [
+            "Pre-built income and expense tracking workbook",
+            "Automated quarterly tax reserve estimates",
+            "Clean category summaries ready for year-end review"
+          ],
           "title": "Svartalfheim Budget & Schedule C Hub",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
@@ -212,7 +385,15 @@
           "spec": "Excel / Sheets / Schedule C"
         },
         {
-          "sku": "SVC-VLT-08", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Keeps critical policies, titles, and emergency instructions organized so your family is never scrambling during a crisis. You receive a private offline inventory and claim guide.", "deliverables": ["Structured inventory of policies, deeds, and accounts", "Next-of-kin emergency access guide", "Step-by-step insurance claim checklist"],
+          "sku": "SVC-VLT-08",
+          "tier": "personal",
+          "serviceType": "admin",
+          "outcomeSummary": "Keeps critical policies, titles, and emergency instructions organized so your family is never scrambling during a crisis. You receive a private offline inventory and claim guide.",
+          "deliverables": [
+            "Structured inventory of policies, deeds, and accounts",
+            "Next-of-kin emergency access guide",
+            "Step-by-step insurance claim checklist"
+          ],
           "title": "Niflheim Insurance & Legacy Vault",
           "realm": "08. Niflheim",
           "rune": "ᛟ",
@@ -229,7 +410,15 @@
           "spec": "AES-256 / KeePassXC / Air-Gap"
         },
         {
-          "sku": "SVC-AUD-09", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Challenges unfair telecom, utility, or medical billing charges with documented proof. You receive a formal dispute packet and step-by-step escalation guide.", "deliverables": ["Line-by-line audit of disputed charges and fees", "Formal written dispute and demand letter packet", "Agency escalation roadmap with filing steps"],
+          "sku": "SVC-AUD-09",
+          "tier": "personal",
+          "serviceType": "admin",
+          "outcomeSummary": "Challenges unfair telecom, utility, or medical billing charges with documented proof. You receive a formal dispute packet and step-by-step escalation guide.",
+          "deliverables": [
+            "Line-by-line audit of disputed charges and fees",
+            "Formal written dispute and demand letter packet",
+            "Agency escalation roadmap with filing steps"
+          ],
           "title": "Jotunheim Billing & ISP Dispute Kit",
           "realm": "09. Jotunheim",
           "rune": "ᚦ",
@@ -253,14 +442,147 @@
       "subtitle": "Targeted rapid defense: promotional assets, personal privacy scrubbing, and open-source migration.",
       "services": [
         {
-          "sku": "MOD-DNS-03", "tier": "personal", "serviceType": "network", "outcomeSummary": "Fixes broken domain checks fast. Your real email stops bouncing. You receive properly configured domain mail records in 24 hours.", "deliverables": ["Updated mail authentication records on your domain", "Spoofing and impersonation protection check", "Live propagation verification summary"], "title": "Mjölnir DNS & SPF Quick-Lock", "realm": "11. Sindri's Hearth", "rune": "ᛊ", "realmMeaning": "Sindri's Hearth • Rapid DNS Shield", "price": "$65", "hosting": "Client DNS", "turnaround": "24-hour target (most-active hours; not on-call)", "bullets": ["Configure SPF, DKIM & DMARC records on your existing registrar", "Eliminate domain spoofing and improve inbox placement immediately", "Includes post-deployment DNS propagation and TXT verification report"], "badge": "Quick-Lock (most-active hours)", "spec": "SPF • DKIM • DMARC" }, {"sku": "MOD-EML-04", "tier": "personal", "serviceType": "network", "outcomeSummary": "Lets you send and receive from a professional custom domain address using your existing inbox. You receive a tested email alias with zero monthly mailbox fees.", "deliverables": ["Custom domain alias routed to your main inbox", "Send-as configuration for replies", "Verified test delivery across major providers"], "title": "Gungnir Custom Email Alias Setup", "realm": "12. Brokkr's Bellows", "rune": "ᚦ", "realmMeaning": "Brokkr's Bellows • Unerring Mail Routing", "price": "$75", "hosting": "$0/Mo Routing", "turnaround": "24-hour target (most-active hours; not on-call)", "bullets": ["Route custom domain addresses to your existing inbox", "Configure authenticated SMTP send-as alias with TLS encryption", "Verified zero-bounce test delivery across Gmail and Outlook"], "badge": "Custom Address", "spec": "TLS • Alias • $0/Mo"}, {"sku": "MOD-FRM-05", "tier": "personal", "serviceType": "web", "outcomeSummary": "Gives you a single, ready-to-use fillable form or printable QR card without paying for monthly software. You receive a finished file ready for mobile or print.", "deliverables": ["One custom fillable PDF form or print QR card", "Clean layout tested on phone and desktop", "Print-ready file plus editable master"], "title": "Draupnir Single Fillable PDF or QR Card", "realm": "13. Ívaldi's Workshop", "rune": "ᛚ", "realmMeaning": "Ívaldi's Workshop • Self-Multiplying Utility", "price": "$85", "hosting": "100% Offline", "turnaround": "24-hour target (most-active hours; not on-call)", "bullets": ["1 custom interactive AcroForm fillable PDF or 300-DPI print QR standee", "Mobile and desktop tap-to-type fields with zero subscription fees", "Delivered with print-ready PDF and editable master file"], "badge": "1-Doc / QR Build", "spec": "AcroForm • 300-DPI"}, {"sku": "WEB-LP-01", "tier": "personal", "serviceType": "web", "outcomeSummary": "Replaces cluttered link-in-bio tools with a fast, branded page you control. You receive a mobile-first digital card with tap-to-contact actions and a QR code.", "deliverables": ["Single-page mobile bio and link hub", "Direct tap-to-text, email, and payment buttons", "Matching QR code for sharing"], "title": "Gullinbursti Single-Page Bio & Link Hub", "realm": "14. Dvalinn's Vault", "rune": "ᛞ", "realmMeaning": "Dvalinn's Vault • Golden Link Hub", "price": "$115", "hosting": "$0/Mo Static", "turnaround": "24–48 Hours", "bullets": ["Fast, mobile-first single-page digital business card and link hub", "Direct tap-to-call, SMS, email, and payment links with custom QR code", "Hosted free on GitHub Pages or Cloudflare Pages ($0/mo hosting)"], "badge": "Single-Page Hub", "spec": "HTML5 • QR • $0/Mo"}, {"sku": "WEB-ST-02", "tier": "business", "serviceType": "web", "outcomeSummary": "Gets your business online quickly with a focused page built to convert local and remote leads. You receive a 3-section website with full ownership.", "deliverables": ["Three-section site: Hero, Services, and Contact Intake", "Mobile-friendly layout and search metadata", "Complete source files with zero platform lock-in"], "title": "Skíðblaðnir 3-Section Starter Landing Page", "realm": "13. Ívaldi's Workshop", "rune": "ᛚ", "realmMeaning": "Ívaldi's Workshop • Modular Web Craft", "price": "$185", "hosting": "$0/Mo Static", "turnaround": "24–48 Hours", "bullets": ["3-section responsive landing page (Hero, Services/Menu, Contact Intake)", "SEO metadata, OpenGraph social card, and mobile zero-scroll layout", "Full source code ownership with zero recurring platform fees"], "badge": "3-Section Site", "spec": "Responsive • SEO"}, { "sku": "SVC-LOK-10", "tier": "business", "serviceType": "web", "outcomeSummary": "Helps your offers stand out on social feeds, local listings, and storefront windows. You receive a matching set of high-contrast promotional flyers and ad graphics.", "deliverables": ["Social feed and story promotional graphics", "Print-ready flyer with integrated QR code", "Clear call-to-action layout for local ads"],
+          "sku": "MOD-DNS-03",
+          "tier": "personal",
+          "serviceType": "network",
+          "outcomeSummary": "Fixes broken domain checks fast. Your real email stops bouncing. You receive properly configured domain mail records in 24 hours.",
+          "deliverables": [
+            "Updated mail authentication records on your domain",
+            "Spoofing and impersonation protection check",
+            "Live propagation verification summary"
+          ],
+          "title": "Mjölnir DNS & SPF Quick-Lock",
+          "realm": "11. Sindri's Hearth",
+          "rune": "ᛊ",
+          "realmMeaning": "Sindri's Hearth • Rapid DNS Shield",
+          "price": "$65",
+          "hosting": "Client DNS",
+          "turnaround": "24h target (not guaranteed)",
+          "bullets": [
+            "Configure SPF, DKIM & DMARC records on your existing registrar",
+            "Eliminate domain spoofing and improve inbox placement immediately",
+            "Includes post-deployment DNS propagation and TXT verification report"
+          ],
+          "badge": "Quick-Lock (most-active hours)",
+          "spec": "SPF • DKIM • DMARC"
+        },
+        {
+          "sku": "MOD-EML-04",
+          "tier": "personal",
+          "serviceType": "network",
+          "outcomeSummary": "Lets you send and receive from a professional custom domain address using your existing inbox. You receive a tested email alias with zero monthly mailbox fees.",
+          "deliverables": [
+            "Custom domain alias routed to your main inbox",
+            "Send-as configuration for replies",
+            "Verified test delivery across major providers"
+          ],
+          "title": "Gungnir Custom Email Alias Setup",
+          "realm": "12. Brokkr's Bellows",
+          "rune": "ᚦ",
+          "realmMeaning": "Brokkr's Bellows • Unerring Mail Routing",
+          "price": "$75",
+          "hosting": "$0/Mo Routing",
+          "turnaround": "24h target (not guaranteed)",
+          "bullets": [
+            "Route custom domain addresses to your existing inbox",
+            "Configure authenticated SMTP send-as alias with TLS encryption",
+            "Verified zero-bounce test delivery across Gmail and Outlook"
+          ],
+          "badge": "Custom Address",
+          "spec": "TLS • Alias • $0/Mo"
+        },
+        {
+          "sku": "MOD-FRM-05",
+          "tier": "personal",
+          "serviceType": "web",
+          "outcomeSummary": "Gives you a single, ready-to-use fillable form or printable QR card without paying for monthly software. You receive a finished file ready for mobile or print.",
+          "deliverables": [
+            "One custom fillable PDF form or print QR card",
+            "Clean layout tested on phone and desktop",
+            "Print-ready file plus editable master"
+          ],
+          "title": "Draupnir Single Fillable PDF or QR Card",
+          "realm": "13. Ívaldi's Workshop",
+          "rune": "ᛚ",
+          "realmMeaning": "Ívaldi's Workshop • Self-Multiplying Utility",
+          "price": "$85",
+          "hosting": "100% Offline",
+          "turnaround": "24h target (not guaranteed)",
+          "bullets": [
+            "1 custom interactive AcroForm fillable PDF or 300-DPI print QR standee",
+            "Mobile and desktop tap-to-type fields with zero subscription fees",
+            "Delivered with print-ready PDF and editable master file"
+          ],
+          "badge": "1-Doc / QR Build",
+          "spec": "AcroForm • 300-DPI"
+        },
+        {
+          "sku": "WEB-LP-01",
+          "tier": "personal",
+          "serviceType": "web",
+          "outcomeSummary": "Replaces cluttered link-in-bio tools with a fast, branded page you control. You receive a mobile-first digital card with tap-to-contact actions and a QR code.",
+          "deliverables": [
+            "Single-page mobile bio and link hub",
+            "Direct tap-to-text, email, and payment buttons",
+            "Matching QR code for sharing"
+          ],
+          "title": "Gullinbursti Single-Page Bio & Link Hub",
+          "realm": "14. Dvalinn's Vault",
+          "rune": "ᛞ",
+          "realmMeaning": "Dvalinn's Vault • Golden Link Hub",
+          "price": "$115",
+          "hosting": "$0/Mo Static",
+          "turnaround": "24–48h target (not guaranteed)",
+          "bullets": [
+            "Fast, mobile-first single-page digital business card and link hub",
+            "Direct tap-to-call, SMS, email, and payment links with custom QR code",
+            "Hosted free on GitHub Pages or Cloudflare Pages ($0/mo hosting)"
+          ],
+          "badge": "Single-Page Hub",
+          "spec": "HTML5 • QR • $0/Mo"
+        },
+        {
+          "sku": "WEB-ST-02",
+          "tier": "business",
+          "serviceType": "web",
+          "outcomeSummary": "Gets your business online quickly with a focused page built to convert local and remote leads. You receive a 3-section website with full ownership.",
+          "deliverables": [
+            "Three-section site: Hero, Services, and Contact Intake",
+            "Mobile-friendly layout and search metadata",
+            "Complete source files with zero platform lock-in"
+          ],
+          "title": "Skíðblaðnir 3-Section Starter Landing Page",
+          "realm": "13. Ívaldi's Workshop",
+          "rune": "ᛚ",
+          "realmMeaning": "Ívaldi's Workshop • Modular Web Craft",
+          "price": "$185",
+          "hosting": "$0/Mo Static",
+          "turnaround": "24–48h target (not guaranteed)",
+          "bullets": [
+            "3-section responsive landing page (Hero, Services/Menu, Contact Intake)",
+            "SEO metadata, OpenGraph social card, and mobile zero-scroll layout",
+            "Full source code ownership with zero recurring platform fees"
+          ],
+          "badge": "3-Section Site",
+          "spec": "Responsive • SEO"
+        },
+        {
+          "sku": "SVC-LOK-10",
+          "tier": "business",
+          "serviceType": "web",
+          "outcomeSummary": "Helps your offers stand out on social feeds, local listings, and storefront windows. You receive a matching set of high-contrast promotional flyers and ad graphics.",
+          "deliverables": [
+            "Social feed and story promotional graphics",
+            "Print-ready flyer with integrated QR code",
+            "Clear call-to-action layout for local ads"
+          ],
           "title": "Loki Digital Flyer & Ad Pack",
           "realm": "06. Muspelheim",
           "rune": "ᚲ",
           "realmMeaning": "Cunning Promotion",
           "price": "$95",
           "hosting": "High-Res Asset Kit",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "High-contrast vector and raster promotional flyers optimized for social media feeds, local print, or window displays.",
             "Engineered with magnetic call-to-action typography and integrated custom Norse QR tracking.",
@@ -270,14 +592,22 @@
           "spec": "SVG / PNG / 300 DPI CMYK"
         },
         {
-          "sku": "SVC-GRM-11", "tier": "personal", "serviceType": "network", "outcomeSummary": "Reduces spam calls, address scraping, and unauthorized credit checks by locking down your public footprint. You receive a guided opt-out and freeze packet.", "deliverables": ["Removal guide covering 25+ major data brokers", "Step-by-step credit freeze checklist", "Ongoing privacy lock-down reference sheet"],
+          "sku": "SVC-GRM-11",
+          "tier": "personal",
+          "serviceType": "network",
+          "outcomeSummary": "Reduces spam calls, address scraping, and unauthorized credit checks by locking down your public footprint. You receive a guided opt-out and freeze packet.",
+          "deliverables": [
+            "Removal guide covering 25+ major data brokers",
+            "Step-by-step credit freeze checklist",
+            "Ongoing privacy lock-down reference sheet"
+          ],
           "title": "Garm Privacy Scrub & Freeze Shield",
           "realm": "08. Niflheim",
           "rune": "ᛟ",
           "realmMeaning": "Hound of the Gate",
           "price": "$115",
           "hosting": "Opt-Out Dossier",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Comprehensive removal demand packet across top 25 consumer data brokers (LexisNexis, Whitepages, Spokeo, Radaris).",
             "Step-by-step credit freeze guides across Experian, Equifax, TransUnion, Innovis, and ChexSystems.",
@@ -287,7 +617,15 @@
           "spec": "25+ Data Broker Removal Guides"
         },
         {
-          "sku": "SVC-FEN-12", "tier": "personal", "serviceType": "network", "outcomeSummary": "Cuts recurring office, design, and accounting software subscriptions out of your budget. You receive a practical migration plan to free, reliable desktop tools.", "deliverables": ["Side-by-side free software replacement map", "Step-by-step setup and file migration guide", "Estimated annual subscription savings breakdown"],
+          "sku": "SVC-FEN-12",
+          "tier": "personal",
+          "serviceType": "network",
+          "outcomeSummary": "Cuts recurring office, design, and accounting software subscriptions out of your budget. You receive a practical migration plan to free, reliable desktop tools.",
+          "deliverables": [
+            "Side-by-side free software replacement map",
+            "Step-by-step setup and file migration guide",
+            "Estimated annual subscription savings breakdown"
+          ],
           "title": "Fenrir Free-Software Switch Kit",
           "realm": "09. Jotunheim",
           "rune": "ᚦ",
@@ -311,14 +649,22 @@
       "subtitle": "Continuous proactive stewardship ensuring websites, domains, and operational vaults stay flawless.",
       "services": [
         {
-          "sku": "SUB-WEB-01", "tier": "monthly", "serviceType": "web", "outcomeSummary": "Keeps your website and QR links accurate, fast, and online without you having to touch code. You receive monthly content updates and continuous uptime monitoring.", "deliverables": ["Monthly text, price, and announcement updates", "Continuous uptime monitoring and outage alerts", "Annual domain renewal coordination"],
+          "sku": "SUB-WEB-01",
+          "tier": "monthly",
+          "serviceType": "web",
+          "outcomeSummary": "Keeps your website and QR links accurate, fast, and online without you having to touch code. You receive monthly content updates and continuous uptime monitoring.",
+          "deliverables": [
+            "Monthly text, price, and announcement updates",
+            "Continuous uptime monitoring and outage alerts",
+            "Annual domain renewal coordination"
+          ],
           "title": "Web & QR Care Retainer",
           "realm": "01. Midgard",
           "rune": "ᛗ",
           "realmMeaning": "Active Web Steward",
           "price": "$65-$85 / mo",
           "hosting": "Continuous Uptime",
-          "turnaround": "response during most-active hours (not 24-hour or on-call) SLA",
+          "turnaround": "24h target (not guaranteed)",
           "bullets": [
             "Monthly content updates, SKU price adjustments, and announcement banner deployments.",
             "Continuous 24/7 uptime monitoring with instant outage notification and auto-healing.",
@@ -328,7 +674,15 @@
           "spec": "Uptime SLA / Monthly Updates"
         },
         {
-          "sku": "SUB-DOM-02", "tier": "monthly", "serviceType": "network", "outcomeSummary": "Watches your domain and email health every month so spoofing or delivery drops are caught early. You receive ongoing mail-record audits and rapid remediation.", "deliverables": ["Monthly email deliverability and spoofing review", "Quarterly domain record health check", "Priority fix if delivery reputation dips"],
+          "sku": "SUB-DOM-02",
+          "tier": "monthly",
+          "serviceType": "network",
+          "outcomeSummary": "Watches your domain and email health every month so spoofing or delivery drops are caught early. You receive ongoing mail-record audits and rapid remediation.",
+          "deliverables": [
+            "Monthly email deliverability and spoofing review",
+            "Quarterly domain record health check",
+            "Priority fix if delivery reputation dips"
+          ],
           "title": "Domain & Email Shield Retainer",
           "realm": "02. Asgard",
           "rune": "ᛉ",
@@ -345,7 +699,15 @@
           "spec": "DMARC Analysis / DNS Sentinel"
         },
         {
-          "sku": "SUB-OPS-03", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Keeps your client contracts, rate sheets, and operational templates current as your business evolves. You receive scheduled document updates and verified backups.", "deliverables": ["Quarterly updates to contracts, rates, and forms", "Versioned master document backups", "On-demand PDF re-exports when terms change"],
+          "sku": "SUB-OPS-03",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Keeps your client contracts, rate sheets, and operational templates current as your business evolves. You receive scheduled document updates and verified backups.",
+          "deliverables": [
+            "Quarterly updates to contracts, rates, and forms",
+            "Versioned master document backups",
+            "On-demand PDF re-exports when terms change"
+          ],
           "title": "Document & Vault Caretaker",
           "realm": "05. Nidavellir",
           "rune": "ᚷ",
@@ -369,7 +731,15 @@
       "subtitle": "Ongoing financial leak detection, bill renegotiation, back-office triage, and the sovereign Yggdrasil bundle.",
       "services": [
         {
-          "sku": "SUB-FIN-04", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Catches silent subscription hikes and redundant tools before they drain your cashflow. You receive a monthly expense audit and clear cancellation action list.", "deliverables": ["Monthly statement review for rate creeps", "Clean business expense categorization", "Step-by-step cancellation list for unused tools"],
+          "sku": "SUB-FIN-04",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Catches silent subscription hikes and redundant tools before they drain your cashflow. You receive a monthly expense audit and clear cancellation action list.",
+          "deliverables": [
+            "Monthly statement review for rate creeps",
+            "Clean business expense categorization",
+            "Step-by-step cancellation list for unused tools"
+          ],
           "title": "Expense Optimizer Retainer",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
@@ -386,7 +756,15 @@
           "spec": "Monthly Expense Audit"
         },
         {
-          "sku": "SUB-BIL-05", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Keeps your internet, phone, and vendor bills from creeping up after promotional periods end. You receive regular rate-defense reviews and dispute scripts.", "deliverables": ["Quarterly utility and vendor rate review", "Fee-clawback and retention scripts", "Ongoing promotional rate tracking"],
+          "sku": "SUB-BIL-05",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Keeps your internet, phone, and vendor bills from creeping up after promotional periods end. You receive regular rate-defense reviews and dispute scripts.",
+          "deliverables": [
+            "Quarterly utility and vendor rate review",
+            "Fee-clawback and retention scripts",
+            "Ongoing promotional rate tracking"
+          ],
           "title": "Bill Watchdog Retainer",
           "realm": "09. Jotunheim",
           "rune": "ᚦ",
@@ -403,14 +781,22 @@
           "spec": "Utility & Telecom Defense"
         },
         {
-          "sku": "SUB-ADM-06", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Takes repetitive paperwork, inbox sorting, and vendor follow-ups off your plate each month. You receive consistent back-office administrative support.", "deliverables": ["Routine document drafting and vendor follow-ups", "Inbox filtering and contact organization", "Monthly admin task summary"],
+          "sku": "SUB-ADM-06",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Takes repetitive paperwork, inbox sorting, and vendor follow-ups off your plate each month. You receive consistent back-office administrative support.",
+          "deliverables": [
+            "Routine document drafting and vendor follow-ups",
+            "Inbox filtering and contact organization",
+            "Monthly admin task summary"
+          ],
           "title": "Back-Office Admin Concierge",
           "realm": "04. Alfheim",
           "rune": "ᚨ",
           "realmMeaning": "Digital Chancellor",
           "price": "$95-$135 / mo",
           "hosting": "Admin Desk",
-          "turnaround": "response during most-active hours (not 24-hour or on-call)",
+          "turnaround": "24h target (not guaranteed)",
           "bullets": [
             "Routine administrative document drafting, vendor follow-ups, and municipal filing packet prep.",
             "Digital filing system maintenance, inbox filtering rules, and customer contact management triage.",
@@ -420,7 +806,15 @@
           "spec": "Administrative Automation"
         },
         {
-          "sku": "RET-ALL-07", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Combines web upkeep, domain protection, expense auditing, and document caretaking into one unified plan. You receive full coverage with priority 12-hour response.", "deliverables": ["All-in-one web, security, finance, and doc care", "Initial launch setup with waived onboarding fees", "Priority direct dispatch for urgent requests"],
+          "sku": "RET-ALL-07",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Combines web upkeep, domain protection, expense auditing, and document caretaking into one unified plan. You receive full coverage with priority 12-hour response.",
+          "deliverables": [
+            "All-in-one web, security, finance, and doc care",
+            "Initial launch setup with waived onboarding fees",
+            "Priority direct dispatch for urgent requests"
+          ],
           "title": "Yggdrasil Complete Retainer",
           "realm": "10. Yggdrasil",
           "rune": "ᛇ",
@@ -444,14 +838,22 @@
       "subtitle": "100% asynchronous digital deliverables with zero regulatory hurdles, zero vendor certifications, and complete client master ownership.",
       "services": [
         {
-          "sku": "SVC-SOP-11", "tier": "business", "serviceType": "admin", "outcomeSummary": "Turns tribal knowledge into clear, repeatable procedures your team or contractors can follow immediately. You receive a structured operational playbook with zero monthly fees.", "deliverables": ["Client onboarding and handoff checklists", "Escalation tree and delivery runbooks", "Portable Markdown and PDF playbook files"],
+          "sku": "SVC-SOP-11",
+          "tier": "business",
+          "serviceType": "admin",
+          "outcomeSummary": "Turns tribal knowledge into clear, repeatable procedures your team or contractors can follow immediately. You receive a structured operational playbook with zero monthly fees.",
+          "deliverables": [
+            "Client onboarding and handoff checklists",
+            "Escalation tree and delivery runbooks",
+            "Portable Markdown and PDF playbook files"
+          ],
           "title": "SOP & Knowledge Base Blueprint",
           "realm": "05. Nidavellir",
           "rune": "ᛏ",
           "realmMeaning": "Operational Playbook",
           "price": "$185",
           "hosting": "One-Time Build",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Turnkey Markdown, Obsidian, and Notion knowledge base for solopreneurs, remote teams, and trade contractors.",
             "Standardized core runbooks: client onboarding, emergency escalation tree, and service delivery checklists.",
@@ -461,14 +863,22 @@
           "spec": "Obsidian/Notion • SOP • 0 License"
         },
         {
-          "sku": "SVC-SEC-12", "tier": "personal", "serviceType": "network", "outcomeSummary": "Hardens your laptop or workstation against phishing links, tracking, and password theft. You receive ready-to-apply security profiles and a passkey setup guide.", "deliverables": ["Protected DNS profile for safer browsing", "Browser privacy and anti-tracking checklist", "Passkey and account lock-down walkthrough"],
+          "sku": "SVC-SEC-12",
+          "tier": "personal",
+          "serviceType": "network",
+          "outcomeSummary": "Hardens your laptop or workstation against phishing links, tracking, and password theft. You receive ready-to-apply security profiles and a passkey setup guide.",
+          "deliverables": [
+            "Protected DNS profile for safer browsing",
+            "Browser privacy and anti-tracking checklist",
+            "Passkey and account lock-down walkthrough"
+          ],
           "title": "Remote Workstation Hardening & DNS Profile",
           "realm": "02. Asgard",
           "rune": "ᛉ",
           "realmMeaning": "Workstation Fortress",
           "price": "$155",
           "hosting": "One-Time Kit",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Ready-to-install DNS-over-HTTPS (DoH) / DNSSEC configuration profiles routing through encrypted Quad9 9.9.9.9.",
             "Browser compartmentalization, anti-telemetry guides, and passwordless FIDO2 passkey onboarding walkthrough.",
@@ -478,14 +888,22 @@
           "spec": "Quad9 • DoH • Passkeys • 0 Cert"
         },
         {
-          "sku": "SVC-TAX-13", "tier": "personal", "serviceType": "admin", "outcomeSummary": "Simplifies solo contractor bookkeeping without linking your bank accounts to third-party apps. You receive an automated tracking workbook and W-9 billing template.", "deliverables": ["Expense and mileage tracking spreadsheet", "Quarterly estimated tax reserve calculator", "Ready-to-send contractor billing template"],
+          "sku": "SVC-TAX-13",
+          "tier": "personal",
+          "serviceType": "admin",
+          "outcomeSummary": "Simplifies solo contractor bookkeeping without linking your bank accounts to third-party apps. You receive an automated tracking workbook and W-9 billing template.",
+          "deliverables": [
+            "Expense and mileage tracking spreadsheet",
+            "Quarterly estimated tax reserve calculator",
+            "Ready-to-send contractor billing template"
+          ],
           "title": "1099 Contractor Schedule C Ledger",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
           "realmMeaning": "Schedule C Shield",
           "price": "$175",
           "hosting": "Custom Workbook",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Pre-built automated Excel & Google Sheets workbook tailored for independent 1099 contractors and sole proprietors.",
             "Auto-calculating Schedule C business expense deductions, mileage log, and quarterly estimated tax reserve formulas.",
@@ -495,14 +913,22 @@
           "spec": ".XLSX • Schedule C • Tax Reserve"
         },
         {
-          "sku": "SVC-BCK-14", "tier": "personal", "serviceType": "network", "outcomeSummary": "Protects your critical files from drive failure, theft, or ransomware with a proven three-copy strategy. You receive automated sync scripts and a recovery drill guide.", "deliverables": ["Three-copy local and offsite backup blueprint", "Ready-to-run folder sync scripts", "Step-by-step restore verification checklist"],
+          "sku": "SVC-BCK-14",
+          "tier": "personal",
+          "serviceType": "network",
+          "outcomeSummary": "Protects your critical files from drive failure, theft, or ransomware with a proven three-copy strategy. You receive automated sync scripts and a recovery drill guide.",
+          "deliverables": [
+            "Three-copy local and offsite backup blueprint",
+            "Ready-to-run folder sync scripts",
+            "Step-by-step restore verification checklist"
+          ],
           "title": "Cold-Storage 3-2-1 Backup Runbook",
           "realm": "08. Niflheim",
           "rune": "ᛟ",
           "realmMeaning": "3-2-1 Preservation",
           "price": "$175",
           "hosting": "Automation Kit",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Turnkey 3-2-1 backup architecture: 3 copies of business data, on 2 distinct media types, with 1 offsite encrypted archive.",
             "Automated copy-on-write sync scripts (PowerShell & Bash) for external drives and zero-knowledge encrypted cloud remotes (rclone).",
@@ -512,14 +938,22 @@
           "spec": "3-2-1 Backup • Rclone • Zero-SaaS"
         },
         {
-          "sku": "SVC-DCK-15", "tier": "business", "serviceType": "admin", "outcomeSummary": "Helps contractors and consultants win larger jobs with polished proposals instead of plain text emails. You receive a 10-slide pitch deck and matching quote template.", "deliverables": ["10-slide customizable presentation deck", "Structured client proposal and quote template", "Clear scope-boundary and pricing layout"],
+          "sku": "SVC-DCK-15",
+          "tier": "business",
+          "serviceType": "admin",
+          "outcomeSummary": "Helps contractors and consultants win larger jobs with polished proposals instead of plain text emails. You receive a 10-slide pitch deck and matching quote template.",
+          "deliverables": [
+            "10-slide customizable presentation deck",
+            "Structured client proposal and quote template",
+            "Clear scope-boundary and pricing layout"
+          ],
           "title": "Executive Proposal & Pitch Deck Kit",
           "realm": "06. Muspelheim",
           "rune": "ᚲ",
           "realmMeaning": "High-Impact Proposal",
           "price": "$165",
           "hosting": "Turnkey Templates",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "10-slide high-impact typographic master pitch deck formatted for PowerPoint (.pptx), Google Slides, and vector PDF.",
             "Formal client proposal and quotation document template with embedded ROI calculators and clear scope boundaries.",
@@ -536,14 +970,22 @@
       "subtitle": "Enterprise-grade vendor documentation and cyber defense protocols with editable source documents.",
       "services": [
         {
-          "sku": "SVC-B2B-16", "tier": "business", "serviceType": "admin", "outcomeSummary": "Equips your company to onboard enterprise vendors and clients without expensive legal bottlenecks. You receive a complete four-document commercial agreement suite.", "deliverables": ["Master Services Agreement and SOW templates", "Mutual Non-Disclosure Agreement template", "Fillable vendor packet and billing ledger"],
+          "sku": "SVC-B2B-16",
+          "tier": "business",
+          "serviceType": "admin",
+          "outcomeSummary": "Equips your company to onboard enterprise vendors and clients without expensive legal bottlenecks. You receive a complete four-document commercial agreement suite.",
+          "deliverables": [
+            "Master Services Agreement and SOW templates",
+            "Mutual Non-Disclosure Agreement template",
+            "Fillable vendor packet and billing ledger"
+          ],
           "title": "B2B Vendor Onboarding & Master MSA Suite",
           "realm": "05. Nidavellir",
           "rune": "ᚷ",
           "realmMeaning": "Master Forge / Procurement",
           "price": "$325",
           "hosting": "Turnkey Suite",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Complete corporate vendor onboarding suite: Master Services Agreement (MSA), SOW template, Mutual NDA, and W-9 pass-through billing ledger.",
             "Interactive fillable AcroForm PDFs with legally binding e-signature fields and audit trail certificate blocks.",
@@ -553,14 +995,22 @@
           "spec": "MSA • SOW • NDA • Fillable PDF"
         },
         {
-          "sku": "SVC-B2B-17", "tier": "business", "serviceType": "network", "outcomeSummary": "Protects your company against invoice fraud, fake wire requests, and executive email impersonation. You receive a practical staff verification protocol and mail filter guide.", "deliverables": ["Out-of-band wire and payment verification SOP", "Executive inbox anti-spoofing filter rules", "Staff fraud-response quick-reference sheet"],
+          "sku": "SVC-B2B-17",
+          "tier": "business",
+          "serviceType": "network",
+          "outcomeSummary": "Protects your company against invoice fraud, fake wire requests, and executive email impersonation. You receive a practical staff verification protocol and mail filter guide.",
+          "deliverables": [
+            "Out-of-band wire and payment verification SOP",
+            "Executive inbox anti-spoofing filter rules",
+            "Staff fraud-response quick-reference sheet"
+          ],
           "title": "Corporate Anti-Phishing & Wire Protocol",
           "realm": "02. Asgard",
           "rune": "ᛉ",
           "realmMeaning": "Anti-Fraud Citadel",
           "price": "$265",
           "hosting": "Turnkey Governance",
-          "turnaround": "24–48h Delivery",
+          "turnaround": "24–48h target (not guaranteed)",
           "bullets": [
             "Battle-tested employee anti-fraud protocol: verbal out-of-band verification SOP for wire transfers and vendor ACH changes.",
             "Executive mailbox anti-spoofing filter rules, shared inbox access standards, and staff security response runbook.",
@@ -577,7 +1027,15 @@
       "subtitle": "Automated surveillance, synthetic uptime monitoring, and proactive contract defense contracts.",
       "services": [
         {
-          "sku": "B2B-SEC-01", "tier": "monthly", "serviceType": "network", "outcomeSummary": "Monitors your company perimeter every month for exposed ports, expiring certificates, and leaked logins. You receive a clear one-page risk scorecard with prioritized fixes.", "deliverables": ["Monthly external port and certificate check", "Domain credential exposure monitoring", "One-page executive pass/fail scorecard"],
+          "sku": "B2B-SEC-01",
+          "tier": "monthly",
+          "serviceType": "network",
+          "outcomeSummary": "Monitors your company perimeter every month for exposed ports, expiring certificates, and leaked logins. You receive a clear one-page risk scorecard with prioritized fixes.",
+          "deliverables": [
+            "Monthly external port and certificate check",
+            "Domain credential exposure monitoring",
+            "One-page executive pass/fail scorecard"
+          ],
           "title": "B2B Monthly Cyber Hygiene Retainer",
           "realm": "02. Asgard",
           "rune": "ᛉ",
@@ -594,7 +1052,15 @@
           "spec": "External Recon • SSL • Dark Web Check"
         },
         {
-          "sku": "B2B-SLA-02", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Eliminates wasted cloud storage, unused software seats, and silent vendor rate increases. You receive a monthly savings report with exact rightsizing steps.", "deliverables": ["Monthly cloud and software seat audit", "Orphaned resource and rate-creep report", "Actionable cancellation and savings checklist"],
+          "sku": "B2B-SLA-02",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Eliminates wasted cloud storage, unused software seats, and silent vendor rate increases. You receive a monthly savings report with exact rightsizing steps.",
+          "deliverables": [
+            "Monthly cloud and software seat audit",
+            "Orphaned resource and rate-creep report",
+            "Actionable cancellation and savings checklist"
+          ],
           "title": "Cloud & SaaS Spend Drift Watchdog",
           "realm": "07. Svartalfheim",
           "rune": "ᚠ",
@@ -611,7 +1077,15 @@
           "spec": "AWS/GCP • SaaS Seats • Drift Audit"
         },
         {
-          "sku": "B2B-LGL-03", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Stops unwanted auto-renewals on software, leases, and vendor contracts before deadlines lock you in. You receive advance 90/60/30-day alerts and ready-to-send notices.", "deliverables": ["Centralized vendor contract renewal calendar", "90, 60, and 30-day advance expiration alerts", "Pre-written non-renewal and rate counter-letters"],
+          "sku": "B2B-LGL-03",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Stops unwanted auto-renewals on software, leases, and vendor contracts before deadlines lock you in. You receive advance 90/60/30-day alerts and ready-to-send notices.",
+          "deliverables": [
+            "Centralized vendor contract renewal calendar",
+            "90, 60, and 30-day advance expiration alerts",
+            "Pre-written non-renewal and rate counter-letters"
+          ],
           "title": "Vendor Contract Renewal Sentinel",
           "realm": "09. Jotunheim",
           "rune": "ᚦ",
@@ -628,7 +1102,15 @@
           "spec": "Auto-Renewal Defense • SOW Tracker"
         },
         {
-          "sku": "B2B-SEO-04", "tier": "monthly", "serviceType": "web", "outcomeSummary": "Catches website downtime, broken links, and certificate issues before customers notice. You receive continuous uptime alerts and a monthly site health report.", "deliverables": ["24/7 uptime monitoring with rapid alerts", "Monthly broken-link and page-health crawl", "Monthly site speed and reliability summary"],
+          "sku": "B2B-SEO-04",
+          "tier": "monthly",
+          "serviceType": "web",
+          "outcomeSummary": "Catches website downtime, broken links, and certificate issues before customers notice. You receive continuous uptime alerts and a monthly site health report.",
+          "deliverables": [
+            "24/7 uptime monitoring with rapid alerts",
+            "Monthly broken-link and page-health crawl",
+            "Monthly site speed and reliability summary"
+          ],
           "title": "B2B Synthetic Uptime & Link Health",
           "realm": "01. Midgard",
           "rune": "ᛗ",
@@ -645,7 +1127,15 @@
           "spec": "Synthetic Uptime • 404 Crawl • SLA"
         },
         {
-          "sku": "B2B-SOP-05", "tier": "monthly", "serviceType": "admin", "outcomeSummary": "Keeps your company procedures and onboarding forms accurate as staff and workflows change. You receive up to two custom document updates or new forms every month.", "deliverables": ["Ongoing version control for company SOPs", "Up to 2 custom form or guide updates monthly", "turnaround target during most-active hours (not guaranteed or on-call) on included document edits"],
+          "sku": "B2B-SOP-05",
+          "tier": "monthly",
+          "serviceType": "admin",
+          "outcomeSummary": "Keeps your company procedures and onboarding forms accurate as staff and workflows change. You receive up to two custom document updates or new forms every month.",
+          "deliverables": [
+            "Ongoing version control for company SOPs",
+            "Up to 2 custom form or guide updates monthly",
+            "turnaround target during most-active hours (not guaranteed or on-call) on included document edits"
+          ],
           "title": "Quarterly SOP Maintenance & Onboarding Desk",
           "realm": "04. Alfheim",
           "rune": "ᚨ",

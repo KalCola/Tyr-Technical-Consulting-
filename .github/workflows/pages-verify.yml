@@ -17,7 +17,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-
+      - name: Storefront integrity
+        run: node scripts/storefront-integrity.mjs
+        
       - name: Guard Pages allowlist drift
         run: |
           python3 - <<'PY'

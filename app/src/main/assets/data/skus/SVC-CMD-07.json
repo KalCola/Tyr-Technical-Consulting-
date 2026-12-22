@@ -3,26 +3,26 @@
   "cardIndex": 0,
   "realm": "svartalfheim",
   "runePill": "ᚠ SVARTALFHEIM",
-  "meaning": "Hidden Treasury • Private Offline Wealth Hub",
-  "title": "Home Budget & Business Tracker",
+  "meaning": "Ledger Sovereign",
+  "title": "Svartalfheim Budget & Schedule C Hub",
   "price": "$195",
-  "priceSub": "Custom Workbook",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᚠ Svartalfheim"
     ],
     [
-      "Privacy",
-      "100% Offline"
+      "Hosting",
+      "Offline Ledger Hub"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "72h Delivery"
     ]
   ],
-  "badge": "Deliverable: Custom Excel + Sheets Hub",
-  "specTag": ".XLSX • Schedule C Ready",
+  "badge": "Zero-Custody Ledger",
+  "specTag": "Excel • Sheets • Schedule C",
   "sku": "SVC-CMD-07",
   "themeClass": "theme-svartalfheim"
 }

@@ -3,26 +3,26 @@
   "cardIndex": 0,
   "realm": "alfheim",
   "runePill": "ᚨ ALFHEIM",
-  "meaning": "Realm of Light & Clarity • Stand Out From the Crowd",
-  "title": "Resume & Contractor Bid Overhaul",
-  "price": "$145",
-  "priceSub": "One-Time Kit",
+  "meaning": "Executive Intellect",
+  "title": "Alfheim Resume & Bid Overhaul",
+  "price": "$165",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᚨ Alfheim"
     ],
     [
-      "Formats",
-      "Word + PDF"
+      "Hosting",
+      "PDF & Markdown Deliverable"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "48h Delivery"
     ]
   ],
-  "badge": "Deliverable: Resume + Cover + Bid PDF",
-  "specTag": "ATS-Ready • Word + PDF",
+  "badge": "Executive Asset",
+  "specTag": "ATS Compliant • Clean Typography",
   "sku": "SVC-CAR-04",
   "themeClass": "theme-alfheim"
 }
