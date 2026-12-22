@@ -38,3 +38,9 @@ Newest first, short bullets — the TL;DR of what changed in this repo.
 
 - 2026-11-28: Pages components and catalog sync merged (PR #11)
 - 2026-11-15/16: React prototype in src/ last worked on (v3.1.0 era) — now archived, see above
+
+## Storefront spec (2026-12-22)
+- Proof/Samples evidence cards, SAM.gov trust strip, engagement process.
+- Featured six default, problem buttons, See all 37, triage intake.
+- Card details trim, GA4 events, duplicate-copy bug fixes.
+- Synced both APK asset mirrors.

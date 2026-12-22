@@ -1394,3 +1394,16 @@
 .welcome-trust ul{margin:0;padding-left:20px;line-height:1.55}
 .welcome-trust a{color:var(--text-gold,#E8CE7A);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .welcome-trust a:hover,.welcome-trust a:focus-visible{color:#fff;text-decoration-thickness:2px}
+/* Storefront spec */
+.evidence-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem auto;max-width:72rem;padding:0 1rem}
+.evidence-card{display:block;border:2px dashed currentColor;border-radius:1rem;padding:1rem;text-decoration:none}
+.evidence-card:focus-visible,.problem-btn:focus-visible,.card-cta:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.evidence-thumb{display:block;font-size:2rem}.evidence-label{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+.trust-strip{text-align:center;font-weight:700;margin:1rem}
+.engagement-process{max-width:72rem;margin:1.5rem auto;padding:0 1rem}.engagement-process ol{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.catalog-header{max-width:72rem;margin:1.5rem auto;padding:0 1rem}
+.problem-row,.catalog-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.problem-btn[aria-pressed="true"]{font-weight:800;text-decoration:underline}
+.storefront-card{border:1px solid currentColor;border-radius:1rem;padding:1rem}
+.card-price{font-size:1.5rem;font-weight:800}.card-details{margin:.75rem 0}
+@media (max-width:640px){.evidence-row,.engagement-process ol{grid-template-columns:1fr}}
