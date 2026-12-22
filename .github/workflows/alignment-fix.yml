@@ -16,9 +16,9 @@ jobs:
         run: |
           set -e
           python3 - <<'PY'
-          import re,os,shutil,glob
+          import re,os,shutil
           s=open('privacy-policy.html').read()
-          s=re.sub(r'<strong>Effective: December 21, 2026</strong> November 27, 2026 &bull; <strong>Last Updated: December 16, 2026</strong>','<strong>Effective / last updated: December 21, 2026</strong>',s)
+          s=re.sub(r'<strong>Effective: December 21, 2026</strong> November 27, 2026 .*? <strong>Last Updated: December 16, 2026</strong>','<strong>Effective / last updated: December 21, 2026</strong>',s)
           open('privacy-policy.html','w').write(s); print('privacy date fixed')
           for d in ['android/app/src/main/assets','app/src/main/assets']:
               if os.path.isdir(d): shutil.copyfile('privacy-policy.html',os.path.join(d,'privacy-policy.html'))
