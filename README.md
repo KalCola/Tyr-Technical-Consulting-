@@ -51,7 +51,7 @@ Pages Verify runs `node scripts/prevention.mjs` and `node scripts/smoke.mjs` on 
 
 - Static check: every bare function called in `js/*.js` (root + both APK mirrors) and inline scripts in `index.html` must be defined in a loaded script/page or guarded with `typeof`; failures report `file:line`. Only explicit browser/JS globals are allowlisted.
 - Syntax: `node --check` on every JS file, root + mirrors.
-- Cache consistency: every js/css `?v=` must equal the current release in `sw.js` (`tyr-protocol-v<release>`); mixed/stale versions fail CI. Bump all of them together.
+- Cache consistency: every js/css `?v=` must equal the current release in `sw.js` (`CACHE_NAME -v<release>`); mixed/stale versions fail CI. Bump all of them together.
 - Intake stub: submit success/failure/throwing-analytics with a stubbed fetch (no real email) — fetch once, `_replyto` present, `generate_lead` on success, order preserved locally on failure, button re-enabled.
 - Headless smoke: homepage featured six with no `undefined`, problem filter subset, See all 37, intake success/failure with FormSubmit intercepted locally.
 
