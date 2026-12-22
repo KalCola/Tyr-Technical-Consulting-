@@ -22,7 +22,7 @@ Technical consulting, systems engineering, SRE, and bare-metal IT solutions.
 
 ### Full Description (Character Count: ~2,400 / 4,000 max)
 ```markdown
-TYR Protocol is the executive client portal and service storefront for TYR Technical Consulting, operated by Caleb Holcomb (NAICS 541512 / 541611). Built for small businesses, independent trade contractors, and commercial organizations seeking high-reliability systems engineering, zero-trust cybersecurity, and bare-metal IT operations.
+TYR Protocol is the executive client portal and service storefront for TYR Technical Consulting, operated by Caleb Holcomb (NAICS 541511 (primary) · 541512 · 541519 · 811210). Built for small businesses, independent trade contractors, and commercial organizations seeking high-reliability systems engineering, zero-trust cybersecurity, and bare-metal IT operations.
 
 KEY CAPABILITIES & SERVICES:
 
@@ -48,8 +48,8 @@ Strict adherence to SOC 2 zero-trust principles. Client banking statements and o
 Schedule 1-on-1 discovery calls with Caleb Holcomb for architecture reviews, incident response, and custom bare-metal deployments across Northwest Alabama and nationwide.
 
 Caleb TR Holcomb d/b/a TYR
-Computer Systems Design (NAICS 541512)
-Administrative & Management Consulting (NAICS 541611)
+Computer Systems Design (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210)
+Administrative & Management Consulting (NAICS 541512)
 https://tyrprotocol.pro • tyr@tyrprotocol.pro
 ```
 

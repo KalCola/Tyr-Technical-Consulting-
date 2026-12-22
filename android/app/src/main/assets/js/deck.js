@@ -770,7 +770,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-tyr',
           accent: '#dc2626',
           btnCls: 'active-tyr',
-          attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
+          attrs: [['NAICS', '541512 • 541512'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
           heading: 'ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR',
           body: 'Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation.'
         },
@@ -894,7 +894,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           <!-- BUSINESS FACE -->
           <article class="omni-embed-face back-face ${bData.glow}">
             <div class="omni-embed-top">
-              <span style="color:#fbbf24;">🏢 BUSINESS &bull; NAICS 541512 &amp; 541611 &bull; ZERO-CUSTODY</span>
+              <span style="color:#fbbf24;">🏢 BUSINESS &bull; SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 &amp; 541512 &bull; ZERO-CUSTODY</span>
               <div class="mode-switcher">
                 <button type="button" class="mode-switch-pill" onclick="window.setStorefrontMode('personal')">👤 Personal</button>
                 <button type="button" class="mode-switch-pill active-business" onclick="window.setStorefrontMode('business')">🏢 Business</button>
@@ -908,7 +908,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
                   <div>
                     <h3 style="margin:0;font-size:17px;color:#fff;">TYR TECHNICAL CONSULTING</h3>
                     <div style="font-size:12px;font-weight:700;color:#34d399;">CALEB TR HOLCOMB d/b/a TYR • Verified Practice</div>
-                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">EIN: 42-XXX-X843 (CP 575 G) • NAICS 541512 &amp; 541611</div>
+                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">EIN: 42-XXX-X843 (CP 575 G) • SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 &amp; 541512</div>
                   </div>
                 </div>
                 ${attrHtml(bData.attrs, bData.accent)}

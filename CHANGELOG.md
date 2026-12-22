@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-21
+- NAICS aligned to SAM.gov record: 541511 (primary), 541512, 541519, 811210; PSC DA01, DJ01, DF01, DE10, DG10. Removed 541611 from site display (not registered; listed only as proposed in README assessment). Capability statement 811212 flagged as not registered, not added. SAM.gov not edited; add/remove recommendations in README await Caleb approval and renewal-lock check.
 
 - Microsoft Clarity is consent-gated: it loads only after Accept in the consent banner; Decline keeps Clarity off. Google Analytics anonymous measurement and consent choices are described in the Privacy Policy.
 - Added the legal disclaimer / legal reference notice and kept its full text on the Privacy Policy, Terms, and proof-of-work pages rather than as a long homepage footer wall; homepage and secondary-page footers now carry short links and a brief notice.

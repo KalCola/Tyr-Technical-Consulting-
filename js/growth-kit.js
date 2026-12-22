@@ -26,7 +26,7 @@
     'URL;TYPE=WORK:https://tyrprotocol.pro',
     'URL;TYPE=GitHub:https://github.com/kalcola/tyrs-technical-consultation-',
     'ADR;TYPE=WORK:;;;Northwest Alabama;AL;;United States',
-    'NOTE:NAICS 541512 & 541611. 100% Remote & Northwest Alabama. 24-hour inquiry intake only (not 24-hour response or on-call) SMS/Email; Voice By Appointment Only. Zero-Custody 0-Day Data Purge.',
+    'NOTE:SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512. 100% Remote & Northwest Alabama. 24-hour inquiry intake only (not 24-hour response or on-call) SMS/Email; Voice By Appointment Only. Zero-Custody 0-Day Data Purge.',
     'END:VCARD'
   ].join('\r\n');
 
@@ -362,13 +362,13 @@
     const refSnippet = includeRef ? `Use referral code ${getOwnReferralCode()} for a 10% Welcome Credit.` : '';
 
     if (channel === 'NEXTDOOR') {
-      return `Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or bloated vendor bills, I run TYR Technical Consulting (NAICS 541512 & 541611).\n\nFeatured offer: ${title} (${price}) — zero recurring platform hostage fees and 100% master code ownership.\n${refSnippet}\n\nInspect full transparent pricing & run a free 60s audit here: ${link} or text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call); voice by appt).`;
+      return `Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or bloated vendor bills, I run TYR Technical Consulting (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512).\n\nFeatured offer: ${title} (${price}) — zero recurring platform hostage fees and 100% master code ownership.\n${refSnippet}\n\nInspect full transparent pricing & run a free 60s audit here: ${link} or text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call); voice by appt).`;
     }
     if (channel === 'FACEBOOK') {
       return `[Northwest Alabama & Remote] Hardened Technical & Admin Deliverables — Zero Monthly Hostage Fees\n\n⚡ ${title} — ${price}\n✓ 100% client ownership of code & master files\n✓ Zero-Custody guarantee (0-day raw statement purge)\n✓ Optional 50% deposit / milestone split via Stripe\n${refSnippet ? '✓ ' + refSnippet + '\n' : ''}\nTap to view specs, instant quote cart, or 60s self-audit: ${link}\n💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt)`;
     }
     if (channel === 'EMAIL') {
-      return `Subject: TYR Technical Consulting — ${title} (${price})\n\nHello,\n\nSharing a direct brief for ${title} (${price}, NAICS 541512 / 541611). Every deliverable ships with 100% client master ownership, SHA-384 integrity receipts, and zero mandatory recurring platform fees.\n\n${refSnippet ? refSnippet + '\n\n' : ''}Review scope & schedule directly: ${link}\nAsync SMS/Text: (659) 666-9099 (Voice By Appt) | tyr@tyrprotocol.pro`;
+      return `Subject: TYR Technical Consulting — ${title} (${price})\n\nHello,\n\nSharing a direct brief for ${title} (${price}, NAICS 541511 (primary) · 541512 · 541519 · 811210). Every deliverable ships with 100% client master ownership, SHA-384 integrity receipts, and zero mandatory recurring platform fees.\n\n${refSnippet ? refSnippet + '\n\n' : ''}Review scope & schedule directly: ${link}\nAsync SMS/Text: (659) 666-9099 (Voice By Appt) | tyr@tyrprotocol.pro`;
     }
     // SMS default
     return `TYR Technical Consulting (NW Alabama & Remote): ${title} is ${price} with $0/mo hosting lock-in. ${refSnippet} View specs & self-audit: ${link} or text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call)).`;
@@ -490,7 +490,7 @@
       id: 'gbp_cats',
       title: 'Set Primary Category: Computer Support & Services / IT Consultant',
       cost: '$0',
-      detail: 'Add secondary categories "Web Designer" & "Business Management Consultant" (NAICS 541512 & 541611) + paste all 31 SKUs into Products.'
+      detail: 'Add secondary categories "Web Designer" & "Business Management Consultant" (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512) + paste all 31 SKUs into Products.'
     },
     {
       id: 'apple_connect',
@@ -567,7 +567,7 @@
       <div class="brand">ᛏ TYR TECHNICAL CONSULTING</div>
       <div class="sub">CALEB TR HOLCOMB d/b/a TYR • Northwest Alabama &amp; Nationwide Remote</div>
     </div>
-    <div style="font-family:monospace;font-size:11px;font-weight:800;">NAICS 541512 / 541611</div>
+    <div style="font-family:monospace;font-size:11px;font-weight:800;">NAICS 541511 (primary) · 541512 · 541519 · 811210</div>
   </div>
   <div class="grid">
     <div>
