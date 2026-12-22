@@ -12,20 +12,87 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: legal-pages-cleanup
-      - name: Fix privacy date
+      - name: Align NAICS to SAM record
         run: |
           set -e
           python3 - <<'PY'
           import re,os,shutil
-          s=open('privacy-policy.html').read()
-          s=re.sub(r'<strong>Effective: December 21, 2026</strong> November 27, 2026 .*? <strong>Last Updated: December 16, 2026</strong>','<strong>Effective / last updated: December 21, 2026</strong>',s)
-          open('privacy-policy.html','w').write(s); print('privacy date fixed')
+          REG='541511 (primary) \u00b7 541512 \u00b7 541519 \u00b7 811210'
+          PSC='PSC DA01 \u00b7 DJ01 \u00b7 DF01 \u00b7 DE10 \u00b7 DG10'
+          skip={'README.md','CHANGELOG.md'}
+          exts=('.html','.txt','.json','.js','.xml','.md')
+          for root,dirs,files in os.walk('.'):
+            if '/.git' in root or root.startswith('./.github'): continue
+            dirs[:]=[d for d in dirs if d not in ('.git',)]
+            for fn in files:
+              p=os.path.join(root,fn)
+              if fn in skip or not fn.endswith(exts): continue
+              try: s=open(p,encoding='utf-8').read()
+              except: continue
+              o=s
+              s=re.sub(r'"naics"\s*:\s*\[[^\]]*\]', '"naics": ["541511", "541512", "541519", "811210"]', s)
+              s=re.sub(r'"naics"\s*:\s*"541512"', '"naics": "541511"', s)
+              s=re.sub(r'541512\s*(?:\u00b7|/|&middot;|,)\s*541611', REG, s)
+              s=s.replace('NAICS 541512','SAM.gov NAICS '+REG)
+              s=s.replace('541611 Administrative Management and General Management Consulting Services','')
+              s=s.replace('541611 Administrative Management and General Management Consulting','')
+              s=re.sub(r'\s*(?:\u00b7|/|&middot;|,)\s*541611\b','',s)
+              s=s.replace('541611','541512')
+              if p in ('./index.html','./llms.txt') and 'PSC DA01' not in s:
+                s=s.replace(REG, REG+' \u00b7 '+PSC,1)
+              if s!=o:
+                open(p,'w',encoding='utf-8').write(s); print('updated',p)
+          # README assessment: registered vs proposed, flag 811212
+          if os.path.exists('README.md'):
+            s=open('README.md',encoding='utf-8').read()
+            s=re.sub(r'541512\s*(?:\u00b7|/|,)\s*541611',REG,s)
+            s=s.replace('NAICS: 541512','NAICS: '+REG)
+            if 'NAICS alignment vs SAM.gov' not in s:
+              s+=open('/tmp/readme_naics.md').read() if os.path.exists('/tmp/readme_naics.md') else ''
+            open('README.md','w',encoding='utf-8').write(s)
+          if os.path.exists('CHANGELOG.md'):
+            s=open('CHANGELOG.md',encoding='utf-8').read()
+            note='- NAICS aligned to SAM.gov record: 541511 (primary), 541512, 541519, 811210; PSC DA01, DJ01, DF01, DE10, DG10. Removed 541611 from site display (not registered; listed only as proposed in README assessment). Capability statement 811212 flagged as not registered, not added. SAM.gov not edited; add/remove recommendations in README await Caleb approval and renewal-lock check.\n'
+            if 'NAICS aligned to SAM.gov' not in s:
+              s=s.replace('## 2026-12-21\n','## 2026-12-21\n'+note,1) if '## 2026-12-21' in s else s+'\n## 2026-12-21\n'+note
+            open('CHANGELOG.md','w',encoding='utf-8').write(s)
+          # sync mirrors from root html/txt/json
           for d in ['android/app/src/main/assets','app/src/main/assets']:
-              if os.path.isdir(d): shutil.copyfile('privacy-policy.html',os.path.join(d,'privacy-policy.html'))
+            if os.path.isdir(d):
+              for fn in os.listdir('.'):
+                if fn.endswith(('.html','.txt')) and os.path.isfile(fn):
+                  shutil.copyfile(fn,os.path.join(d,fn))
+              for sub in ['data','js','css']:
+                if os.path.isdir(sub) and os.path.isdir(os.path.join(d,sub)):
+                  for fn in os.listdir(sub):
+                    src=os.path.join(sub,fn)
+                    if os.path.isfile(src): shutil.copyfile(src,os.path.join(d,sub,fn))
           PY
+          cat > /tmp/readme_naics.md <<'MD'
+
+          ## NAICS alignment vs SAM.gov (2026-12-21)
+
+          Site display shows only SAM.gov-registered codes. Proposed codes below are **not registered** and must not be presented as registered. SAM.gov was not edited; any add/remove needs Caleb approval and a renewal-lock check first.
+
+          Registered (keep all): 541511 Custom Computer Programming Services (primary - custom programming, websites, apps); 541512 Computer Systems Design Services (systems design, security, networks); 541519 Other Computer Related Services (other computer support/installation/recovery); 811210 Electronic and Precision Equipment Repair and Maintenance (electronics/precision diagnostics and repair). PSC: DA01, DJ01, DF01, DE10, DG10.
+
+          Removed from site display: 541611 Administrative Management and General Management Consulting Services - shown on site but not in SAM record.
+
+          Flagged separately: capability statement lists 811212 Computer and Office Machine Repair and Maintenance - not registered, not added to site; correct the capability statement or register it before presenting it.
+
+          Proposed assessment (2022 NAICS titles): Add 541690 Other Scientific and Technical Consulting Services (diagnostics/technical consulting beyond computer-specific work, e.g. telecom plant audit) - priority. Add 541611 Administrative Management and General Management Consulting Services only if pursuing billing/admin/general management consulting for government - already marketed, so either register it or keep it off the site. Consider 541430 Graphic Design Services (web/graphic design in static-site/branding work). Consider 611420 Computer Training only if training is an actual offer. Lower priority 541618 Other Management Consulting Services (overlaps 541611). Skip for now 541513 Computer Facilities Management Services (managed facilities/outsourced IT operations; conflicts with no-lock-in positioning unless managed services are offered) and 541990 All Other Professional, Scientific, and Technical Services (catch-all, vague). Remove: none of the registered four. Apps assessment: Career Conversion and TYR Investment Android apps, subscriptions, and teaching. Add 513210 Software Publishers (2022 title; own apps/subscriptions are software products, not only custom work for a client) - priority alongside 541690. Keep 541511 Custom Computer Programming Services as primary (app and custom development), keep 541512 Computer Systems Design Services and 541519 Other Computer Related Services. Consider 518210 Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services (2022 title) only if TYR provides hosting/data processing/cloud infrastructure to others; merely using cloud services or app backends is not enough. Consider 611420 Computer Training for teaching in apps/courses if training is an actual offer. TYR Investment is education only - no financial advice and no account linking - so no finance NAICS is proposed on that basis. Recommendation only; SAM.gov not edited.
+          MD
+          python3 - <<'PY'
+          import os
+          s=open('README.md',encoding='utf-8').read()
+          if 'NAICS alignment vs SAM.gov' not in s:
+            open('README.md','a',encoding='utf-8').write(open('/tmp/readme_naics.md').read())
+          PY
+          node scripts/build-html.js || true
+          grep -RIn '541611' --include='*.html' --include='*.txt' --include='*.json' . | grep -v README | grep -v CHANGELOG || echo 'no 541611 in site files'
           git config user.name 'KalCola'
           git config user.email 'colacal43@gmail.com'
           git add -A
           git diff --cached --stat
-          git commit -m 'Fix privacy policy effective date' || echo 'nothing to commit'
+          git commit -m 'Align NAICS display to SAM.gov record' || echo 'nothing to commit'
           git push origin HEAD:legal-pages-cleanup
