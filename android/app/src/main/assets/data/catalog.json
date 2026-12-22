@@ -11,8 +11,10 @@
       "811210"
     ],
     "naicsDescriptions": [
+      "541511 — Custom Computer Programming Services",
       "541512 — Computer Systems Design Services",
-      "541512 — Administrative & General Management Consulting"
+      "541519 — Other Computer Related Services",
+      "811210 — Electronic and Precision Equipment Repair and Maintenance"
     ],
     "einDisplay": "EIN: 42-XXX-X843 (CP 575 G — Full W-9 Issued Upon Executed Engagement)",
     "geography": "100% Remote Digital Delivery & Northwest Alabama (Lamar County, AL | Marion County, AL | United States)",
@@ -1173,11 +1175,5 @@
         }
       ]
     }
-  ],
-  "naicsDescriptions": {
-    "541511": "Custom Computer Programming Services",
-    "541512": "Computer Systems Design Services",
-    "541519": "Other Computer Related Services",
-    "811210": "Electronic and Precision Equipment Repair and Maintenance"
-  }
+  ]
 }

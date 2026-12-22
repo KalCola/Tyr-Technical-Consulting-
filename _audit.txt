@@ -1,59 +1,15 @@
 CI_FAIL_PROOF exit=1
 _scratch.html:1 banned phrase: Zero raw intake data stored
-index.html:405 banned phrase: encrypted channel
 js/deck.js:2795 esc ASI return-newline renders undefined
-privacy-policy.html:35 banned phrase: encrypted channel
-android/app/src/main/assets/data/catalog.json:22 banned phrase: 541611
-android/app/src/main/assets/examples.html:38 banned phrase: lands in inboxes
-android/app/src/main/assets/index.html:259 banned phrase: lands in inboxes
-android/app/src/main/assets/index.html:259 banned phrase: across the United States across
-android/app/src/main/assets/index.html:404 banned phrase: Zero raw intake data stored
-android/app/src/main/assets/index.html:404 banned phrase: encrypted channel
-android/app/src/main/assets/index.html:420 banned phrase: 541611
-android/app/src/main/assets/js/deck.js:773 banned phrase: 541611
-android/app/src/main/assets/js/deck.js:2794 esc ASI return-newline renders undefined
-app/src/main/assets/3d_card.html:789 duplicate 541512
-app/src/main/assets/3d_card.html:907 duplicate 541512
-app/src/main/assets/data/catalog.json:22 banned phrase: 541611
-app/src/main/assets/examples.html:38 banned phrase: lands in inboxes
-app/src/main/assets/index.html:259 banned phrase: lands in inboxes
-app/src/main/assets/index.html:259 banned phrase: across the United States across
-app/src/main/assets/index.html:404 banned phrase: Zero raw intake data stored
-app/src/main/assets/index.html:404 banned phrase: encrypted channel
-app/src/main/assets/index.html:420 banned phrase: 541611
-app/src/main/assets/js/deck.js:773 banned phrase: 541611
-app/src/main/assets/js/deck.js:2794 esc ASI return-newline renders undefined
-data/catalog.json invalid price WEB-CARD-03 Inquire
-data/catalog.json:1 naicsDescriptions 541512,541512
+android/app/src/main/assets/js/deck.js:2795 esc ASI return-newline renders undefined
+app/src/main/assets/js/deck.js:2795 esc ASI return-newline renders undefined
 index.html:1 missing 37 services vs 23 storefront views explanation
 
 CI_CLEAN exit=1
-index.html:405 banned phrase: encrypted channel
 js/deck.js:2795 esc ASI return-newline renders undefined
-privacy-policy.html:35 banned phrase: encrypted channel
-android/app/src/main/assets/data/catalog.json:22 banned phrase: 541611
-android/app/src/main/assets/examples.html:38 banned phrase: lands in inboxes
-android/app/src/main/assets/index.html:259 banned phrase: lands in inboxes
-android/app/src/main/assets/index.html:259 banned phrase: across the United States across
-android/app/src/main/assets/index.html:404 banned phrase: Zero raw intake data stored
-android/app/src/main/assets/index.html:404 banned phrase: encrypted channel
-android/app/src/main/assets/index.html:420 banned phrase: 541611
-android/app/src/main/assets/js/deck.js:773 banned phrase: 541611
-android/app/src/main/assets/js/deck.js:2794 esc ASI return-newline renders undefined
-app/src/main/assets/3d_card.html:789 duplicate 541512
-app/src/main/assets/3d_card.html:907 duplicate 541512
-app/src/main/assets/data/catalog.json:22 banned phrase: 541611
-app/src/main/assets/examples.html:38 banned phrase: lands in inboxes
-app/src/main/assets/index.html:259 banned phrase: lands in inboxes
-app/src/main/assets/index.html:259 banned phrase: across the United States across
-app/src/main/assets/index.html:404 banned phrase: Zero raw intake data stored
-app/src/main/assets/index.html:404 banned phrase: encrypted channel
-app/src/main/assets/index.html:420 banned phrase: 541611
-app/src/main/assets/js/deck.js:773 banned phrase: 541611
-app/src/main/assets/js/deck.js:2794 esc ASI return-newline renders undefined
-data/catalog.json invalid price WEB-CARD-03 Inquire
-data/catalog.json:1 naicsDescriptions 541512,541512
+android/app/src/main/assets/js/deck.js:2795 esc ASI return-newline renders undefined
+app/src/main/assets/js/deck.js:2795 esc ASI return-newline renders undefined
 index.html:1 missing 37 services vs 23 storefront views explanation
 
-MIRROR_DIFF ['3d_card.html']
-CHANGED ['css/deck.css', 'css/base.css', 'examples.html', 'scripts/storefront-integrity.mjs', 'README.md', 'CHANGELOG.md']
+MIRROR_DIFF []
+CHANGED ['index.html', 'privacy-policy.html', 'data/catalog.json', 'js/deck.js', 'index.html', 'examples.html', 'scripts/storefront-integrity.mjs', 'removed app/src/main/assets/3d_card.html']

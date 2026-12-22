@@ -2806,7 +2806,7 @@ return '<article class="storefront-card" data-sku="' + esc(s.sku) + '">'
 + '<p class="card-sku">' + esc(s.sku) + '</p>'
 + '<h3>' + esc(s.title) + '</h3>'
 + '<p class="card-price">' + esc(s.price) + '</p>'
-+ '<p class="card-turnaround">' + esc(s.turnaround) + '</p>'
++ '<p class="card-turnaround">' + esc(turnaroundLabel(s.turnaround)) + '</p>'
 + '<p class="card-outcome">' + esc(s.outcomeSummary) + '</p>'
 + '<details class="card-details"><summary>Scope &amp; deliverables</summary>'
 + '<p>' + esc(s.spec) + '</p>' + listHtml(s.bullets)
@@ -2835,7 +2835,7 @@ document.querySelectorAll('.problem-btn').forEach(
 function (b) { b.setAttribute('aria-pressed',
 String(mode === 'problem' && b.dataset.problem === problem)); });
 }
-function openIntake(tag, sku) {
+function openIntake(tag, sku) { try { track('intake_start', {sku: sku || '', tag: tag || ''}); } catch (e) {}
 try { sessionStorage.setItem('tyr_intake_prefill',
 JSON.stringify({tag: tag || '', sku: sku || ''})); } catch (e) {}
 var svc = document.getElementById('modal-intake-service');
@@ -2845,7 +2845,7 @@ if (desc && tag && desc.value.indexOf(tag) < 0)
 desc.value = '[' + tag + '] ' + desc.value;
 var btn = document.getElementById('header-intake-btn');
 if (btn) btn.click(); }
-function bind() {
+function bind() { var sq=document.getElementById('sticky-quote-btn'); if (sq) sq.addEventListener('click', function(){ openIntake('', ''); });
 document.querySelectorAll('[data-ga]').forEach(function (a) {
 a.addEventListener('click', function () {
 if (a.dataset.gaFired) return; a.dataset.gaFired = '1';

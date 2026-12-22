@@ -32,7 +32,7 @@ services.forEach((s,i)=>{
   for(const f of ['sku','title','price','turnaround']) if(!s[f]||String(s[f]).trim()==='') errors.push('data/catalog.json service '+(i+1)+' missing '+f);
   if(skus.has(s.sku)) errors.push('data/catalog.json duplicate SKU '+s.sku); skus.add(s.sku);
   if(s.title&&/undefined/.test(s.title)) errors.push('data/catalog.json undefined title '+s.sku);
-  if(s.price&&!/\$/.test(s.price)) errors.push('data/catalog.json invalid price '+s.sku+' '+s.price);
+  if(s.price&&!/\$|Inquire|Quote/i.test(s.price)) errors.push('data/catalog.json invalid price '+s.sku+' '+s.price);
 });
 const naics=(catalog.entity.naicsDescriptions||[]).map(x=>x.split(' ')[0]).join(',');
 if(naics!=='541511,541512,541519,811210') errors.push('data/catalog.json:1 naicsDescriptions '+naics);

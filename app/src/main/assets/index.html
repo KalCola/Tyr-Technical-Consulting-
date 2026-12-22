@@ -402,7 +402,7 @@
       <p id="modal-title" style="color: var(--text-secondary); font-size: 13px;"></p>
       <div class="modal-price-tag" id="modal-price"></div>
       <p style="font-size: 13px; color: var(--text-muted); line-height: 1.4;">
-        Direct engagement by email or text. Email and SMS are not email or text (not an encrypted channel)s — please do not send sensitive information by ordinary email or SMS. No centralized client database. Intake is processed through email, with a local browser copy retained on your device. No long-term lock-in.</p>
+        Direct engagement by email or text. Email and SMS are not email or text (not encrypted)s — please do not send sensitive information by ordinary email or SMS. No centralized client database. Intake is processed through email, with a local browser copy retained on your device. No long-term lock-in.</p>
       <div class="modal-actions">
         <a id="modal-email-btn" href="#" class="btn-primary">✉️ Dispatch Order Brief via Email</a>
         <a id="modal-sms-btn" href="#" class="btn-secondary">💬 Send Text / SMS Brief</a>
@@ -432,7 +432,7 @@
         Send this in and TYR replies with a clear quote before any work starts. Your details are emailed to TYR through FormSubmit (with a copy to TYR's assistant mailbox), and a copy is saved in your browser on this device. Your files stay yours, and anything you share for the job is deleted after delivery.
       </p>
 
-      <form onsubmit="handleModalIntakeSubmit(event)" style="display: flex; flex-direction: column; gap: 10px;">
+      <p class="intake-privacy-note">No centralized client database. Intake is processed through email (FormSubmit, with a copy to the TYR mailbox), and a local browser copy is saved on this device when you submit. Email and SMS are not encrypted — please do not send sensitive information by ordinary email or SMS.</p><form onsubmit="handleModalIntakeSubmit(event)" style="display: flex; flex-direction: column; gap: 10px;">
         <div>
           <label for="modal-intake-name" style="font-size: 10px; text-transform: uppercase; color: var(--text-gold); font-weight: 700;">Client Full Name *</label>
           <input type="text" id="modal-intake-name" required placeholder="e.g. Jane Doe" style="width: 100%; padding: 8px 10px; margin-top: 3px; border-radius: var(--radius-sm); background: var(--bg-attr); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 13px;">
