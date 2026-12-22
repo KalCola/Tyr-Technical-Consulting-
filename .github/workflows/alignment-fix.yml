@@ -13,9 +13,10 @@ jobs:
       - name: Apply alignment cleanup
         run: |
           set -e
+          sed -i 's/os.path.exists(f)/os.path.isfile(f)/' _fix.py
           python3 _fix.py
           python3 - <<'PY'
-          import os
+          import os,re,glob
           for f in ['sw.js','scripts/sync.js']:
               if os.path.exists(f):
                   s=open(f).read()
@@ -26,6 +27,16 @@ jobs:
           if 'href="privacy-policy.html">Privacy Policy' not in s and '</footer>' in s:
               s=s.replace('</footer>','<p><a href="privacy-policy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a></p></footer>',1)
               open('terms.html','w').write(s)
+          for f in glob.glob('data/**/*.json',recursive=True)+glob.glob('*.html')+glob.glob('js/*.js'):
+              if f in ('terms.html','privacy-policy.html'): continue
+              s=open(f,errors='ignore').read(); o=s
+              s=re.sub(r'24h SLA','SLA target during most-active hours (not on-call)',s,flags=re.I)
+              s=re.sub(r'24h turnaround','turnaround target during most-active hours (not guaranteed or on-call)',s,flags=re.I)
+              s=re.sub(r'24-hour turnaround','turnaround target during most-active hours (not guaranteed or on-call)',s,flags=re.I)
+              s=re.sub(r'"24 Hours"','"24-hour target (most-active hours; not on-call)"',s,flags=re.I)
+              s=re.sub(r'24-Hr Quick-Lock','Quick-Lock (most-active hours)',s,flags=re.I)
+              s=re.sub(r'24h Priority','Priority during most-active hours',s,flags=re.I)
+              if s!=o: open(f,'w').write(s); print('catalog aligned',f)
           print('post-fix ok')
           PY
           node scripts/build-html.js
