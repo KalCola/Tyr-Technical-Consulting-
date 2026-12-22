@@ -10,43 +10,51 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply alignment cleanup
+        with:
+          ref: alignment-cleanup
+      - name: Alignment fix-ups
         run: |
           set -e
-          sed -i 's/os.path.exists(f)/os.path.isfile(f)/' _fix.py
-          python3 _fix.py
           python3 - <<'PY'
-          import os,re,glob
-          for f in ['sw.js','scripts/sync.js']:
-              if os.path.exists(f):
-                  s=open(f).read()
-                  s=s.replace("'privacy-policy.html terms.html'", "'privacy-policy.html','terms.html'")
-                  s=s.replace('"privacy-policy.html terms.html"', '"privacy-policy.html","terms.html"')
-                  open(f,'w').write(s)
-          s=open('terms.html').read()
-          if 'href="privacy-policy.html">Privacy Policy' not in s and '</footer>' in s:
-              s=s.replace('</footer>','<p><a href="privacy-policy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a></p></footer>',1)
-              open('terms.html','w').write(s)
-          for f in glob.glob('data/**/*.json',recursive=True)+glob.glob('*.html')+glob.glob('js/*.js'):
-              if f in ('terms.html','privacy-policy.html'): continue
+          import re,glob,os,shutil
+          SERVICE="Service area &amp; hours: TYR Technical Consulting is a service-area business with no public storefront or walk-in address. Most work is 100% remote for clients across the United States. On-site work is by appointment only, when agreed in writing, within the Northwest Alabama service area. Most-active hours are Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time; these are not on-call or emergency hours. You may submit an inquiry online at any time (24-hour inquiry intake only); that does not mean TYR is monitoring, responding, or available 24 hours a day."
+          BROWSE='By using this website, submitting an intake form, or engaging TYR services, you agree to the <a href="privacy-policy.html">Privacy Policy</a>, the <a href="terms.html">Terms of Service / Service Agreement Disclosure</a>, and the legal disclaimers on this site. If you do not agree, do not use this website, submit an intake form, or engage TYR services. This use-based acceptance does not replace a signed agreement, invoice terms, or a factual declaration where one is required; if a signed agreement conflicts with these pages, the signed agreement controls for that engagement.'
+          DISCLAIM="Examples, audits, proofs, samples, scores, and savings or cost figures on this site are illustrative and based on the information available when they were prepared. They are not a guarantee of savings, security, compliance, search ranking, revenue, or any other outcome, and they are not legal, tax, accounting, engineering, or other licensed professional advice. Verify findings and get qualified advice before acting on them."
+          FOOT='<section class="legal-alignment" style="max-width:900px;margin:2rem auto;padding:0 1rem;font-size:.9rem;line-height:1.6"><p>'+SERVICE+'</p><p>'+BROWSE+'</p><p>'+DISCLAIM+'</p><p><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p></section>'
+          for f in sorted(glob.glob('*.html')):
               s=open(f,errors='ignore').read(); o=s
-              s=re.sub(r'24h SLA','SLA target during most-active hours (not on-call)',s,flags=re.I)
-              s=re.sub(r'24h turnaround','turnaround target during most-active hours (not guaranteed or on-call)',s,flags=re.I)
-              s=re.sub(r'24-hour turnaround','turnaround target during most-active hours (not guaranteed or on-call)',s,flags=re.I)
-              s=re.sub(r'"24 Hours"','"24-hour target (most-active hours; not on-call)"',s,flags=re.I)
-              s=re.sub(r'24-Hr Quick-Lock','Quick-Lock (most-active hours)',s,flags=re.I)
-              s=re.sub(r'24h Priority','Priority during most-active hours',s,flags=re.I)
-              if s!=o: open(f,'w').write(s); print('catalog aligned',f)
-          print('post-fix ok')
+              s=re.sub(r'ready in 24 to 72 hours','targeted for 24 to 72 hours during most-active hours (not guaranteed or on-call)',s,flags=re.I)
+              s=re.sub(r'24-72 hours','24-72 hour target during most-active hours (not guaranteed or on-call)',s,flags=re.I)
+              if 'legal-alignment' not in s:
+                  s=s.replace('</main>',FOOT+'</main>',1) if '</main>' in s else s.replace('</body>',FOOT+'</body>',1)
+              if s!=o: open(f,'w').write(s); print('fixed',f)
+          s=open('privacy-policy.html').read()
+          s=re.sub(r'Effective: December 21, 2026 November 27, 2026[^<]*','Effective / last updated: December 21, 2026',s)
+          open('privacy-policy.html','w').write(s)
+          legal=''
+          m=re.search(r'<section class="legal-reference-notice".*?</section>',s,re.S|re.I)
+          if m: legal=m.group(0); print('legal section',len(legal))
+          t=open('terms.html').read()
+          t=t.replace('https://tyrprotocol.pro/privacy-policy','https://tyrprotocol.pro/terms')
+          if legal and 'legal-reference-notice' not in t:
+              t=t.replace('</main>',legal+'</main>',1)
+          open('terms.html','w').write(t)
+          s=open('sitemap.xml').read().replace('https://tyrprotocol.pro/terms.html','https://tyrprotocol.pro/terms')
+          open('sitemap.xml','w').write(s)
+          if os.path.exists('llms.txt'):
+              s=open('llms.txt').read()
+              if not s.startswith('#'): s='# TYR Technical Consulting\n\n'+s
+              open('llms.txt','w').write(s)
+          for d in ['android/app/src/main/assets','app/src/main/assets']:
+              if os.path.isdir(d):
+                  for n in sorted(set(os.path.basename(x) for x in glob.glob(d+'/*.html'))|{'terms.html','privacy-policy.html','index.html','examples.html'}):
+                      if os.path.exists(n): shutil.copyfile(n,os.path.join(d,n)); print('mirror',d,n)
+          print('fixups done')
           PY
           node scripts/build-html.js
-          python3 _fix.py --mirrors
-          rm -f _fix.py out.txt fix.py
-          git checkout -- .github/workflows/jekyll-gh-pages.yml .github/workflows/pages-verify.yml || true
           git config user.name 'KalCola'
           git config user.email 'colacal43@gmail.com'
-          git checkout -B alignment-cleanup
           git add -A
           git diff --cached --stat
-          git commit -m 'Align service area, hours, privacy, terms, and disclaimers'
-          git push -f origin alignment-cleanup
+          git commit -m 'Fix secondary-page alignment, terms canonical and legal notice' || echo 'nothing to commit'
+          git push origin alignment-cleanup
