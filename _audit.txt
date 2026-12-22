@@ -1,8 +1,0 @@
-CHECKS {'index.html': {'intake_start': False, 'sticky-quote-btn': True, 'sample-preview-thumb': False, 'No centralized client database': True, 'Clean-loop baseline': False, '37 services are the individual': True, 'local browser copy is saved': True, 'turnaroundLabel': False}, 'js/deck.js': {'intake_start': True, 'sticky-quote-btn': True, 'sample-preview-thumb': False, 'No centralized client database': False, 'Clean-loop baseline': False, '37 services are the individual': False, 'local browser copy is saved': False, 'turnaroundLabel': True}, 'examples.html': {'intake_start': False, 'sticky-quote-btn': False, 'sample-preview-thumb': True, 'No centralized client database': False, 'Clean-loop baseline': False, '37 services are the individual': False, 'local browser copy is saved': False, 'turnaroundLabel': False}, 'privacy-policy.html': {'intake_start': False, 'sticky-quote-btn': False, 'sample-preview-thumb': False, 'No centralized client database': True, 'Clean-loop baseline': False, '37 services are the individual': False, 'local browser copy is saved': False, 'turnaroundLabel': False}, 'proof-of-work.html': {'intake_start': False, 'sticky-quote-btn': False, 'sample-preview-thumb': False, 'No centralized client database': False, 'Clean-loop baseline': True, '37 services are the individual': False, 'local browser copy is saved': False, 'turnaroundLabel': False}}
-CI_FAIL_PROOF exit=1
-_scratch.html:1 banned phrase: Zero raw intake data stored
-
-CI_CLEAN exit=0
-storefront-integrity: OK (37 services, 246 customer files checked)
-
-MIRROR_DIFF []
