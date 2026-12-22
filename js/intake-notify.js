@@ -66,7 +66,7 @@ function submit(prefix) {
       phone: d.phone, serviceSku: d.service, timeline: d.timeline,
       description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
-    try { if (window.closeClientIntakeModal) window.closeClientIntakeModal(); } catch (e) {} trackSafe('intake_dispatch_click', {
+    try { if (window.closeClientIntakeModal) window.closeClientIntakeModal(); } catch (e) {} trackSafe('intake_attempt', {
     
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'formsubmit_ajax'
