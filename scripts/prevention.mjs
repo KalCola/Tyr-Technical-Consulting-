@@ -44,16 +44,16 @@ for (const root of roots) {
 }
 console.log('cache release ' + release);
 // 1) Static bare-function check.
-const ALLOW = new Set(('fetch setTimeout clearTimeout setInterval clearInterval encodeURIComponent decodeURIComponent encodeURI decodeURI parseInt parseFloat isNaN isFinite Number String Boolean Array Object JSON Math Date RegExp Error TypeError Promise Symbol Map Set WeakMap WeakSet URL URLSearchParams FormData Blob File FileReader Image Audio alert confirm prompt requestAnimationFrame cancelAnimationFrame getComputedStyle matchMedia scrollTo scrollBy open close print btoa atob queueMicrotask Event CustomEvent HTMLElement Node MutationObserver IntersectionObserver ResizeObserver AbortController TextEncoder TextDecoder Uint8Array ArrayBuffer DataView Reflect Proxy BigInt Intl console').split(' '));
+const ALLOW = new Set(('fetch setTimeout clearTimeout setInterval clearInterval encodeURIComponent decodeURIComponent encodeURI decodeURI parseInt parseFloat isNaN isFinite Number String Boolean Array Object JSON Math Date RegExp Error TypeError Promise Symbol Map Set WeakMap WeakSet URL URLSearchParams FormData Blob File FileReader Image Audio alert confirm prompt requestAnimationFrame cancelAnimationFrame getComputedStyle matchMedia scrollTo scrollBy open close print btoa atob queueMicrotask Event CustomEvent HTMLElement Node MutationObserver IntersectionObserver ResizeObserver AbortController TextEncoder TextDecoder Uint8Array ArrayBuffer DataView Reflect Proxy BigInt Intl console Int8Array Uint16Array Uint32Array Float32Array Float64Array Uint8ClampedArray Text rotateX rotateY rgba rgb hsl hsla translate translateX translateY scale calc').split(' '));
 const KEYWORDS = new Set('if for while switch catch return typeof new delete void in of instanceof function var let const class extends else do case throw yield await async static get set'.split(' '));
 function strip(src) {
-  let out = '', i = 0, state = '';
+  let out = '', i = 0, state = ''; const stack = []; const BT = String.fromCharCode(96);
   while (i < src.length) {
     const c = src[i], n = src[i + 1] || '';
     if (state === 'line') { out += c === String.fromCharCode(10) ? c : ' '; if (c === String.fromCharCode(10)) state = ''; i++; continue; }
     if (state === 'block') { out += c === String.fromCharCode(10) ? c : ' '; if (c === '*' && n === '/') { out += ' '; i += 2; state = ''; continue; } i++; continue; }
-    if (state) { out += c === String.fromCharCode(10) ? c : ' '; if (c === String.fromCharCode(92)) { out += ' '; i += 2; continue; } if (c === state) state = ''; i++; continue; }
-    if (c === '/' && n === '/') { state = 'line'; out += '  '; i += 2; continue; }
+    if (state) { if (state === BT && c === '$' && n === '{') { out += '  '; i += 2; stack.push(1); state = ''; continue; } out += c === String.fromCharCode(10) ? c : ' '; if (c === String.fromCharCode(92)) { out += ' '; i += 2; continue; } if (c === state) state = ''; i++; continue; }
+    if (stack.length) { if (c === '{') stack[stack.length - 1]++; else if (c === '}') { stack[stack.length - 1]--; if (stack[stack.length - 1] === 0) { stack.pop(); state = BT; out += ' '; i++; continue; } } } if (c === '/' && n === '/') { state = 'line'; out += '  '; i += 2; continue; }
     if (c === '/' && n === '*') { state = 'block'; out += '  '; i += 2; continue; }
     if (c === String.fromCharCode(39) || c === String.fromCharCode(34) || c === String.fromCharCode(96)) { state = c; out += ' '; i++; continue; }
     out += c; i++;
@@ -69,7 +69,7 @@ function definedFrom(src, set) {
   add(new RegExp('(?:var|let|const)[ ]+(' + ID + ')', 'g'));
   add(new RegExp('(?:var|let|const)[ ]+[{]([^}]*)[}]', 'g'));
   add(new RegExp('window[.](' + ID + ')[ ]*=', 'g'));
-  add(new RegExp('(^|[^A-Za-z0-9_$.])(' + ID + ')[ ]*=[ ]*(?:function|[(])', 'gm'));
+  for (const m of s.matchAll(new RegExp('(^|[^A-Za-z0-9_$.])(' + ID + ')[ ]*=', 'gm'))) set.add(m[2]);
   for (const m of s.matchAll(new RegExp('(?:var|let|const)[ ]+[{]([^}]*)[}]', 'g'))) for (const part of m[1].split(',')) { const name = part.split(':').pop().split('=')[0].trim(); if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name)) set.add(name); }
   for (const m of s.matchAll(/[(]([^()]*)[)][ ]*(?:=>|[{])/g)) for (const part of m[1].split(',')) { const name = part.trim().split('=')[0].trim().replace(/^[.][.][.]/, ''); if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name)) set.add(name); }
   for (const m of s.matchAll(new RegExp('catch[ ]*[(](' + ID + ')[)]', 'g'))) set.add(m[1]);
@@ -83,7 +83,7 @@ function checkSource(label, src, globalDefined, lineOffset = 0) {
   const lines = s.split(String.fromCharCode(10));
   let found = [];
   lines.forEach((line, idx) => {
-    for (const m of line.matchAll(new RegExp('(^|[^A-Za-z0-9_$.])(' + ID + ')[ ]*[(]', 'g'))) {
+    for (const m of line.matchAll(new RegExp('(^|[^A-Za-z0-9_$.?#])(' + ID + ')[ ]*[(]', 'g'))) {
       const name = m[2];
       if (KEYWORDS.has(name) || ALLOW.has(name) || local.has(name)) continue;
       if (line.slice(0, m.index).trimEnd().endsWith('function')) continue;
