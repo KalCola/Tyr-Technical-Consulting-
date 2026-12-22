@@ -45,6 +45,18 @@ A React prototype of a future client-ops portal is archived under the tag `archi
 
 ---
 
+## Prevention Checks (CI)
+
+Pages Verify runs `node scripts/prevention.mjs` and `node scripts/smoke.mjs` on every push/PR:
+
+- Static check: every bare function called in `js/*.js` (root + both APK mirrors) and inline scripts in `index.html` must be defined in a loaded script/page or guarded with `typeof`; failures report `file:line`. Only explicit browser/JS globals are allowlisted.
+- Syntax: `node --check` on every JS file, root + mirrors.
+- Cache consistency: every js/css `?v=` must equal the current release in `sw.js` (`tyr-protocol-v<release>`); mixed/stale versions fail CI. Bump all of them together.
+- Intake stub: submit success/failure/throwing-analytics with a stubbed fetch (no real email) — fetch once, `_replyto` present, `generate_lead` on success, order preserved locally on failure, button re-enabled.
+- Headless smoke: homepage featured six with no `undefined`, problem filter subset, See all 37, intake success/failure with FormSubmit intercepted locally.
+
+**Fail-safe rule:** analytics, status, and localStorage helpers must be wrapped (try/catch or typeof guard) so a helper failure can never block the intake/checkout fetch. Never add a function that only exists to be called — if a call points at nothing, delete the call.
+
 ## Building from Source
 
 ```bash
