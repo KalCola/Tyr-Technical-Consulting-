@@ -593,7 +593,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
       ${outcomeHtml}
       <ul class="card-bullets">${bulletsHtml}</ul>
       <div class="card-footer">
-        <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Start Intake</button>
+        <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Select &amp; Start Intake</button>
       </div>
     `;
       deckGrid.appendChild(card);
@@ -2800,7 +2800,7 @@ function listHtml(items) { if (!items || !items.length) return '';
 return '<ul>' + items.map(function (x) {
 return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
 function card(s) {
-return '<article class="storefront-card" data-sku="' + esc(s.sku) + '">'
+const rn=(String(s.realm||'1').match(/^\d+/)||['1'])[0].replace(/^0/,''); return '<article class="storefront-card card" data-realm="'+rn+'" data-sku="' + esc(s.sku) + '">'
 + '<p class="card-sku">' + esc(s.sku) + '</p>'
 + '<h3>' + esc(s.title) + '</h3>'
 + '<p class="card-price">' + esc(s.price) + '</p>'

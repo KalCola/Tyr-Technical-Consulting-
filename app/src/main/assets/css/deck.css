@@ -1433,3 +1433,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media(max-width:640px){.proof-of-work-link{margin:1rem!important;padding:1rem}}
 
 .drawer-proof-link{position:fixed;left:14px;bottom:112px;z-index:10000;width:auto;max-width:72vw}
+/* Dec22 realm restoration */
+.sticky-quote-btn{display:none!important}
+.storefront-card[data-realm="1"]{--card-pri:#f59e0b;--card-sec:#fbbf24}
+.storefront-card[data-realm="2"]{--card-pri:#38bdf8;--card-sec:#60a5fa}
+.storefront-card[data-realm="3"]{--card-pri:#ef4444;--card-sec:#f97316}
+.storefront-card[data-realm="4"]{--card-pri:#22c55e;--card-sec:#34d399}
+.storefront-card[data-realm="5"]{--card-pri:#a78bfa;--card-sec:#818cf8}
+.storefront-card[data-realm="6"]{--card-pri:#e879f9;--card-sec:#f472b6}
+.storefront-card{border:2px solid var(--card-pri,#d4af37)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--card-pri,#d4af37) 24%,#0a1120),#070d18 55%,color-mix(in srgb,var(--card-sec,#f59e0b) 20%,#0a1120))!important;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 28px color-mix(in srgb,var(--card-pri,#d4af37) 22%,transparent)}
+.storefront-card .rune-pill{display:inline-flex;gap:.4rem;align-items:center;border:1px solid var(--card-pri);color:var(--card-sec);border-radius:999px;padding:.3rem .65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+.storefront-card .storefront-price{border:1px solid var(--card-pri);color:var(--card-sec);background:color-mix(in srgb,var(--card-pri) 16%,#0a1120);border-radius:999px;padding:.35rem .75rem;font-weight:800}
+.storefront-card .storefront-cta{background:linear-gradient(135deg,var(--card-pri),var(--card-sec))!important;color:#08111f!important;border:0;font-weight:800}
+.storefront-card ul.card-bullets{margin:.8rem 0;padding-left:1.2rem;display:grid;gap:.35rem}
+.storefront-card ul.card-bullets li::marker{color:var(--card-pri)}
+.proof-of-work-link{border:1px solid rgba(212,175,55,.65);background:linear-gradient(145deg,rgba(212,175,55,.16),rgba(10,17,32,.92));border-radius:16px;padding:1rem 1.1rem;box-shadow:0 16px 38px rgba(0,0,0,.4)}

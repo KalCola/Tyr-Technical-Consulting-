@@ -1,18 +1,27 @@
-## Unreleased
-
-- Fixed dead intake: deleted three undefined `updateStatus()` calls in `js/intake-notify.js` (no consumer; status list element is absent) that threw before the FormSubmit fetch; added `_replyto` from the customer email; fail-safe analytics/modal/nav helpers; button re-enabled on validation. Synced both APK mirrors; all asset versions + service worker bumped to 20261222c.
-- Prevention CI (`scripts/prevention.mjs`, `scripts/smoke.mjs` in Pages Verify): undefined bare-function static check with file:line, `node --check` all JS root+mirrors, cache-version consistency, intake stub and headless homepage/intake smoke with stubbed FormSubmit. — Storefront Integrity & Messaging Corrections
-
-- Fixed `&` in card titles rendering as `undefined` (esc ASI bug) in featured/catalog/modal/intake preselect.
-- Removed duplicate 541512 and unlisted NAICS claims; registered NAICS are 541511, 541512, 541519, 811210.
-- Corrected privacy, encrypted-channel, deliverability, turnaround-target and PCI SAQ-A messaging.
-- Explained 37 services vs 23 storefront views; proof clean-loop baseline remains deferred (DOC-002), no invented number.
-- Removed duplicate footer legal hyperlink rows; kept pill buttons and in-paragraph legal links.
-- Theme polish (navy/cyan/gold/red), sticky mobile Request a Quote, sample fictional preview labels, intake_start event, a11y focus/tap targets, lazy images.
-- Added storefront-integrity CI assertions to Pages Verify; synced both APK asset mirrors.
-
 # Changelog
 
+All notable changes to TYR Technical Consulting are documented here, newest first.
+
+## 2026-12-22 - v4.25 (PRs #16-#23, corrected)
+
+Correction note: an earlier draft of this section omitted PRs #16-#23, left the storefront-spec notes at the bottom out of date order, and described regressions below as theme polish. That was wrong. This section replaces it, newest first.
+
+### What merged
+- #16 feat: frozen TYR storefront spec - featured six, problem filter, catalog rendering.
+- #17 fix: duplicate dollar sign on catalog cards.
+- #18 Storefront Integrity & Messaging Corrections - wording integrity checks.
+- #19 fix: turnaround target, modal wording, footer duplicate.
+- #20 fix(intake): delete undefined updateStatus, add _replyto + prevention CI - kept.
+- #21 Fix Dec 22 mobile cache, proof card, legal duplicates, header Proof, card theme - partial; see regressions.
+- #22 Fix menu Proof link placement on mobile (follow-up to #21) - drawer Proof kept; no desktop header Proof, matching the Dec 21 baseline.
+- #23 Bump homepage asset version so menu Proof placement loads fresh.
+
+### Regressions introduced Dec 22, corrected in v4.25
+- Storefront cards lost the original realm theme: flat navy/red, no realm number, deliverables hidden behind a toggle, generic CTA. Restored per-realm border/gradient/price pill/CTA, realm pill, visible bullet deliverables, and Select & Start Intake.
+- Footer Privacy Policy pill was lost and duplicate legal hyperlink rows remained. Privacy and OPSEC pills restored; duplicate hyperlink rows removed.
+- Sticky mobile Request a Quote covered cards, proof, footer, and modal content. Removed; the bottom tier bar remains.
+- Hero copy garbling (repeated Domain protection; across the United States the US) corrected.
+- Proof box returned to the original gold/navy theme. Sample/fictional labels remain only on the fictional examples page, where they are accurate.
 ## 2026-12-21
 - NAICS aligned to SAM.gov record: 541511 (primary), 541512, 541519, 811210; PSC DA01, DJ01, DF01, DE10, DG10. Removed 541611 from site display (not registered; listed only as proposed in README assessment). Capability statement 811212 flagged as not registered, not added. SAM.gov not edited; add/remove recommendations in README await Caleb approval and renewal-lock check.
 
@@ -52,8 +61,3 @@ Newest first, short bullets — the TL;DR of what changed in this repo.
 - 2026-11-28: Pages components and catalog sync merged (PR #11)
 - 2026-11-15/16: React prototype in src/ last worked on (v3.1.0 era) — now archived, see above
 
-## Storefront spec (2026-12-22)
-- Proof/Samples evidence cards, SAM.gov trust strip, engagement process.
-- Featured six default, problem buttons, See all 37, triage intake.
-- Card details trim, GA4 events, duplicate-copy bug fixes.
-- Synced both APK asset mirrors.
