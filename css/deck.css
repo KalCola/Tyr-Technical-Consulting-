@@ -644,12 +644,6 @@
   max-height: 88vh;
   overflow-y: auto;
 }
-.drawer-recent-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0 14px 0;
-}
 .drawer-group {
   margin-bottom: 14px;
 }
@@ -1090,12 +1084,6 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
-}
-.drawer-quick-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0 4px;
 }
 .drawer-card {
   width: min(720px, calc(100vw - 32px));

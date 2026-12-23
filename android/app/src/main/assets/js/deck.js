@@ -440,22 +440,11 @@ function isDebugEnabled() {
 
   window.openCategoryDrawer = function (triggerEl) {
     const modal = document.getElementById('category-drawer-modal');
-    const recentEl = document.getElementById('drawer-recent-container');
     const groupsEl = document.getElementById('drawer-groups-container');
-    if (!modal || !recentEl || !groupsEl) return;
+    if (!modal || !groupsEl) return;
 
     lastDrawerTrigger = triggerEl || document.getElementById('header-drawer-toggle') || document.activeElement;
 
-    const recents = getRecentTabs();
-    recentEl.innerHTML =
-      '<span style="font-size:10px;color:var(--text-gold);font-weight:800;align-self:center;">⏱️ Recent:</span>' +
-      recents
-        .map((pg) => {
-          const entry = PAGE_DIRECTORY.find((d) => d.page === pg);
-          if (!entry) return '';
-          return `<button type="button" class="filter-pill ${pg === currentPage ? 'active' : ''}" data-drawer-page="${pg}">${escapeHtml(entry.rune || '')} ${escapeHtml(entry.title)}</button>`;
-        })
-        .join('');
 
     const groups = ['Storefront Realms', 'Retainers & B2B', 'Client Workflows & Stripe', 'Field Forensics & Security'];
     groupsEl.innerHTML = groups
