@@ -44,7 +44,7 @@
   html[data-device="mobile"] .app-wrapper {
     display: flex;
     flex-direction: column;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 
   html[data-device="mobile"] .app-header {
