@@ -10,6 +10,6 @@ def css(s):
 def idx(s):
    s=re.sub(r' By using this site.*?do not use, submit, or engage\.','',s); s=re.sub(r'20261222[a-z]','20261222f',s); return s
 for r in roots: go(r+'js/deck.js',deck) if P(r+'js/deck.js').exists() else None
-  for r in roots: go(r+'css/deck.css',css) if P(r+'css/deck.css').exists() else None
-    for r in roots: go(r+'index.html',idx) if P(r+'index.html').exists() else None
-      for r in roots: go(r+'sw.js',idx) if P(r+'sw.js').exists() else None
+for r in roots: go(r+'css/deck.css',css) if P(r+'css/deck.css').exists() else None
+for r in roots: go(r+'index.html',idx) if P(r+'index.html').exists() else None
+for r in roots: go(r+'sw.js',idx) if P(r+'sw.js').exists() else None
