@@ -2801,16 +2801,16 @@ return '<ul>' + items.map(function (x) {
 return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
 function card(s) {
 const rn=(String(s.realm||'1').match(/^\d+/)||['1'])[0].replace(/^0/,''); return '<article class="storefront-card card" data-realm="'+rn+'" data-sku="' + esc(s.sku) + '">'
-+ '<p class="card-sku">' + esc(s.sku) + '</p>'
++ '<p class="rune-pill">Realm ' + esc(s.realm) + '</p><p class="card-sku">' + esc(s.sku) + '</p>'
 + '<h3>' + esc(s.title) + '</h3>'
 + '<p class="card-price">' + esc(s.price) + '</p>'
 + '<p class="card-turnaround">' + esc(turnaroundLabel(s.turnaround)) + '</p>'
 + '<p class="card-outcome">' + esc(s.outcomeSummary) + '</p>'
-+ '<details class="card-details"><summary>Scope &amp; deliverables</summary>'
++ listHtml((s.deliverables||s.bullets||[]).slice(0,4)) + '<details class="card-details"><summary>Scope &amp; deliverables</summary>'
 + '<p>' + esc(s.spec) + '</p>' + listHtml(s.bullets)
 + '<h4>Deliverables</h4>' + listHtml(s.deliverables) + '</details>'
 + '<button type="button" class="card-cta" data-intake-sku="'
-+ esc(s.sku) + '">Start with this service</button></article>'; }
++ esc(s.sku) + '">Select &amp; Start Intake</button></article>'; }
 function currentList() {
 if (mode === 'all') return services;
 if (mode === 'problem') return bySku(PROBLEMS[problem]);
