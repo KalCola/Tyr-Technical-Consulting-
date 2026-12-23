@@ -30,7 +30,7 @@ try {
   page.on('request', (req) => {
     const url = req.url();
     if (url.includes('formsubmit.co')) {
-      submissions.push({ url, body: req.postData() || '' });
+      if (req.method() === 'POST') submissions.push({ url, body: req.postData() || '' });
       req.respond({ status: mode === 'success' ? 200 : 500, contentType: 'application/json', body: JSON.stringify({ success: mode === 'success' ? 'true' : 'false' }) });
     } else if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) req.continue();
     else req.abort();
