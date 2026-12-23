@@ -2778,8 +2778,7 @@ try {
 /* Storefront spec: featured/problem catalog */
 (function () {
 'use strict';
-var FEATURED = ['MOD-DNS-03','WEB-LP-01','SVC-KIT-03',
-'SVC-DOM-02','WEB-ST-02','SVC-WEB-01'];
+var FEATURED = ['MOD-DNS-03','WEB-LP-01','WEB-ST-02','SVC-LOK-10','SUB-WEB-01','SUB-DOM-02'];
 var PROBLEMS = {
 'junk-email': ['SVC-GRM-11','MOD-DNS-03','SVC-DOM-02'],
 'mystery-charges': ['SVC-AUD-09','SVC-FEN-12'],
@@ -2819,7 +2818,7 @@ function render() {
 var grid = document.getElementById('deck-grid');
 if (!grid) return;
 var list = currentList();
-grid.innerHTML = list.map(card).join('');
+grid.innerHTML = mode==='all' ? ['personal','business','monthly'].map(function(tier){var items=services.filter(function(s){return s.tier===tier});return '<h3 class="directory-heading">'+tier[0].toUpperCase()+tier.slice(1)+' ('+items.length+')</h3>'+items.map(card).join('')}).join('') : list.map(card).join('');
 grid.setAttribute('data-catalog-mode', mode);
 var st = document.getElementById('catalog-status');
 if (st) st.textContent = 'Showing ' + list.length +
@@ -2828,7 +2827,7 @@ var ex = document.getElementById('catalog-expand');
 if (ex) { var open = mode === 'all';
 ex.setAttribute('aria-expanded', String(open));
 ex.textContent = open ? 'Show featured six' :
-'See all ' + services.length + ' services'; }
+'Browse service directory (' + services.length + ')'; }
 document.querySelectorAll('.problem-btn').forEach(
 function (b) { b.setAttribute('aria-pressed',
 String(mode === 'problem' && b.dataset.problem === problem)); });
