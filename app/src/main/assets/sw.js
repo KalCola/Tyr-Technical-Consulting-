@@ -1,5 +1,5 @@
 // File: sw.js
-const CACHE_NAME = 'tyr-static-v20261222c';
+const CACHE_NAME = 'tyr-static-v20261222e';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
