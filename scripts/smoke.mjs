@@ -61,18 +61,18 @@ try {
     window.trackIntakeEvent = (name, params) => { window.__events.push(name); if (orig) orig(name, params); };
     if (typeof window.openClientIntakeModal === 'function') window.openClientIntakeModal();
     const set = (id, value) => { const el = document.getElementById(id); if (!el) return; if (el.tagName === 'SELECT' && el.options.length > 1) el.selectedIndex = 1; else el.value = value; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
-    set('intake-name', 'Test User'); set('intake-email', 'test@example.com'); set('intake-service', 'website');
-    set('intake-phone', '555-0100'); set('intake-company', 'Test Co'); set('intake-message', 'Smoke test');
-    set('intake-budget', 'x'); set('intake-timeline', 'x'); set('intake-goals', 'Smoke test'); set('intake-notes', 'Smoke test');
+    set('modal-intake-name', 'Test User'); set('modal-intake-email', 'test@example.com'); set('modal-intake-service', 'website');
+    set('modal-intake-phone', '555-0100'); set('modal-intake-company', 'Test Co'); set('modal-intake-message', 'Smoke test');
+    set('modal-intake-budget', 'x'); set('modal-intake-timeline', 'x'); set('modal-intake-goals', 'Smoke test'); set('modal-intake-notes', 'Smoke test');
   });
-  await page.evaluate(async () => { await window.handleIntakeFormSubmit({ preventDefault() {} }, 'intake'); });
+  await page.evaluate(async () => { await window.handleModalIntakeSubmit({ preventDefault() {} }); });
   await new Promise((r) => setTimeout(r, 800));
   check(submissions.length === 1, 'intake success: FormSubmit fetch called once (got ' + submissions.length + ')');
   if (submissions.length) { const body = JSON.parse(submissions[0].body); check(body._replyto === 'test@example.com', 'intake success: _replyto is customer email'); }
   const afterOk = await page.evaluate(() => ({ events: window.__events || [], disabled: [...document.querySelectorAll('button')].filter((b) => b.disabled).map((b) => b.id || b.textContent.trim()) }));
   check(afterOk.events.includes('generate_lead'), 'intake success: generate_lead tracked (' + afterOk.events.join(',') + ')');
   mode = 'failure';
-  await page.evaluate(async () => { await window.handleIntakeFormSubmit({ preventDefault() {} }, 'intake'); });
+  await page.evaluate(async () => { await window.handleModalIntakeSubmit({ preventDefault() {} }); });
   await new Promise((r) => setTimeout(r, 800));
   check(submissions.length === 2, 'intake failure: FormSubmit fetch called again (got ' + submissions.length + ')');
   const afterBad = await page.evaluate(() => ({ saved: localStorage.getItem('tyr_work_orders') || '', disabled: [...document.querySelectorAll('#intake-form button, form button')].filter((b) => b.disabled).length }));
