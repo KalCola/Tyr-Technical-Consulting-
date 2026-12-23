@@ -25,7 +25,19 @@ jobs:
         run: |
           npm install --no-save puppeteer-core@23
           CHROME_PATH=$(command -v google-chrome || command -v chromium || command -v chromium-browser) node scripts/smoke.mjs
+      - name: UI integrity (one card, proof, footer pills, cache)
+        run: node scripts/ui-integrity.mjs
+      - name: Mobile overflow and fresh-refresh screenshots
+        run: |
+          python3 -m http.server 4173 & sleep 2
+          CHROME_PATH=$(command -v google-chrome || command -v chromium) node scripts/mobile-ui.mjs
         
+      - name: Upload mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-screenshots
+          path: artifacts/mobile
       - name: Guard Pages allowlist drift
         run: |
           python3 - <<'PY'
