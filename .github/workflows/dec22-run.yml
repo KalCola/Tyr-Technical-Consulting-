@@ -1,0 +1,22 @@
+name: dec22-run
+on: {push: {branches: [fix/dec22-regressions-changelog]}}
+
+permissions: {contents: write}
+jobs:
+  fix:
+
+      
+
+    runs-on: ubuntu-latest
+      steps:
+
+
+      - uses: actions/checkout@v4
+          with: {ref: fix/dec22-regressions-changelog, fetch-depth: 0}
+      - uses: actions/setup-node@v4
+
+          with: {node-version: 20}
+    - run: python3 scripts/dec22_fix.py/dec22_fix.py
+            - run: node scripts/build-html.js && node scripts/sync.js
+                    - run: node scripts/storefront-integrity.mjs && node scripts/prevention.mjs && node scripts/smoke.mjs
+                            - run: rm -rf .github/workflows/dec22-fix.yml .github/workflows/dec22-run.yml .github/workflows/dec22-run.txt scripts/dec22_fix.py && git config user.name github-actions && git config user.email actions@github.com && git add -A && (git commit -m fix-dec22 || echo nochange) && git push
