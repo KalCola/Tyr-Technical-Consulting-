@@ -31,7 +31,7 @@ try {
     const url = req.url();
     if (url.includes('formsubmit.co')) {
       if (req.method() === 'POST') submissions.push({ url, body: req.postData() || '' });
-      req.respond({ status: mode === 'success' ? 200 : 500, contentType: 'application/json', body: JSON.stringify({ success: mode === 'success' ? 'true' : 'false' }) });
+      req.respond({ status: mode === 'success' ? 200 : 500, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept' }, body: JSON.stringify({ success: mode === 'success' ? 'true' : 'false' }) });
     } else if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) req.continue();
     else req.abort();
   });
