@@ -19,6 +19,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Storefront integrity
         run: node scripts/storefront-integrity.mjs
+      - name: Prevention checks (undefined functions, syntax, cache, intake stub)
+        run: node scripts/prevention.mjs
+      - name: Headless smoke (homepage + intake, stubbed FormSubmit)
+        run: |
+          npm install --no-save puppeteer-core@23
+          CHROME_PATH=$(command -v google-chrome || command -v chromium || command -v chromium-browser) node scripts/smoke.mjs
         
       - name: Guard Pages allowlist drift
         run: |
