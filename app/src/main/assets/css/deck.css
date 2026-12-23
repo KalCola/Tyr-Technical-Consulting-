@@ -1393,7 +1393,7 @@
 .problem-row,.catalog-actions{display:flex;flex-wrap:wrap;gap:.75rem}
 .problem-btn,.catalog-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem 1rem;border:1px solid #d4af37;border-radius:999px;background:rgba(212,175,55,.10);color:#f4f5f8;font-weight:700;cursor:pointer;text-decoration:none}
 .problem-btn[aria-pressed="true"]{background:#d4af37;color:#0a1120;font-weight:800}
-.welcome-trust a.footer-pill{color:#f4f5f8;text-decoration:none}
+.welcome-trust a.footer-pill{color:#f4f5f8!important;text-decoration:none!important;background:rgba(212,175,55,.10)}
 .storefront-card{border:1px solid currentColor;border-radius:1rem;padding:1rem}
 .card-price{font-size:1.5rem;font-weight:800}.card-details{margin:.75rem 0}
 @media (max-width:640px){.evidence-row,.engagement-process ol{grid-template-columns:1fr}}
