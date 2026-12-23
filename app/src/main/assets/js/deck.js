@@ -2801,7 +2801,7 @@ return '<ul>' + items.map(function (x) {
 return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
 function card(s) {
 const rn=(String(s.realm||'1').match(/^\d+/)||['1'])[0].replace(/^0/,''); return '<article class="storefront-card card" data-realm="'+rn+'" data-sku="' + esc(s.sku) + '">'
-+ '<p class="rune-pill">Realm ' + esc(s.realm) + '</p><p class="card-sku">' + esc(s.sku) + '</p>'
++ '<p class="realm-pill">Realm ' + esc(s.realm) + '</p><p class="card-sku">' + esc(s.sku) + '</p>'
 + '<h3>' + esc(s.title) + '</h3>'
 + '<p class="card-price">' + esc(s.price) + '</p>'
 + '<p class="card-turnaround">' + esc(turnaroundLabel(s.turnaround)) + '</p>'

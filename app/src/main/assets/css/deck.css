@@ -1456,3 +1456,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .proof-box{margin:1.5rem 0;padding:1.5rem;border:2px solid #d4af37;border-radius:1rem;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(20,20,30,.9))}
 .footer-pill{display:inline-flex;align-items:center;gap:.4rem;margin:.25rem;padding:.45rem .9rem;border:1px solid #d4af37;border-radius:999px;text-decoration:none}
 .sample-watermark{display:inline-block;margin:0 .5rem .5rem 0;letter-spacing:.08em}
+
+.storefront-card .realm-pill{display:inline-flex;width:auto;height:auto;white-space:nowrap;border:1px solid var(--card-pri);color:var(--card-sec);border-radius:999px;padding:.3rem .65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;margin:0 0 .5rem}
+@media(max-width:640px){#deck-grid{grid-template-columns:1fr!important}}
