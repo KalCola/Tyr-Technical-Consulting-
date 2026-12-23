@@ -280,5 +280,5 @@ html[data-storefront-mode="business"] {
 .storefront-card,.card{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible}
 .storefront-card *,.card *{min-width:0;overflow-wrap:anywhere}
 .proof-box{margin:1.5rem 0;padding:1.5rem;border:2px solid #d4af37;border-radius:1rem;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(20,20,30,.9))}
-.footer-pill{display:inline-flex;align-items:center;gap:.4rem;margin:.25rem;padding:.45rem .9rem;border:1px solid #d4af37;border-radius:999px;text-decoration:none}
+.footer-pill{display:inline-flex;align-items:center;gap:.4rem;margin:.25rem;padding:.45rem .9rem;border:1px solid #d4af37;border-radius:999px;text-decoration:none;color:#f4f5f8;background:rgba(212,175,55,.10);font-weight:700}
 .sample-watermark{display:inline-block;margin:0 .5rem .5rem 0;letter-spacing:.08em}

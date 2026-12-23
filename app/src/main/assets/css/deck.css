@@ -1391,7 +1391,9 @@
 .engagement-process{max-width:72rem;margin:1.5rem auto;padding:0 1rem}.engagement-process ol{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .catalog-header{max-width:72rem;margin:1.5rem auto;padding:0 1rem}
 .problem-row,.catalog-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.problem-btn[aria-pressed="true"]{font-weight:800;text-decoration:underline}
+.problem-btn,.catalog-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem 1rem;border:1px solid #d4af37;border-radius:999px;background:rgba(212,175,55,.10);color:#f4f5f8;font-weight:700;cursor:pointer;text-decoration:none}
+.problem-btn[aria-pressed="true"]{background:#d4af37;color:#0a1120;font-weight:800}
+.welcome-trust a.footer-pill{color:#f4f5f8;text-decoration:none}
 .storefront-card{border:1px solid currentColor;border-radius:1rem;padding:1rem}
 .card-price{font-size:1.5rem;font-weight:800}.card-details{margin:.75rem 0}
 @media (max-width:640px){.evidence-row,.engagement-process ol{grid-template-columns:1fr}}
@@ -1441,7 +1443,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .storefront-card,.card{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible}
 .storefront-card *,.card *{min-width:0;overflow-wrap:anywhere}
 .proof-box{margin:1.5rem 0;padding:1.5rem;border:2px solid #d4af37;border-radius:1rem;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(20,20,30,.9))}
-.footer-pill{display:inline-flex;align-items:center;gap:.4rem;margin:.25rem;padding:.45rem .9rem;border:1px solid #d4af37;border-radius:999px;text-decoration:none}
+.footer-pill{display:inline-flex;align-items:center;gap:.4rem;margin:.25rem;padding:.45rem .9rem;border:1px solid #d4af37;border-radius:999px;text-decoration:none;color:#f4f5f8;background:rgba(212,175,55,.10);font-weight:700}
 .sample-watermark{display:inline-block;margin:0 .5rem .5rem 0;letter-spacing:.08em}
 
 .storefront-card .realm-pill{display:inline-flex;width:auto;height:auto;white-space:nowrap;border:1px solid var(--card-pri);color:var(--card-sec);border-radius:999px;padding:.3rem .65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;margin:0 0 .5rem}
