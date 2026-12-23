@@ -123,9 +123,9 @@
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="./css/base.css?v=20261223i">
-  <link rel="stylesheet" href="./css/deck.css?v=20261223i">
-  <link rel="stylesheet" href="./css/responsive.css?v=20261223i">
+  <link rel="stylesheet" href="./css/base.css?v=20261223j">
+  <link rel="stylesheet" href="./css/deck.css?v=20261223j">
+  <link rel="stylesheet" href="./css/responsive.css?v=20261223j">
 
   <style>
     .modal-overlay {
@@ -407,7 +407,7 @@
   <div class="modal-overlay" id="legal-modal" role="dialog" aria-modal="true">
     <div class="modal-card vault-modal-card">
       <button class="close-btn" onclick="toggleLegalModal(false)" aria-label="Close">✕</button>
-      <h3>⚖️ OPSEC &amp; Legal Vault</h3>
+      <h3>⚖️ OPSEC &amp; Legal Vault</h3><p><strong>Sample disclaimer:</strong> Examples, audits, proofs, samples, scores, and savings or cost figures on this site are illustrative and based on the information available when they were prepared. They are not a guarantee of savings, security, compliance, search ranking, revenue, or any other outcome, and they are not legal, tax, accounting, engineering, or other licensed professional advice. Verify findings and get qualified advice before acting on them.</p>
 <div class="vault-tabs" role="tablist"><button type="button" class="vault-tab active" data-vault-tab="buyer" onclick="switchVaultTab('buyer')" role="tab" aria-selected="true">Standards &amp; Entity</button><button type="button" class="vault-tab" data-vault-tab="internal" onclick="switchVaultTab('internal')" role="tab" aria-selected="false">Catalog &amp; Diagnostics</button></div><div id="vault-panel-buyer" class="vault-panel"><div class="vault-section"><h4>1. Zero-Custody &amp; Data Handling</h4><p>Your files stay yours; no client database, data never sold. Intake forms are emailed to TYR through FormSubmit (copy to TYR's assistant mailbox) and saved in your browser's local storage on your device — not automatically deleted. Raw statements shared for a job are deleted after delivery; no raw financial data is kept in a database.</p><p>Payments are processed via Stripe Hosted Checkout (PCI-DSS v4.0 SAQ-A). Anonymized analytics run by default; advertising and personal-data signals default to denied until consent.</p></div><div class="vault-section"><h4>2. Security &amp; Cryptographic Baselines</h4><p>WebCrypto SHA-384 integrity receipts, Argon2id (m=512MB, t=3, p=4), and non-lockout AES-256 (VeraCrypt / 7-Zip).</p></div><div class="vault-section"><h4>3. Entity &amp; Tax Disclosures</h4><p><strong>Legal Entity:</strong> CALEB TR HOLCOMB d/b/a TYR / TYR Technical Consulting</p><p><strong>Tax ID:</strong> EIN: 42-XXX-X843 (CP 575 G — W-9 upon engagement)</p><p><strong>SAM.gov NAICS:</strong> 541511 (primary) · 541512 · 541519 · 811210</p><p><strong>PSC:</strong> DA01 · DJ01 · DF01 · DE10 · DG10</p><p><strong>Delivery:</strong> 100% Remote Digital Delivery &amp; Northwest Alabama</p><p class="vault-scope-notice">TYR Technical Consulting is not a law firm, CPA firm, or licensed insurance adjuster.</p></div></div><div id="vault-panel-internal" class="vault-panel" hidden><div class="vault-section"><h4>4. Catalog &amp; Diagnostic Controls</h4><form onsubmit="applyCatalogEndpoint(event)"><div style="margin-bottom: 12px;"><label for="custom-endpoint-input" style="font-size: 10px; text-transform: uppercase; color: var(--text-gold); font-weight: 700; display: block; margin-bottom: 4px;">Active JSON Endpoint URL</label><input type="url" id="custom-endpoint-input" placeholder="catalog.json URL" required style="width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-attr); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 12px; font-family: monospace;"></div><div style="margin-bottom: 14px;"><label style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Quick Presets</label><div style="display: flex; gap: 8px; flex-wrap: wrap;"><button type="button" class="btn-secondary" style="font-size: 11px; padding: 5px 8px;" onclick="document.getElementById('custom-endpoint-input').value='https://'+'raw.githubusercontent'+'.com/kalcola/tyrs-technical-consultation-/main/data/catalog.json'">GitHub Raw</button><button type="button" class="btn-secondary" style="font-size: 11px; padding: 5px 8px;" onclick="document.getElementById('custom-endpoint-input').value='./data/catalog.json'">Dynamic Local</button></div></div><div style="display: flex; gap: 8px; margin-top: 16px;"><button type="submit" class="btn-primary" style="flex: 1; padding: 9px;">Apply &amp; Sync Catalog</button><button type="button" class="btn-secondary" onclick="resetCatalogEndpoint()" style="font-size: 12px;">Reset Default</button></div><p class="intake-agreement-note" style="font-size:.9rem;line-height:1.6">By submitting, you agree to the <a class="footer-pill" href="privacy-policy.html">Privacy Policy</a>, <a class="footer-pill" href="terms.html">Terms of Service</a>, and legal disclaimers. If you do not agree, do not submit.</p></form><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;"><button type="button" class="btn-secondary" onclick="const b = document.getElementById('cookie-consent-banner'); if (b) b.hidden = false; toggleLegalModal(false);">Cookie &amp; Consent Settings</button><button type="button" class="btn-secondary" onclick="toggleLegalModal(false); navigateToPage(21);">Field Forensics</button></div></div></div></div>
   </div>
 
@@ -591,13 +591,13 @@
       <button type="button" id="cookie-consent-accept" class="consent-btn-accept" onclick="window.setCookieConsent && window.setCookieConsent('granted')">Accept Telemetry</button>
     </div>
   </aside>
-  <script src="./js/stripe-checkout.js?v=20261223i"></script>
-  <script src="./js/forensics.js?v=20261223i"></script>
-  <script src="./js/growth-kit.js?v=20261223i"></script>
-  <script src="./js/deck.js?v=20261223i"></script>
-  <script src="./js/intake-notify.js?v=20261223i"></script>
-  <script src="./js/dialog-focus.js?v=20261223i"></script>
-  <script src="./js/app.js?v=20261223i"></script>
-  <script src="./js/analytics.js?v=20261223i"></script>
+  <script src="./js/stripe-checkout.js?v=20261223j"></script>
+  <script src="./js/forensics.js?v=20261223j"></script>
+  <script src="./js/growth-kit.js?v=20261223j"></script>
+  <script src="./js/deck.js?v=20261223j"></script>
+  <script src="./js/intake-notify.js?v=20261223j"></script>
+  <script src="./js/dialog-focus.js?v=20261223j"></script>
+  <script src="./js/app.js?v=20261223j"></script>
+  <script src="./js/analytics.js?v=20261223j"></script>
 </body>
 </html>

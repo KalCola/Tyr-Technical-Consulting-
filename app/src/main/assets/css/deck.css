@@ -1421,7 +1421,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .sample-preview-thumb{position:relative;border:1px solid rgba(34,211,238,.5);border-radius:10px;padding:1.2rem .8rem;margin-bottom:.8rem;background:linear-gradient(150deg,#0a1628,#111827);color:#a5f3fc;font-weight:800;letter-spacing:.08em;text-align:center;overflow:hidden}
 .sample-preview-watermark{display:block;margin-top:.4rem;color:#d4af37;font-size:.75rem;transform:rotate(-3deg)}
 .sticky-quote-cta{display:none}
-@media (max-width:760px){.sticky-quote-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:900;min-height:48px;border:1px solid #d4af37;border-radius:999px;background:#b91c1c;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5)}body{padding-bottom:140px}}
+@media (max-width:760px){.sticky-quote-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:900;min-height:48px;border:1px solid #d4af37;border-radius:999px;background:#b91c1c;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5)}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 .evidence-card img,.headshot img{aspect-ratio:4/3;object-fit:cover}
 
 /* dec22-fix proof card drawer card-theme */
