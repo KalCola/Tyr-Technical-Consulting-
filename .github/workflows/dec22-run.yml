@@ -1,5 +1,0 @@
-# run
-name: dec22-run
-on: {push: {branches: [fix/dec22-card-cta-footer]}}
-permissions: {contents: write}
-jobs: {fix: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4, with: {ref: fix/dec22-card-cta-footer, fetch-depth: 0}}, {uses: actions/setup-node@v4, with: {node-version: 20}}, {run: "python3 scripts/dec22_v4.py && node scripts/storefront-integrity.mjs && node scripts/prevention.mjs && npm i --no-save puppeteer-core && node scripts/smoke.mjs && rm -rf .github/workflows/dec22-run.yml scripts/dec22_v4.py node_modules package-lock.json && git config user.name github-actions && git config user.email actions@github.com && git add -A && (git commit -m fix-dec22-cta || echo nochange) && git push"}]}}
