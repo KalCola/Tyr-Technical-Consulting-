@@ -1449,3 +1449,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .storefront-card ul.card-bullets li::marker{color:var(--card-pri)}
 .proof-of-work-link{border:1px solid rgba(212,175,55,.65);background:linear-gradient(145deg,rgba(212,175,55,.16),rgba(10,17,32,.92));border-radius:16px;padding:1rem 1.1rem;box-shadow:0 16px 38px rgba(0,0,0,.4)}
 /* Dec22 cta */ .storefront-card .card-cta{background:linear-gradient(135deg,var(--card-pri),var(--card-sec))!important;color:#111!important;font-weight:800;border:0}.rune-pill{display:inline-block;border:1px solid var(--card-pri);color:var(--card-sec);border-radius:999px;padding:.2rem .6rem}.storefront-card ul{margin:.5rem 0;padding-left:1.2rem}.storefront-card li::marker{color:var(--card-pri)}
+/* 20261223a unified card component: featured/problem/catalog + samples */
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.storefront-card,.card{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible}
+.storefront-card *,.card *{min-width:0;overflow-wrap:anywhere}
+.proof-box{margin:1.5rem 0;padding:1.5rem;border:2px solid #d4af37;border-radius:1rem;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(20,20,30,.9))}
+.footer-pill{display:inline-flex;align-items:center;gap:.4rem;margin:.25rem;padding:.45rem .9rem;border:1px solid #d4af37;border-radius:999px;text-decoration:none}
+.sample-watermark{display:inline-block;margin:0 .5rem .5rem 0;letter-spacing:.08em}

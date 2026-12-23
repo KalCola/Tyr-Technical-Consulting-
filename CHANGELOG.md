@@ -1,3 +1,9 @@
+## 2026-12-23 - Unified card, proof, footer pills (20261223a)
+
+- One storefront card component for featured/problem/catalog; original realm theme, no clipping.
+- Proof box only on samples; homepage proof/evidence removed; drawer Proof kept; footer links are pills only.
+- Cache/SW unified to 20261223a; CI overflow/duplicate + mobile screenshots 360/390/412 fresh and refresh.
+
 # Changelog
 
 All notable changes to TYR Technical Consulting are documented here, newest first.
