@@ -36,8 +36,8 @@ try {
     else req.abort();
   });
   await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForFunction(() => document.querySelectorAll('#deck-grid > *').length >= 6, { timeout: 30000 });
-  const featured = await page.evaluate(() => ({ count: document.querySelectorAll('#deck-grid > *').length, text: document.body.innerText }));
+  await page.waitForFunction(() => document.querySelectorAll('#deck-grid > .storefront-card').length >= 6, { timeout: 30000 });
+  const featured = await page.evaluate(() => ({ count: document.querySelectorAll('#deck-grid > .storefront-card').length, text: document.body.innerText }));
   check(featured.count === 6, 'featured renders exactly six cards (got ' + featured.count + ')');
   check(!featured.text.includes('undefined'), 'homepage shows no undefined text');
   const problem = await page.evaluate(() => {
@@ -49,11 +49,11 @@ try {
   });
   check(!!problem, 'problem filter button exists');
   await new Promise((r) => setTimeout(r, 500));
-  const problemCount = await page.evaluate(() => document.querySelectorAll('#deck-grid > *').length);
+  const problemCount = await page.evaluate(() => document.querySelectorAll('#deck-grid > .storefront-card').length);
   check(problemCount > 0 && problemCount < 37, 'problem filter ' + problem + ' shows exact subset (got ' + problemCount + ')');
   await page.evaluate(() => { const b = document.querySelector('#catalog-expand'); if (b) b.click(); });
-  await page.waitForFunction(() => document.querySelectorAll('#deck-grid > *').length === 37, { timeout: 15000 }).catch(() => {});
-  const allCount = await page.evaluate(() => document.querySelectorAll('#deck-grid > *').length);
+  await page.waitForFunction(() => document.querySelectorAll('#deck-grid > .storefront-card').length === 37, { timeout: 15000 }).catch(() => {});
+  const allCount = await page.evaluate(() => document.querySelectorAll('#deck-grid > .storefront-card').length);
   check(allCount === 37, 'See all shows 37 cards (got ' + allCount + ')');
   await page.evaluate(() => {
     window.__events = [];

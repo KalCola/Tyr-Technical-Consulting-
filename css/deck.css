@@ -1418,8 +1418,7 @@
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
 .problem-btn,.tier-btn,.catalog-action,.problem-chip{min-height:44px;min-width:44px}
 .proof-of-work-link{display:inline-flex;min-height:44px;align-items:center;padding:.6rem 1rem;border:1px solid #d4af37;border-radius:999px;color:#f5d67b;font-weight:700}
-.sample-preview-thumb{position:relative;border:1px solid rgba(34,211,238,.5);border-radius:10px;padding:1.2rem .8rem;margin-bottom:.8rem;background:linear-gradient(150deg,#0a1628,#111827);color:#a5f3fc;font-weight:800;letter-spacing:.08em;text-align:center;overflow:hidden}
-.sample-preview-watermark{display:block;margin-top:.4rem;color:#d4af37;font-size:.75rem;transform:rotate(-3deg)}
+.sample-preview-img{display:block;width:100%;height:auto;aspect-ratio:420/337;object-fit:cover;object-position:top;border:1px solid rgba(34,211,238,.5);border-radius:10px;margin-bottom:.8rem;background:#0a1628}
 .sticky-quote-cta{display:none}
 @media (max-width:760px){.sticky-quote-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:900;min-height:48px;border:1px solid #d4af37;border-radius:999px;background:#b91c1c;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5)}body{padding-bottom:0}}
 .evidence-card img,.headshot img{aspect-ratio:4/3;object-fit:cover}
