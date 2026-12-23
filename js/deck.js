@@ -2805,7 +2805,7 @@ function render() {
 var grid = document.getElementById('deck-grid');
 if (!grid) return;
 var list = currentList();
-grid.innerHTML = mode==='all' ? ['personal','business','monthly'].map(function(tier){var items=services.filter(function(s){return s.tier===tier});return '<h3 class="directory-heading">'+tier[0].toUpperCase()+tier.slice(1)+' ('+items.length+')</h3>'+items.map(card).join('')}).join('') : list.map(card).join('');
+grid.innerHTML = mode==='all' ? ['personal','business','monthly'].map(function(tier){var items=services.filter(function(s){return s.tier===tier});return '<h3 class="directory-heading">'+({personal:'For yourself',business:'For your business',monthly:'Ongoing support — optional'}[tier]||tier)+' ('+items.length+')</h3>'+items.map(card).join('')}).join('') : list.map(card).join('');
 grid.setAttribute('data-catalog-mode', mode);
 var st = document.getElementById('catalog-status');
 if (st) st.textContent = 'Showing ' + list.length +
