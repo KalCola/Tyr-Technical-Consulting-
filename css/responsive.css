@@ -367,3 +367,5 @@ html[data-device="mobile"] .deck-grid.tool-view .card-desc {
     font-size: 13px !important;
   }
 }
+
+html,body{overscroll-behavior-y:contain}
