@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Storefront integrity
         run: node scripts/storefront-integrity.mjs
       - name: Prevention checks (undefined functions, syntax, cache, intake stub)
