@@ -409,7 +409,7 @@
       options: [
         { label: 'Over a year ago — paying mystery creeping vendor fees', scorePenalty: 25, skus: ['SVC-AUD-09', 'SVC-CMD-07'] },
         { label: 'Need organized tax-ready Schedule C & legacy vault', scorePenalty: 15, skus: ['SVC-TAX-13', 'SVC-VLT-08'] },
-        { label: 'Audited quarterly with 0-day statement hygiene', scorePenalty: 0, skus: [] }
+        { label: 'Audited quarterly with temporary review with client-approved retention', scorePenalty: 0, skus: [] }
       ]
     }
   ];
@@ -464,8 +464,8 @@
       headline: 'Clawed Back $74/mo in ISP/SaaS Creep + Clean Schedule C Ledger',
       sku: 'SVC-AUD-09 + SVC-TAX-13',
       beforeState: 'Unchecked telecom surcharges & uncategorized receipts causing tax-season friction.',
-      deliverable: 'ISP fee dispute escalation script + offline CSV/MD Schedule C ledger (0-day statement purge).',
-      verifiedOutcome: '$888/yr recurring overhead cut • Zero raw bank files retained on disk.'
+      deliverable: 'ISP fee dispute escalation script + offline CSV/MD Schedule C ledger (temporary review with client-approved retention).',
+      verifiedOutcome: '$888/yr recurring overhead cut • No permanent raw bank statement archive retained.'
     },
     {
       id: 'CS-NWA-04',
@@ -574,7 +574,7 @@
       <div class="offer">${skuTitle || 'Zero-Lock-In Websites, Domain Shield & Expense Audits'} ${skuPrice ? '— ' + skuPrice : ''}</div>
       <ul>
         <li><strong>$0/mo Platform Lock-In:</strong> 100% client master code &amp; file ownership.</li>
-        <li><strong>Zero-Custody Guarantee:</strong> Raw statements purged (0-Day). SHA-384 receipts.</li>
+        <li><strong>Zero-Custody Guarantee:</strong> Temporary review with client-approved retention. SHA-384 receipts.</li>
         <li><strong>Flexible Settlement:</strong> 100%, 50% Deposit, or Milestone splits via Stripe.</li>
       </ul>
       <div class="badge">${refLine}</div>
