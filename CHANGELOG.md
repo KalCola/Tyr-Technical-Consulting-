@@ -1,3 +1,7 @@
+## 2026-12-25 - Microsoft Clarity CSP subdomain fix (`zvty86o3l2`)
+
+- Added `https://c.clarity.ms` to `img-src` and added `https://u.clarity.ms` and `https://report.clarity.ms` to `connect-src` in `index.html` (explicit subdomains, no wildcard) so Clarity sync pixels, session upload beacons, and error reports are not blocked by CSP.
+
 ## 2026-12-23 - Unified card, proof, footer pills (20261223a)
 
 - One storefront card component for featured/problem/catalog; original realm theme, no clipping.
