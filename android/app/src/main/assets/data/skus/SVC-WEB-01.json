@@ -1,0 +1,28 @@
+{
+  "page": 1,
+  "cardIndex": 0,
+  "realm": "midgard",
+  "runePill": "ᛗ MIDGARD",
+  "meaning": "Static Web Core",
+  "title": "Midgard Website Launch",
+  "price": "$265",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛗ Midgard"
+    ],
+    [
+      "Hosting",
+      "Static GitHub / Cloudflare Pages"
+    ],
+    [
+      "Turnaround",
+      "48–72h Delivery"
+    ]
+  ],
+  "badge": "Fixed-Scope Core",
+  "specTag": "HTML5 • Vanilla CSS • JS",
+  "sku": "SVC-WEB-01",
+  "themeClass": "theme-midgard"
+}

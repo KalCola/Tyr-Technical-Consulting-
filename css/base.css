@@ -11,7 +11,7 @@
   
   --text-main: #f4f5f8;
   --text-secondary: #cbd5e1;
-  --text-muted: #a7bccb;
+  --text-muted: #c3cedd;
   --text-gold: #fbbf24;
 
   /* 10 Norse Realm Color Matrix */
@@ -84,6 +84,23 @@ html, body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* In-text content links must read as links (gold + underline).
+   Scoped to prose (p/li) and excluding button/card/nav-styled anchors,
+   which keep their own styling. */
+p a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand),
+li a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand) {
+  color: var(--text-gold, #E8CE7A);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+p a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):hover,
+p a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):focus-visible,
+li a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):hover,
+li a:not(.btn-primary):not(.btn-secondary):not(.icon-cta):not(.footer-quiet-link):not(.filter-reset-link):not(.brand):focus-visible {
+  color: #ffffff;
+  text-decoration-thickness: 2px;
 }
 
 button {
@@ -258,3 +275,10 @@ html[data-storefront-mode="business"] {
   padding: 6px 12px;
   border-radius: 6px;
 }
+/* 20261223a unified card component: featured/problem/catalog + samples */
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.storefront-card,.card{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible}
+.storefront-card *,.card *{min-width:0;overflow-wrap:anywhere}
+.proof-box{margin:1.5rem 0;padding:1.5rem;border:2px solid #d4af37;border-radius:1rem;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(20,20,30,.9))}
+.footer-pill{display:inline-flex;align-items:center;gap:.4rem;margin:.25rem;padding:.45rem .9rem;border:1px solid #d4af37;border-radius:999px;text-decoration:none;color:#f4f5f8;background:rgba(212,175,55,.10);font-weight:700}
+.sample-watermark{display:inline-block;margin:0 .5rem .5rem 0;letter-spacing:.08em}

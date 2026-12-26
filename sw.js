@@ -1,19 +1,22 @@
 // File: sw.js
-const CACHE_NAME = 'tyr-protocol-v4.25';
+const CACHE_NAME = 'tyr-static-v20261223t';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './examples.html',
   './404.html',
   './manifest.webmanifest',
-  './css/base.css',
-  './css/deck.css',
-  './css/responsive.css',
-  './js/stripe-checkout.js',
-  './js/forensics.js',
-  './js/growth-kit.js',
-  './js/deck.js',
-  './js/app.js',
-  './js/analytics.js',
+  './css/base.css?v=20261223t',
+  './css/deck.css?v=20261223t',
+  './css/responsive.css?v=20261223t',
+  './js/stripe-checkout.js?v=20261223t',
+  './js/forensics.js?v=20261223t',
+  './js/growth-kit.js?v=20261223t',
+  './js/deck.js?v=20261223t',
+  './js/app.js?v=20261223t',
+  './js/analytics.js?v=20261223t',
+  './js/intake-notify.js?v=20261223t',
+  './js/dialog-focus.js?v=20261223t',
   './data/catalog.json',
   './assets/3d_card.html',
   './assets/apple-touch-icon.png',
@@ -25,7 +28,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS_TO_CACHE))
+      .then((cache) => Promise.all(ASSETS_TO_CACHE.map(u=>cache.add(new Request(u,{cache:"reload"})))))
       .then(() => self.skipWaiting())
   );
 });
@@ -44,7 +47,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 event.respondWith(
-  fetch(event.request)
+  fetch(event.request,{cache:"no-cache"})
   .then((networkResponse) => {
     if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
       const responseToCache = networkResponse.clone();

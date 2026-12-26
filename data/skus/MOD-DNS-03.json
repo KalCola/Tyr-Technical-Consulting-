@@ -18,10 +18,10 @@
     ],
     [
       "Turnaround",
-      "24 Hours"
+      "24-hour target (most-active hours; not on-call)"
     ]
   ],
-  "badge": "24-Hr Quick-Lock",
+  "badge": "Quick-Lock (most-active hours)",
   "specTag": "SPF • DKIM • DMARC",
   "sku": "MOD-DNS-03",
   "themeClass": "theme-sindris-hearth"

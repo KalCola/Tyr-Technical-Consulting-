@@ -1,0 +1,28 @@
+{
+  "page": 2,
+  "cardIndex": 2,
+  "realm": "muspelheim",
+  "runePill": "ᚲ MUSPELHEIM",
+  "meaning": "Purchase Intelligence",
+  "title": "Muspelheim Buyer's Dossier",
+  "price": "$175",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚲ Muspelheim"
+    ],
+    [
+      "Hosting",
+      "Audit Report Deliverable"
+    ],
+    [
+      "Turnaround",
+      "48h Delivery"
+    ]
+  ],
+  "badge": "Expense Defense",
+  "specTag": "Due Diligence Dossier",
+  "sku": "SVC-BUY-06",
+  "themeClass": "theme-muspelheim"
+}

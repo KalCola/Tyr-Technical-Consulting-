@@ -1,0 +1,28 @@
+{
+  "page": 9,
+  "cardIndex": 2,
+  "realm": "jotunheim",
+  "runePill": "ᚦ JOTUNHEIM",
+  "meaning": "Giant-Slaying Defense",
+  "title": "Vendor Contract Renewal Sentinel",
+  "price": "$110 / Mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚦ Jotunheim"
+    ],
+    [
+      "Hosting",
+      "Automated Tracker"
+    ],
+    [
+      "Turnaround",
+      "30/60/90 Day Alerts"
+    ]
+  ],
+  "badge": "Expiration Calendar + Notices",
+  "specTag": "Auto-Renewal Defense • SOW Tracker",
+  "sku": "B2B-LGL-03",
+  "themeClass": "theme-jotunheim"
+}

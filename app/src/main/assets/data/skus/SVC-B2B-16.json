@@ -1,0 +1,28 @@
+{
+  "page": 8,
+  "cardIndex": 0,
+  "realm": "nidavellir",
+  "runePill": "ᚷ NIDAVELLIR",
+  "meaning": "Master Forge / Procurement",
+  "title": "B2B Vendor Onboarding & Master MSA Suite",
+  "price": "$325",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚷ Nidavellir"
+    ],
+    [
+      "Hosting",
+      "Turnkey Suite"
+    ],
+    [
+      "Turnaround",
+      "24–48h Delivery"
+    ]
+  ],
+  "badge": "4-Doc MSA & Procurement Suite",
+  "specTag": "MSA • SOW • NDA • Fillable PDF",
+  "sku": "SVC-B2B-16",
+  "themeClass": "theme-nidavellir"
+}

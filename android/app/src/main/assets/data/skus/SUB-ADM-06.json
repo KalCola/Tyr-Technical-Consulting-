@@ -1,0 +1,28 @@
+{
+  "page": 6,
+  "cardIndex": 2,
+  "realm": "alfheim",
+  "runePill": "ᚨ ALFHEIM",
+  "meaning": "Digital Chancellor",
+  "title": "Back-Office Admin Concierge",
+  "price": "$95-$135 / mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚨ Alfheim"
+    ],
+    [
+      "Hosting",
+      "Admin Desk"
+    ],
+    [
+      "Turnaround",
+      "24h Response"
+    ]
+  ],
+  "badge": "Admin Retainer",
+  "specTag": "Administrative Automation",
+  "sku": "SUB-ADM-06",
+  "themeClass": "theme-alfheim"
+}

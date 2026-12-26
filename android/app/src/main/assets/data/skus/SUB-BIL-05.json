@@ -1,0 +1,28 @@
+{
+  "page": 6,
+  "cardIndex": 1,
+  "realm": "jotunheim",
+  "runePill": "ᚦ JOTUNHEIM",
+  "meaning": "Rate Enforcer",
+  "title": "Bill Watchdog Retainer",
+  "price": "$85-$115 / mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚦ Jotunheim"
+    ],
+    [
+      "Hosting",
+      "Quarterly Renegotiation"
+    ],
+    [
+      "Turnaround",
+      "Active Defense"
+    ]
+  ],
+  "badge": "Watchdog Retainer",
+  "specTag": "Utility & Telecom Defense",
+  "sku": "SUB-BIL-05",
+  "themeClass": "theme-jotunheim"
+}

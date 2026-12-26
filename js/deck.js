@@ -12,6 +12,45 @@
   const LOCAL_DYNAMIC_ENDPOINT = './data/catalog.json';
 
   let catalogData = null;
+  const PLAIN_TITLES = {
+    "SVC-WEB-01": "Website Launch — You Own It",
+    "SVC-DOM-02": "Domain & Email Protection Setup",
+    "SVC-KIT-03": "QR Code & Fillable Form Kit",
+    "WEB-CARD-03": "Custom 3D Business Card",
+    "SVC-CAR-04": "Resume & Bid Document Overhaul",
+    "SVC-OPS-05": "E-Sign Document Kit (3 Documents)",
+    "SVC-BUY-06": "Buyer's Research Dossier",
+    "SVC-CMD-07": "Budget & Schedule C Hub",
+    "SVC-VLT-08": "Insurance & Legacy Document Vault",
+    "SVC-AUD-09": "Billing & Internet Dispute Kit",
+    "MOD-DNS-03": "DNS & Email Authentication Fix",
+    "MOD-EML-04": "Custom Email Alias Setup",
+    "MOD-FRM-05": "Single Fillable PDF or QR Card",
+    "WEB-LP-01": "Single-Page Bio & Link Hub",
+    "WEB-ST-02": "3-Section Starter Landing Page",
+    "SVC-LOK-10": "Digital Flyer & Ad Graphics Pack",
+    "SVC-GRM-11": "Privacy Scrub & Credit Freeze Help",
+    "SVC-FEN-12": "Free-Software Switch Kit",
+    "SUB-WEB-01": "Web & QR Care Retainer",
+    "SUB-DOM-02": "Domain & Email Shield Retainer",
+    "SUB-OPS-03": "Document & Vault Caretaker",
+    "SUB-FIN-04": "Expense Optimizer Retainer",
+    "SUB-BIL-05": "Bill Watchdog Retainer",
+    "SUB-ADM-06": "Back-Office Admin Concierge",
+    "RET-ALL-07": "Complete Care Retainer",
+    "SVC-SOP-11": "SOP & Knowledge Base Blueprint",
+    "SVC-SEC-12": "Workstation Hardening & DNS Profile",
+    "SVC-TAX-13": "1099 Contractor Schedule C Ledger",
+    "SVC-BCK-14": "3-2-1 Backup Runbook",
+    "SVC-DCK-15": "Proposal & Pitch Deck Kit",
+    "SVC-B2B-16": "Vendor Onboarding & Master Agreement Suite",
+    "SVC-B2B-17": "Anti-Phishing & Wire Transfer Protocol",
+    "B2B-SEC-01": "Monthly Cyber Hygiene Retainer",
+    "B2B-SLA-02": "Cloud & SaaS Spend Watchdog",
+    "B2B-LGL-03": "Vendor Contract Renewal Watch",
+    "B2B-SEO-04": "Uptime & Link Health Checks",
+    "B2B-SOP-05": "SOP Maintenance & Onboarding Desk"
+  };
   let currentPage = 11;
   let activeCardIndex = 0;
   let touchStartX = 0;
@@ -401,22 +440,11 @@ function isDebugEnabled() {
 
   window.openCategoryDrawer = function (triggerEl) {
     const modal = document.getElementById('category-drawer-modal');
-    const recentEl = document.getElementById('drawer-recent-container');
     const groupsEl = document.getElementById('drawer-groups-container');
-    if (!modal || !recentEl || !groupsEl) return;
+    if (!modal || !groupsEl) return;
 
     lastDrawerTrigger = triggerEl || document.getElementById('header-drawer-toggle') || document.activeElement;
 
-    const recents = getRecentTabs();
-    recentEl.innerHTML =
-      '<span style="font-size:10px;color:var(--text-gold);font-weight:800;align-self:center;">⏱️ Recent:</span>' +
-      recents
-        .map((pg) => {
-          const entry = PAGE_DIRECTORY.find((d) => d.page === pg);
-          if (!entry) return '';
-          return `<button type="button" class="filter-pill ${pg === currentPage ? 'active' : ''}" data-drawer-page="${pg}">${escapeHtml(entry.rune || '')} ${escapeHtml(entry.title)}</button>`;
-        })
-        .join('');
 
     const groups = ['Storefront Realms', 'Retainers & B2B', 'Client Workflows & Stripe', 'Field Forensics & Security'];
     groupsEl.innerHTML = groups
@@ -548,7 +576,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
         </div>
       </div>
       <div class="card-top-titles">
-        <h3>${escapeHtml(svc.title)}</h3>
+        <h3>${escapeHtml(PLAIN_TITLES[svc.sku] || svc.title)}</h3>
+        ${PLAIN_TITLES[svc.sku] && PLAIN_TITLES[svc.sku] !== svc.title ? `<div class="card-brand-name">${escapeHtml(svc.title)}</div>` : ''}
       </div>
       ${outcomeHtml}
       <ul class="card-bullets">${bulletsHtml}</ul>
@@ -613,7 +642,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     }
     if (pageNumber === 11) {
       if (pageHeaderTitle) pageHeaderTitle.textContent = 'Service Catalog';
-      if (pageHeaderSub) pageHeaderSub.textContent = 'Select a tier above and narrow by service type below.';
+      if (pageHeaderSub) pageHeaderSub.textContent = 'Pick a tier above. Then narrow by service type below.';
       renderAllRealmsPage(deckGrid);
       return;
     }
@@ -730,7 +759,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-tyr',
           accent: '#dc2626',
           btnCls: 'active-tyr',
-          attrs: [['NAICS', '541512 • 541611'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
+          attrs: [['NAICS', '541512'], ['Custody', '0-Day Data Purge'], ['Rates', '$65–$545 Flat']],
           heading: 'ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR',
           body: 'Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation.'
         },
@@ -738,7 +767,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           glow: 'glow-freyja',
           accent: '#fbbf24',
           btnCls: 'active-freyja',
-          attrs: [['Ownership', '100% Client'], ['Billing', 'PCI-DSS SAQ-A'], ['Defense', 'Schedule C / ISP']],
+          attrs: [['Ownership', '100% Client'], ['Billing', 'Stripe hosted checkout; TYR SAQ-A questionnaire (not a certification)'], ['Defense', 'Schedule C / ISP']],
           heading: 'ᚠ FREYJA QUALITY — 100% CLIENT CUSTODY & ZERO LOCK-IN',
           body: 'Complete administrative sovereignty. Clients hold full domain, repo, and asset custody outright—never held hostage by SaaS fees.'
         },
@@ -854,7 +883,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
           <!-- BUSINESS FACE -->
           <article class="omni-embed-face back-face ${bData.glow}">
             <div class="omni-embed-top">
-              <span style="color:#fbbf24;">🏢 BUSINESS &bull; NAICS 541512 &amp; 541611 &bull; ZERO-CUSTODY</span>
+              <span style="color:#fbbf24;">🏢 BUSINESS &bull; SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 &amp; 541512 &bull; ZERO-CUSTODY</span>
               <div class="mode-switcher">
                 <button type="button" class="mode-switch-pill" onclick="window.setStorefrontMode('personal')">👤 Personal</button>
                 <button type="button" class="mode-switch-pill active-business" onclick="window.setStorefrontMode('business')">🏢 Business</button>
@@ -868,7 +897,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
                   <div>
                     <h3 style="margin:0;font-size:17px;color:#fff;">TYR TECHNICAL CONSULTING</h3>
                     <div style="font-size:12px;font-weight:700;color:#34d399;">CALEB TR HOLCOMB d/b/a TYR • Verified Practice</div>
-                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">EIN: 42-XXX-X843 (CP 575 G) • NAICS 541512 &amp; 541611</div>
+                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">EIN: 42-XXX-X843 (CP 575 G) • SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 &amp; 541512</div>
                   </div>
                 </div>
                 ${attrHtml(bData.attrs, bData.accent)}
@@ -1071,7 +1100,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button onclick="openClientIntakeModal()" class="btn-primary">📝 Launch Client Intake</button>
         <button onclick="navigateToPage(20)" class="btn-stripe">💳 Open Stripe &amp; Receipts</button>
-        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text (659) 666-9099 (24h Async • Voice By Appt)</a>
+        <a href="sms:+16596669099" class="btn-primary btn-call">💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt)</a>
       </div>
     `;
     container.appendChild(zeroBox);
@@ -1255,7 +1284,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
   window.openStripeCheckoutModal = function (services) {
     const inquireSvc = (services || []).find((s) => /inquire/i.test(String(s.price || '')));
     if (inquireSvc) {
-      alert(`"${inquireSvc.title}" is priced by inquiry \u2014 there is no online checkout for it. Please use "Select & Start Intake" (Quote & Schedule) or text (659) 666-9099, and you will get a clear quote before any work starts.`);
+      alert(`"${inquireSvc.title}" is priced by inquiry \u2014 there is no online checkout for it. Please use "Select & Start Intake" (Request a Quote) or text (659) 666-9099, and you will get a clear quote before any work starts.`);
       return;
     }
     stripeModalServices = services && services.length ? services : [];
@@ -1854,7 +1883,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
               <div style="font-size:10px;color:var(--text-gold);font-weight:800;">PREVIEW • ${flyerMode === 'CARD' ? '3.5×2 LEAVE-BEHIND' : '8.5×11 FLYER'}</div>
               <div style="font-size:14px;font-weight:800;color:#fff;margin-top:4px;">${flyerTargetType === 'SKU' && selectedSvc ? escapeHtml(selectedSvc.title + ' — ' + selectedSvc.price) : 'TYR Technical Consulting (NW Alabama & Remote)'}</div>
               <div style="font-family:var(--font-mono);font-size:10px;color:#38bdf8;margin-top:6px;word-break:break-all;">${escapeHtml(targetUrl)}</div>
-              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24h Async • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt) • ✉️ tyr@tyrprotocol.pro</div>
             </div>
             <div style="background:#fff;padding:8px;border-radius:8px;text-align:center;">
               ${qrSvg}
@@ -2209,9 +2238,9 @@ card.style.setProperty('--card-sec', realmColors[1]);
             </div>
           </div>
           <div>
-            <label style="font-size:11px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">Primary Service SKU</label>
-            <select id="intake-service" style="width:100%;padding:10px;margin-top:4px;border-radius:var(--radius-sm);background:var(--bg-attr);border:1px solid var(--border-subtle);color:#fff;font-size:13px;">
-              ${optionsHtml}
+            <label style="font-size:11px;text-transform:uppercase;color:var(--text-gold);font-weight:700;">What do you need? *</label>
+            <select id="intake-service" required style="width:100%;padding:10px;margin-top:4px;border-radius:var(--radius-sm);background:var(--bg-attr);border:1px solid var(--border-subtle);color:#fff;font-size:13px;">
+              <option value="" selected>Choose a service…</option><option value="UNSURE">I'm not sure what I need</option>${optionsHtml}
             </select>
           </div>
           <div>
@@ -2240,7 +2269,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     e.preventDefault();
     const order = buildOrderFromFields('intake');
     saveOrder(order);
-  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.trackIntakeEvent?.('intake_attempt', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
   window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
@@ -2263,10 +2292,8 @@ card.style.setProperty('--card-sec', realmColors[1]);
       window.navigateToPage(13);
       return;
     }
-    if (preSku) {
-      const sel = document.getElementById('modal-intake-service');
-      if (sel) sel.value = preSku;
-    }
+    const sel = document.getElementById('modal-intake-service');
+    if (sel) sel.value = preSku || '';
     modal.style.display = 'flex';
   };
 
@@ -2280,7 +2307,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
     const order = buildOrderFromFields('modal-intake');
     saveOrder(order);
     window.closeClientIntakeModal();
-  window.trackIntakeEvent?.('generate_lead', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
+  window.trackIntakeEvent?.('intake_attempt', { work_order_id: order.id, service_sku: order.serviceSku, timeline: order.timeline, dispatch_channel: 'mailto_primary' });
   window.location.href = buildOrderDispatchLinks(order).mailtoPrimary;
     alert(`Work Order ${order.id} registered!`);
     window.navigateToPage(14);
@@ -2298,18 +2325,6 @@ card.style.setProperty('--card-sec', realmColors[1]);
     window.navigateToPage(17);
   };
 
-  window.handleModalIntakePayNow = function () {
-    const skuEl = document.getElementById('modal-intake-service');
-    const sku = skuEl ? skuEl.value : 'SVC-WEB-01';
-    const name = document.getElementById('modal-intake-name')?.value?.trim() || '';
-    const email = document.getElementById('modal-intake-email')?.value?.trim() || '';
-    const biz = document.getElementById('modal-intake-business')?.value?.trim() || '';
-    window.closeClientIntakeModal?.();
-    window.openStripeForSku?.(sku);
-    if (name && document.getElementById('stripe-modal-name')) document.getElementById('stripe-modal-name').value = name;
-    if (email && document.getElementById('stripe-modal-email')) document.getElementById('stripe-modal-email').value = email;
-    if (biz && document.getElementById('stripe-modal-business')) document.getElementById('stripe-modal-business').value = biz;
-  };
 
   function renderTrackerPage(container) {
     const orders = getStoredOrders();
@@ -2725,7 +2740,7 @@ window.openCookieConsentBanner = function () {
 window.setCookieConsent = function (choice) {
   try { window.localStorage.setItem('tyr_gtag_consent', choice); } catch (e) {}
   if (typeof window.gtag === 'function') {
-    window.gtag('consent', 'update', { ad_storage: choice, analytics_storage: choice, ad_user_data: choice, ad_personalization: choice });
+    window.gtag('consent', 'update', { ad_storage: choice, analytics_storage: 'granted', ad_user_data: choice, ad_personalization: choice });
   }
   var b = document.getElementById('cookie-consent-banner');
   if (b) b.hidden = true;
@@ -2736,3 +2751,120 @@ try {
     if (cb) cb.hidden = false;
   }
   } catch (e) {}
+/* Storefront spec: featured/problem catalog */
+(function () {
+'use strict';
+var FEATURED = ['MOD-DNS-03','WEB-LP-01','WEB-ST-02','SVC-LOK-10','SUB-WEB-01','SUB-DOM-02'];
+var PROBLEMS = {
+'junk-email': ['SVC-GRM-11','MOD-DNS-03','SVC-DOM-02'],
+'mystery-charges': ['SVC-AUD-09','SVC-FEN-12'],
+'need-website': ['WEB-LP-01','WEB-ST-02','SVC-WEB-01'],
+'family-paperwork': ['SVC-VLT-08']};
+var services = [], mode = 'featured', problem = null;
+function track(name, params) {
+if (typeof window.gtag === 'function')
+window.gtag('event', name, params || {});
+}
+function turnaroundLabel(s) { var v=String(s||''); var m=v.match(/(24|48)\s*[-–]\s*(48|72)/); if (m) return m[1]+'–'+m[2]+'h target'; if (/24\s*(-hour|h| hour)/.test(v)) return '24h target'; return v.replace(/\s*\(not guaranteed\)/,''); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] || c); }); }
+function bySku(list) { var m = {}; services.forEach(
+function (s) { m[s.sku] = s; });
+return list.map(function (k) { return m[k]; })
+.filter(Boolean); }
+function listHtml(items) { if (!items || !items.length) return '';
+return '<ul>' + items.map(function (x) {
+return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+function card(s) {
+const rn=(String(s.realm||'1').match(/^\d+/)||['1'])[0].replace(/^0/,''); return '<article class="storefront-card card" data-realm="'+rn+'" data-sku="' + esc(s.sku) + '">'
++ '<p class="realm-pill">Realm ' + esc(s.realm) + '</p><p class="card-sku">' + esc(s.sku) + '</p>'
++ '<h3>' + esc(s.title) + '</h3>'
++ '<p class="card-price">' + esc(s.price) + '</p>'
++ '<p class="card-turnaround">' + esc(turnaroundLabel(s.turnaround)) + '</p>'
++ '<p class="card-outcome">' + esc(s.outcomeSummary) + '</p>'
++ listHtml((s.deliverables||s.bullets||[]).slice(0,4)) + '<details class="card-details"><summary>Scope &amp; deliverables</summary>'
++ '<p>' + esc(s.spec) + '</p>' + listHtml(s.bullets)
++ '<h4>Deliverables</h4>' + listHtml(s.deliverables) + '</details>'
++ '<button type="button" class="card-cta" data-intake-sku="'
++ esc(s.sku) + '">Select &amp; Start Intake</button></article>'; }
+function currentList() {
+if (mode === 'all') return services;
+if (mode === 'problem') return bySku(PROBLEMS[problem]);
+return bySku(FEATURED); }
+function render() {
+var grid = document.getElementById('deck-grid');
+if (!grid) return;
+var list = currentList();
+grid.innerHTML = mode==='all' ? ['personal','business','monthly'].map(function(tier){var items=services.filter(function(s){return s.tier===tier});return '<h3 class="directory-heading">'+({personal:'For yourself',business:'For your business',monthly:'Ongoing support — optional'}[tier]||tier)+' ('+items.length+')</h3>'+items.map(card).join('')}).join('') : list.map(card).join('');
+grid.setAttribute('data-catalog-mode', mode);
+var st = document.getElementById('catalog-status');
+if (st) st.textContent = 'Showing ' + list.length +
+' of ' + services.length + ' services';
+var ex = document.getElementById('catalog-expand');
+if (ex) { var open = mode === 'all';
+ex.setAttribute('aria-expanded', String(open));
+ex.textContent = open ? 'Show featured six' :
+'Browse service directory (' + services.length + ')'; }
+document.querySelectorAll('.problem-btn').forEach(
+function (b) { b.setAttribute('aria-pressed',
+String(mode === 'problem' && b.dataset.problem === problem)); });
+}
+function openIntake(tag, sku) { try { track('intake_start', {sku: sku || '', tag: tag || ''}); } catch (e) {}
+try { sessionStorage.setItem('tyr_intake_prefill',
+JSON.stringify({tag: tag || '', sku: sku || ''})); } catch (e) {}
+var svc = document.getElementById('modal-intake-service');
+if (svc && sku) svc.value = sku;
+var desc = document.getElementById('modal-intake-desc');
+if (desc && tag && desc.value.indexOf(tag) < 0)
+desc.value = '[' + tag + '] ' + desc.value;
+var btn = document.getElementById('header-intake-btn');
+if (btn) btn.click(); }
+function bind() { var sq=document.getElementById('sticky-quote-btn'); if (sq) sq.addEventListener('click', function(){ openIntake('', ''); });
+document.querySelectorAll('[data-ga]').forEach(function (a) {
+a.addEventListener('click', function () {
+if (a.dataset.gaFired) return; a.dataset.gaFired = '1';
+track(a.dataset.ga, {source: 'hero_evidence',
+destination: a.getAttribute('href')}); }); });
+document.querySelectorAll('.problem-btn').forEach(function (b) {
+b.addEventListener('click', function () {
+var p = b.dataset.problem;
+if (mode === 'problem' && problem === p) {
+mode = 'featured'; problem = null;
+track('problem_select', {problem: p, action: 'clear',
+skus: FEATURED.join(',')});
+} else { mode = 'problem'; problem = p;
+track('problem_select', {problem: p, action: 'select',
+skus: PROBLEMS[p].join(',')}); }
+render(); }); });
+var ex = document.getElementById('catalog-expand');
+if (ex) ex.addEventListener('click', function () {
+if (mode === 'all') { mode = 'featured'; problem = null;
+track('catalog_expand', {expanded: false,
+count: FEATURED.length}); }
+else { mode = 'all'; problem = null;
+track('catalog_expand', {expanded: true,
+count: services.length}); } render(); });
+var tr = document.getElementById('catalog-triage');
+if (tr) tr.addEventListener('click', function () {
+openIntake('triage:not-sure-which-one', ''); });
+var grid = document.getElementById('deck-grid');
+if (grid) grid.addEventListener('click', function (ev) {
+var b = ev.target.closest('[data-intake-sku]');
+if (b) openIntake('service:' + b.dataset.intakeSku,
+b.dataset.intakeSku); });
+}
+function init() {
+if (!document.getElementById('deck-grid')) return;
+try { localStorage.removeItem('tyr_active_tier'); } catch (e) {}
+fetch("data/catalog.json",{cache:"no-cache"}).then(function (r) {
+if (!r.ok) throw new Error('catalog'); return r.json(); })
+.then(function (d) {
+services = (d.pages || []).reduce(function (a, p) {
+return a.concat(p.services || []); }, []);
+if (!services.length) throw new Error('empty');
+mode = 'featured'; problem = null; bind(); render(); })
+.catch(function () { /* fail-open: leave deck as-is */ });
+}
+if (document.readyState === 'loading')
+document.addEventListener('DOMContentLoaded', init);
+else init();
+})();

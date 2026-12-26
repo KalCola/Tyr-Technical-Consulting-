@@ -1,28 +1,28 @@
 {
-  "page": 4,
+  "page": 5,
   "cardIndex": 2,
-  "realm": "niflheim",
-  "runePill": "ᛟ NIFLHEIM VAULT",
-  "meaning": "Deep Vault Keeper • Monthly Edits & Recovery",
-  "title": "Document & Vault Caretaker Plan",
-  "price": "$75–$95",
+  "realm": "nidavellir",
+  "runePill": "ᚷ NIDAVELLIR",
+  "meaning": "Vault Keeper",
+  "title": "Document & Vault Caretaker",
+  "price": "$85-$110 / mo",
   "priceSub": "Per Month",
   "attrs": [
     [
-      "Personal Tier",
-      "$75 / Month"
+      "Norse Realm",
+      "ᚷ Nidavellir"
     ],
     [
-      "Business Tier",
-      "$95 / Month"
+      "Hosting",
+      "Archive Caretaker"
     ],
     [
-      "Data Retained",
-      "Blank Masters"
+      "Turnaround",
+      "48h SLA"
     ]
   ],
-  "badge": "1 Doc Update/Mo + Recovery",
-  "specTag": "7-Yr Blank Master Vault",
+  "badge": "Ops Retainer",
+  "specTag": "Contract Revisions • Backups",
   "sku": "SUB-OPS-03",
-  "themeClass": "theme-niflheim"
+  "themeClass": "theme-nidavellir"
 }

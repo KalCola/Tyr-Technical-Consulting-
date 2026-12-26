@@ -1,28 +1,28 @@
 {
-  "page": 5,
+  "page": 6,
   "cardIndex": 0,
   "realm": "svartalfheim",
-  "runePill": "ᚠ SVARTALFHEIM • FEHU",
-  "meaning": "Treasury Audit • Done-For-You Statement Review",
-  "title": "Expense & Subscription Optimizer",
-  "price": "$85–$115",
+  "runePill": "ᚠ SVARTALFHEIM",
+  "meaning": "Ledger Sentinel",
+  "title": "Expense Optimizer Retainer",
+  "price": "$95-$135 / mo",
   "priceSub": "Per Month",
   "attrs": [
     [
-      "Personal / Biz",
-      "$85 / $115 Mo"
+      "Norse Realm",
+      "ᚠ Svartalfheim"
     ],
     [
-      "Raw Statements",
-      "Purged (0-Day)"
+      "Hosting",
+      "Monthly Audit"
     ],
     [
-      "Retained File",
-      "Ledger + Report"
+      "Turnaround",
+      "Monthly Reconciliation"
     ]
   ],
-  "badge": "Deliverable: Monthly Savings & Cut Report",
-  "specTag": "NAICS 541611 • 0 Raw Data Kept",
+  "badge": "Finance Retainer",
+  "specTag": "Monthly Expense Audit",
   "sku": "SUB-FIN-04",
   "themeClass": "theme-svartalfheim"
 }

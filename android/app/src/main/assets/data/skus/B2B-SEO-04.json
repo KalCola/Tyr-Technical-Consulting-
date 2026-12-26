@@ -1,0 +1,28 @@
+{
+  "page": 9,
+  "cardIndex": 3,
+  "realm": "midgard",
+  "runePill": "ᛗ MIDGARD",
+  "meaning": "Bifröst Pulse",
+  "title": "B2B Synthetic Uptime & Link Health",
+  "price": "$95 / Mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛗ Midgard"
+    ],
+    [
+      "Hosting",
+      "24/7 Synthetic Ping"
+    ],
+    [
+      "Turnaround",
+      "Continuous Alerts + Monthly Pulse"
+    ]
+  ],
+  "badge": "24/7 Monitoring + Monthly Pulse",
+  "specTag": "Synthetic Uptime • 404 Crawl • SLA",
+  "sku": "B2B-SEO-04",
+  "themeClass": "theme-midgard"
+}

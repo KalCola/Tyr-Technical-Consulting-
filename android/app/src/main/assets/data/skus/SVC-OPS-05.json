@@ -1,0 +1,28 @@
+{
+  "page": 2,
+  "cardIndex": 1,
+  "realm": "nidavellir",
+  "runePill": "ᚷ NIDAVELLIR",
+  "meaning": "Binding Agreements",
+  "title": "Nidavellir 3-Doc E-Sign Kit",
+  "price": "$195",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚷ Nidavellir"
+    ],
+    [
+      "Hosting",
+      "Template Deliverable"
+    ],
+    [
+      "Turnaround",
+      "48h Delivery"
+    ]
+  ],
+  "badge": "Contract Vault",
+  "specTag": "MSA • SOW • Mutual NDA",
+  "sku": "SVC-OPS-05",
+  "themeClass": "theme-nidavellir"
+}
