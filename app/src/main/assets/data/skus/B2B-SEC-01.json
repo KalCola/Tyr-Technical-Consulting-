@@ -1,0 +1,28 @@
+{
+  "page": 9,
+  "cardIndex": 0,
+  "realm": "asgard",
+  "runePill": "ᛉ ASGARD",
+  "meaning": "Perimeter Sentinel",
+  "title": "B2B Monthly Cyber Hygiene Retainer",
+  "price": "$135 / Mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛉ Asgard"
+    ],
+    [
+      "Hosting",
+      "Monthly Automated Scan"
+    ],
+    [
+      "Turnaround",
+      "Monthly Executive Scorecard"
+    ]
+  ],
+  "badge": "Monthly 1-Page Risk Scorecard",
+  "specTag": "External Recon • SSL • Dark Web Check",
+  "sku": "B2B-SEC-01",
+  "themeClass": "theme-asgard"
+}

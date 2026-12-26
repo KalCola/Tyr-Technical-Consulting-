@@ -1,28 +1,28 @@
 {
-  "page": 5,
+  "page": 6,
   "cardIndex": 1,
   "realm": "jotunheim",
-  "runePill": "ᚦ JOTUNHEIM • THURISAZ",
-  "meaning": "Giant-Slayer Watch • Stop Creeping Vendor Rates",
-  "title": "Utility & Vendor Bill Watchdog",
-  "price": "$75–$105",
+  "runePill": "ᚦ JOTUNHEIM",
+  "meaning": "Rate Enforcer",
+  "title": "Bill Watchdog Retainer",
+  "price": "$85-$115 / mo",
   "priceSub": "Per Month",
   "attrs": [
     [
-      "Personal / Biz",
-      "$75 / $105 Mo"
+      "Norse Realm",
+      "ᚦ Jotunheim"
     ],
     [
-      "Source Bills",
-      "Purged (0-Day)"
+      "Hosting",
+      "Quarterly Renegotiation"
     ],
     [
-      "Retained File",
-      "Ledger + Report"
+      "Turnaround",
+      "Active Defense"
     ]
   ],
-  "badge": "Deliverable: Rate-Defense Report + Scripts",
-  "specTag": "NAICS 541611 • Ephemeral Audit",
+  "badge": "Watchdog Retainer",
+  "specTag": "Utility & Telecom Defense",
   "sku": "SUB-BIL-05",
   "themeClass": "theme-jotunheim"
 }

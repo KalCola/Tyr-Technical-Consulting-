@@ -1,0 +1,28 @@
+{
+  "page": 5,
+  "cardIndex": 0,
+  "realm": "midgard",
+  "runePill": "ᛗ MIDGARD",
+  "meaning": "Active Web Steward",
+  "title": "Web & QR Care Retainer",
+  "price": "$65-$85 / mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛗ Midgard"
+    ],
+    [
+      "Hosting",
+      "Continuous Uptime"
+    ],
+    [
+      "Turnaround",
+      "24h Response SLA"
+    ]
+  ],
+  "badge": "Monthly Retainer",
+  "specTag": "Uptime SLA • Monthly Updates",
+  "sku": "SUB-WEB-01",
+  "themeClass": "theme-midgard"
+}

@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tyrprotocol.pro; font-src 'self' data:; connect-src 'self' blob: https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com; form-action 'self' https://tyrprotocol.pro https://raw.githubusercontent.com https://donate.stripe.com https://buy.stripe.com; object-src 'none'; base-uri 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#060609">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Caleb Holcomb — TYR">
+  <title>Caleb Holcomb — TYR Technical Consulting (3D Card)</title>
+  <style>
+    :root {
+      --bg-obsidian: #060609;
+      --bg-surface: #0c0d13;
+      --bg-card: #11131a;
+      --bg-attr: #090a0f;
+      --border-subtle: #232634;
+      --border-steel: #3b4252;
+      --text-main: #f4f5f8;
+      --text-silver: #cbd5e1;
+      --text-muted: #94a3b8;
+      --tyr-crimson: #dc2626;
+      --tyr-crimson-light: #f87171;
+      --freyja-gold: #d97706;
+      --freyja-gold-light: #fbbf24;
+      --loki-emerald: #059669;
+      --loki-emerald-light: #34d399;
+      --loki-flame: #e11d48;
+      --glint-x: 50%;
+      --glint-y: 42%;
+      --active-glow-primary: #dc2626;
+      --active-glow-secondary: #fbbf24;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #151824 0%, var(--bg-obsidian) 72%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem;
+      margin: 0;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--freyja-gold-light);
+      outline-offset: 2px;
+    }
+
+    .omni-viewport {
+      width: 100%;
+      max-width: 720px;
+      height: 100%;
+      max-height: 100dvh;
+      perspective: 1450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem;
+      cursor: grab;
+      touch-action: none;
+      position: relative;
+    }
+
+    .omni-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .omni-card-3d {
+      width: 100%;
+      max-width: 680px;
+      min-height: 395px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .omni-card-3d.no-transition {
+      transition: none;
+    }
+
+    .omni-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 395px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1.15rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(155deg, #131622 0%, var(--bg-card) 52%, var(--bg-obsidian) 100%);
+    }
+
+    /* Nine Realms Obsidian Glowing Border Highlights */
+    .omni-face-front {
+      background:
+        radial-gradient(circle at 16% 24%, rgba(168, 85, 247, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(236, 72, 153, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 52% 90%, rgba(16, 185, 129, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 75% 78%, rgba(6, 182, 212, 0.1) 0%, transparent 40%),
+        linear-gradient(145deg, #0b0711 0%, #07080d 54%, #040407 100%);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow:
+        0 0 0 2px #fde047,
+        0 0 0 4px #ec4899,
+        0 0 26px rgba(240, 180, 41, 0.72),
+        0 0 54px rgba(236, 72, 153, 0.52),
+        0 12px 30px rgba(0, 0, 0, 0.9),
+        inset 0 0 26px rgba(168, 85, 247, 0.26),
+        inset 0 0 44px rgba(236, 72, 153, 0.16);
+      transform: rotateY(0deg) translateZ(2px);
+    }
+
+    .omni-face-back {
+      background:
+        radial-gradient(circle at 18% 26%, rgba(240, 180, 41, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 84% 20%, rgba(236, 72, 153, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 52% 92%, rgba(16, 185, 129, 0.18) 0%, transparent 52%),
+        linear-gradient(145deg, #1b0e18 0%, #120d14 58%, #070609 100%);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow:
+        0 0 0 2px #22d3ee,
+        0 0 0 4px #6366f1,
+        0 0 28px rgba(6, 182, 212, 0.78),
+        0 0 58px rgba(99, 102, 241, 0.62),
+        0 12px 30px rgba(0, 0, 0, 0.92),
+        inset 0 0 30px rgba(240, 180, 41, 0.34),
+        inset 0 0 50px rgba(236, 72, 153, 0.24);
+      transform: rotateY(180deg) translateZ(2px);
+    }
+
+    .omni-face.glow-tyr {
+      border-color: rgba(220, 38, 38, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(248, 113, 113, 0.28),
+        0 0 32px rgba(220, 38, 38, 0.34),
+        0 18px 46px rgba(0, 0, 0, 0.9);
+    }
+
+    .omni-face.glow-freyja {
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(251, 191, 36, 0.3),
+        0 0 32px rgba(217, 119, 6, 0.34),
+        0 18px 46px rgba(0, 0, 0, 0.9);
+    }
+
+    .omni-face.glow-loki {
+      border-color: rgba(52, 211, 153, 0.82);
+      box-shadow:
+        0 0 0 1px rgba(225, 29, 72, 0.25),
+        0 0 32px rgba(5, 150, 105, 0.34),
+        0 18px 46px rgba(0, 0, 0, 0.9);
+    }
+
+    .omni-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background:
+        radial-gradient(
+          circle 260px at var(--glint-x) var(--glint-y),
+          rgba(255, 255, 255, 0.20) 0%,
+          rgba(251, 191, 36, 0.14) 34%,
+          rgba(220, 38, 38, 0.12) 64%,
+          transparent 94%
+        ),
+        linear-gradient(
+          115deg,
+          transparent 28%,
+          rgba(255, 255, 255, 0.11) 48%,
+          rgba(220, 38, 38, 0.09) 52%,
+          transparent 72%
+        );
+      background-size: 100% 100%, 220% 220%;
+      background-position: 0 0, var(--glint-x) var(--glint-y);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .omni-face-back::after {
+      background:
+        radial-gradient(
+          circle 280px at var(--glint-back-x, 50%) var(--glint-y, 45%),
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(251, 191, 36, 0.18) 32%,
+          rgba(34, 211, 238, 0.14) 62%,
+          transparent 92%
+        ),
+        linear-gradient(
+          115deg,
+          transparent 28%,
+          rgba(255, 255, 255, 0.12) 48%,
+          rgba(251, 191, 36, 0.10) 52%,
+          transparent 72%
+        );
+      background-size: 100% 100%, 220% 220%;
+      background-position: 0 0, var(--glint-back-x, 50%) var(--glint-y, 45%);
+    }
+
+    .runic-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.48rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 4;
+      flex-wrap: wrap;
+    }
+
+    .front-bar span:first-child { color: var(--tyr-crimson-light); font-weight: 700; }
+    .back-bar span:first-child { color: var(--freyja-gold-light); font-weight: 700; }
+
+    .mode-pill-group {
+      display: inline-flex;
+      background: var(--bg-attr);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-pill-btn.active-personal {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.7);
+    }
+
+    .mode-pill-btn.active-business {
+      background: rgba(217, 119, 6, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.7);
+    }
+
+    .plaque-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.95rem;
+      align-items: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .identity-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .emblem-frame {
+      width: 4.1rem;
+      height: 4.1rem;
+      border-radius: 10px;
+      background: var(--bg-attr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .emblem-frame.personal-frame {
+      border: 1.5px solid var(--tyr-crimson);
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.35);
+    }
+
+    .emblem-frame.business-frame {
+      border: 1.5px solid var(--freyja-gold-light);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.32);
+    }
+
+    .emblem-img,
+    .emblem-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .identity-titles h1,
+    .identity-titles h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+    }
+
+    .role-line {
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-top: 0.14rem;
+    }
+
+    .omni-face-front .role-line { color: var(--freyja-gold-light); }
+    .omni-face-back .role-line { color: var(--loki-emerald-light); }
+
+    .alignment-line {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    /* Canonical Storefront 3-Column Attribute Strip */
+    .attr-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-attr);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--tyr-crimson);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 0.55rem;
+      transition: border-color 0.18s ease;
+    }
+
+    .attr-strip.border-tyr { border-left-color: var(--tyr-crimson); }
+    .attr-strip.border-freyja { border-left-color: var(--freyja-gold-light); }
+    .attr-strip.border-loki { border-left-color: var(--loki-emerald-light); }
+
+    .attr-item {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .attr-label {
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .attr-value {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Interactive Deity Tabs */
+    .deity-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.38rem;
+      margin-top: 0.48rem;
+    }
+
+    .deity-tab {
+      background: var(--bg-attr);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 0.34rem 0.42rem;
+      color: var(--text-silver);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .deity-tab:hover {
+      border-color: var(--border-steel);
+      color: #ffffff;
+    }
+
+    .deity-tab.active-tyr {
+      background: rgba(220, 38, 38, 0.18);
+      border-color: var(--tyr-crimson);
+      color: #fca5a5;
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
+    }
+
+    .deity-tab.active-freyja {
+      background: rgba(217, 119, 6, 0.18);
+      border-color: var(--freyja-gold-light);
+      color: #fde68a;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.24);
+    }
+
+    .deity-tab.active-loki {
+      background: rgba(5, 150, 105, 0.18);
+      border-color: var(--loki-emerald-light);
+      color: #6ee7b7;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.24);
+    }
+
+    .deity-insight-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--tyr-crimson);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      margin-top: 0.42rem;
+      font-size: 0.71rem;
+      color: var(--text-silver);
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .deity-insight-box.border-tyr { border-left-color: var(--tyr-crimson); }
+    .deity-insight-box.border-freyja { border-left-color: var(--freyja-gold-light); }
+    .deity-insight-box.border-loki { border-left-color: var(--loki-emerald-light); }
+
+    .insight-heading {
+      font-weight: 700;
+      color: var(--freyja-gold-light);
+      font-size: 0.72rem;
+      margin-bottom: 0.12rem;
+    }
+
+    /* Interactive QR Dock */
+    .qr-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-attr);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.52rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .qr-dock:hover {
+      border-color: var(--freyja-gold-light);
+      transform: scale(1.02);
+    }
+
+    .qr-svg-wrap {
+      background: #ffffff;
+      padding: 0.3rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 106px;
+      height: 106px;
+      flex-shrink: 0;
+    }
+
+    .qr-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-caption {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--freyja-gold-light);
+      text-align: center;
+      margin-top: 0.26rem;
+    }
+
+    .qr-sub {
+      font-size: 0.54rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Card Footer */
+    .plaque-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding-top: 0.48rem;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 4;
+    }
+
+    .action-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+
+    .card-btn {
+      text-decoration: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.32rem 0.54rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .card-btn:hover {
+      border-color: var(--freyja-gold-light);
+      transform: translateY(-1px);
+    }
+
+    .card-btn.primary-red {
+      background: var(--tyr-crimson);
+      border-color: var(--tyr-crimson-light);
+      color: #ffffff;
+    }
+
+    .card-btn.primary-emerald {
+      background: rgba(5, 150, 105, 0.2);
+      border-color: var(--loki-emerald);
+      color: var(--loki-emerald-light);
+    }
+
+    .card-btn.primary-gold {
+      background: rgba(217, 119, 6, 0.2);
+      border-color: var(--freyja-gold-light);
+      color: #fde68a;
+    }
+
+    .flip-face-btn {
+      background: var(--bg-attr);
+      border: 1px solid var(--freyja-gold-light);
+      border-radius: 6px;
+      padding: 0.3rem 0.58rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--freyja-gold-light);
+      cursor: pointer;
+    }
+
+    .omni-guide-overlay {
+      position: absolute;
+      top: 0.85rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      opacity: 1;
+      width: calc(100% - 2rem);
+      max-width: 460px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .omni-guide-overlay.faded-out {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-10px);
+    }
+
+    .guide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(6, 6, 9, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.75);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+      color: #fde68a;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .omni-card-3d { min-height: 445px; max-height: 94dvh; }
+      .omni-face { min-height: 445px; padding: 0.85rem 0.95rem; }
+      .plaque-grid { grid-template-columns: 1fr; gap: 0.55rem; }
+      .emblem-frame { width: 3.4rem; height: 3.4rem; }
+      .identity-titles h1, .identity-titles h2 { font-size: 1rem; }
+      .qr-dock { flex-direction: row; gap: 0.75rem; justify-content: flex-start; padding: 0.45rem 0.65rem; }
+      .qr-svg-wrap { width: 74px; height: 74px; }
+      .deity-insight-box { min-height: 48px; padding: 0.38rem 0.55rem; font-size: 0.67rem; }
+      .card-btn { font-size: 0.63rem; padding: 0.26rem 0.44rem; }
+    }
+
+    @media print {
+      body {
+        background: #060609 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .omni-viewport { perspective: none !important; }
+      .omni-card-3d {
+        max-width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.3in !important;
+        transform: none !important;
+      }
+      .omni-face {
+        position: relative !important;
+        transform: none !important;
+        backface-visibility: visible !important;
+        -webkit-backface-visibility: visible !important;
+        page-break-inside: avoid;
+      }
+      .omni-guide-overlay { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="omni-viewport" id="omni-viewport" aria-label="Nine Realms 3D Personal and Business Card">
+    <div class="omni-guide-overlay" id="omni-guide-overlay" aria-hidden="true">
+      <div class="guide-badge">
+        <span>⇄</span>
+        <span>Drag to tilt 3D &bull; Double-tap or toggle Personal / Business</span>
+      </div>
+    </div>
+
+    <div class="omni-card-3d" id="omni-card-3d">
+      <!-- FRONT FACE: PERSONAL -->
+      <article class="omni-face omni-face-front glow-tyr" id="face-front" aria-label="Personal Side: Caleb Holcomb">
+        <div class="runic-top-bar front-bar">
+          <span>ᛏ TEIWAZ &bull; ᚠ FEHU &bull; ᚲ KENAZ</span>
+          <div class="mode-pill-group">
+            <button type="button" class="mode-pill-btn active-personal face-switch-btn" data-target-face="personal">👤 Personal</button>
+            <button type="button" class="mode-pill-btn face-switch-btn" data-target-face="business">🏢 Business</button>
+          </div>
+        </div>
+
+        <div class="plaque-grid">
+          <div>
+            <div class="identity-row">
+              <div class="emblem-frame personal-frame">
+                <img class="emblem-img" src="./patron-triad-emblem.svg" alt="Patron Triad Neon Bind-Rune Emblem">
+              </div>
+              <div class="identity-titles">
+                <h1>CALEB TR HOLCOMB</h1>
+                <div class="role-line">Principal Systems Engineer &amp; Developer</div>
+                <div class="alignment-line">Teiwaz (ᛏ) Anchored • Patron Triad • NW Alabama</div>
+              </div>
+            </div>
+
+            <div class="attr-strip border-tyr" id="front-attr-strip">
+              <div class="attr-item">
+                <span class="attr-label" id="front-attr-k1">Pillar</span>
+                <span class="attr-value" id="front-attr-v1">ᛏ Tiwaz Spine</span>
+              </div>
+              <div class="attr-item">
+                <span class="attr-label" id="front-attr-k2">Alignment</span>
+                <span class="attr-value" id="front-attr-v2">Pisces • 1997</span>
+              </div>
+              <div class="attr-item">
+                <span class="attr-label" id="front-attr-k3">Region</span>
+                <span class="attr-value" id="front-attr-v3">NW Alabama</span>
+              </div>
+            </div>
+
+            <div class="deity-tabs-bar" role="tablist" aria-label="Personal Patron Triad Tabs">
+              <button type="button" class="deity-tab active-tyr" data-deity="tyr" role="tab" aria-selected="true">ᛏ Týr (Truth)</button>
+              <button type="button" class="deity-tab" data-deity="freyja" role="tab" aria-selected="false">ᚠ Freyja (Sovereign)</button>
+              <button type="button" class="deity-tab" data-deity="loki" role="tab" aria-selected="false">ᚲ Loki (Adaptable)</button>
+            </div>
+
+            <div class="deity-insight-box border-tyr" id="front-deity-box" aria-live="polite">
+              <div class="insight-heading" id="front-deity-heading">ᛏ TÝR — UNYIELDING INTEGRITY &amp; KEPT OATHS</div>
+              <div id="front-deity-body">Direct, plainspoken candor and technical accountability—standing firmly behind every architecture and word without pretense.</div>
+            </div>
+          </div>
+
+          <button type="button" class="qr-dock qr-toggle-trigger" title="Tap QR to toggle Website URL vs Contact vCard">
+            <div class="qr-svg-wrap qr-render-target" aria-label="Scannable QR Code"></div>
+            <span class="qr-caption qr-caption-target">SCAN: tyrprotocol.pro</span>
+            <span class="qr-sub">Tap QR to switch mode</span>
+          </button>
+        </div>
+
+        <div class="plaque-footer">
+          <div class="action-links">
+            <a class="card-btn primary-red" href="https://tyrprotocol.pro/?mode=personal" target="_blank" rel="noopener noreferrer">🌐 Storefront</a>
+            <button type="button" class="card-btn primary-emerald download-vcf-trigger">⬇ Save .vcf</button>
+            <button type="button" class="card-btn share-card-trigger">🔗 Share</button>
+            <a class="card-btn" href="https://github.com/kalcola" target="_blank" rel="noopener noreferrer">⌘ GitHub</a>
+            <a class="card-btn" href="sms:+16596669099">💬 Text (659) 666-9099</a>
+            <a class="card-btn" href="mailto:colacal43@gmail.com">✉ Personal</a>
+            <a class="card-btn" href="mailto:tyr@tyrprotocol.pro">✉ Work</a>
+          </div>
+          <button type="button" class="flip-face-btn flip-card-trigger">⇄ Flip to Business</button>
+        </div>
+      </article>
+
+      <!-- BACK FACE: BUSINESS -->
+      <article class="omni-face omni-face-back glow-freyja" id="face-back" aria-label="Business Side: TYR Technical Consulting">
+        <div class="runic-top-bar back-bar">
+          <span>SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 &amp; 541512 &bull; ZERO-CUSTODY SLA</span>
+          <div class="mode-pill-group">
+            <button type="button" class="mode-pill-btn face-switch-btn" data-target-face="personal">👤 Personal</button>
+            <button type="button" class="mode-pill-btn active-business face-switch-btn" data-target-face="business">🏢 Business</button>
+          </div>
+        </div>
+
+        <div class="plaque-grid">
+          <div>
+            <div class="identity-row">
+              <div class="emblem-frame business-frame">
+                <img class="emblem-img" src="./logo-512.jpg" alt="TYR Technical Consulting 3D Neon Shield Logo">
+              </div>
+              <div class="identity-titles">
+                <h2>TYR TECHNICAL CONSULTING</h2>
+                <div class="role-line">CALEB TR HOLCOMB d/b/a TYR • Verified Practice</div>
+                <div class="alignment-line">EIN: 42-XXX-X843 (CP 575 G) • SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 &amp; 541512</div>
+              </div>
+            </div>
+
+            <div class="attr-strip border-freyja" id="back-attr-strip">
+              <div class="attr-item">
+                <span class="attr-label" id="back-attr-k1">NAICS</span>
+                <span class="attr-value" id="back-attr-v1">541512</span>
+              </div>
+              <div class="attr-item">
+                <span class="attr-label" id="back-attr-k2">Custody</span>
+                <span class="attr-value" id="back-attr-v2">0-Day Data Purge</span>
+              </div>
+              <div class="attr-item">
+                <span class="attr-label" id="back-attr-k3">Rates</span>
+                <span class="attr-value" id="back-attr-v3">$65–$545 Flat</span>
+              </div>
+            </div>
+
+            <div class="deity-tabs-bar" role="tablist" aria-label="Business Quality Patron Triad Tabs">
+              <button type="button" class="deity-tab active-tyr" data-deity="tyr" role="tab" aria-selected="true">ᛏ Týr (Precision)</button>
+              <button type="button" class="deity-tab" data-deity="freyja" role="tab" aria-selected="false">ᚠ Freyja (Custody)</button>
+              <button type="button" class="deity-tab" data-deity="loki" role="tab" aria-selected="false">ᚲ Loki (Ingenuity)</button>
+            </div>
+
+            <div class="deity-insight-box border-tyr" id="back-deity-box" aria-live="polite">
+              <div class="insight-heading" id="back-deity-heading">ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION &amp; VERIFIABLE RIGOR</div>
+              <div id="back-deity-body">Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation.</div>
+            </div>
+          </div>
+
+          <button type="button" class="qr-dock qr-toggle-trigger" title="Tap QR to toggle Website URL vs Contact vCard">
+            <div class="qr-svg-wrap qr-render-target" aria-label="Scannable QR Code"></div>
+            <span class="qr-caption qr-caption-target">SCAN: tyrprotocol.pro</span>
+            <span class="qr-sub">Tap QR to switch mode</span>
+          </button>
+        </div>
+
+        <div class="plaque-footer">
+          <div class="action-links">
+            <button type="button" class="card-btn primary-emerald download-vcf-trigger">⬇ Save .vcf</button>
+            <button type="button" class="card-btn share-card-trigger">🔗 Share</button>
+            <a class="card-btn primary-gold" href="sms:+16596669099?body=Hi%20Caleb%20(TYR%20Technical%20Consulting)%2C%20here%20is%20my%20contact%20info%3A%20">📲 Send Me Info</a>
+            <a class="card-btn primary-red" href="https://tyrprotocol.pro/?mode=business" target="_blank" rel="noopener noreferrer">🌐 Service Deck</a>
+            <a class="card-btn" href="https://www.linkedin.com/company/tyrs-technical-consulting" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
+            <a class="card-btn" href="sms:+16596669099">💬 SMS</a>
+            <a class="card-btn" href="mailto:tyr@tyrprotocol.pro">✉ Work</a>
+          </div>
+          <button type="button" class="flip-face-btn flip-card-trigger">⇄ Flip to Personal</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      "use strict";
+
+      var QR_URL_SVG = '<svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR Code for https://tyrprotocol.pro"><rect width="29" height="29" fill="#ffffff"/><path fill="#090a0f" d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM13,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM20,3h1v1h-1zM26,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM13,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM26,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM18,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM18,10h1v1h-1zM22,10h1v1h-1zM25,10h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM26,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM10,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM25,13h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM23,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM20,15h1v1h-1zM23,15h1v1h-1zM26,15h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM11,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM24,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM7,17h1v1h-1zM12,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM25,17h1v1h-1zM2,18h1v1h-1zM4,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM15,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM2,21h1v1h-1zM8,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM26,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM2,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM22,24h1v1h-1zM26,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1z"/></svg>';
+      var QR_VCARD_SVG = '<svg viewBox="0 0 53 53" shape-rendering="crispEdges" role="img" aria-label="QR Code for Dual-Email vCard Contact"><rect width="53" height="53" fill="#ffffff"/><path fill="#090a0f" d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM35,2h1v1h-1zM36,2h1v1h-1zM39,2h1v1h-1zM42,2h1v1h-1zM44,2h1v1h-1zM45,2h1v1h-1zM46,2h1v1h-1zM47,2h1v1h-1zM48,2h1v1h-1zM49,2h1v1h-1zM50,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM27,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM32,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM37,3h1v1h-1zM40,3h1v1h-1zM41,3h1v1h-1zM42,3h1v1h-1zM44,3h1v1h-1zM50,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM17,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM29,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM33,4h1v1h-1zM34,4h1v1h-1zM36,4h1v1h-1zM41,4h1v1h-1zM42,4h1v1h-1zM44,4h1v1h-1zM46,4h1v1h-1zM47,4h1v1h-1zM48,4h1v1h-1zM50,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM20,5h1v1h-1zM29,5h1v1h-1zM31,5h1v1h-1zM35,5h1v1h-1zM36,5h1v1h-1zM39,5h1v1h-1zM41,5h1v1h-1zM44,5h1v1h-1zM46,5h1v1h-1zM47,5h1v1h-1zM48,5h1v1h-1zM50,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM12,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM36,6h1v1h-1zM37,6h1v1h-1zM38,6h1v1h-1zM39,6h1v1h-1zM44,6h1v1h-1zM46,6h1v1h-1zM47,6h1v1h-1zM48,6h1v1h-1zM50,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM24,7h1v1h-1zM28,7h1v1h-1zM33,7h1v1h-1zM34,7h1v1h-1zM36,7h1v1h-1zM38,7h1v1h-1zM39,7h1v1h-1zM40,7h1v1h-1zM44,7h1v1h-1zM50,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM34,8h1v1h-1zM36,8h1v1h-1zM38,8h1v1h-1zM40,8h1v1h-1zM42,8h1v1h-1zM44,8h1v1h-1zM45,8h1v1h-1zM46,8h1v1h-1zM47,8h1v1h-1zM48,8h1v1h-1zM49,8h1v1h-1zM50,8h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM14,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM28,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM34,9h1v1h-1zM36,9h1v1h-1zM41,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM36,10h1v1h-1zM37,10h1v1h-1zM38,10h1v1h-1zM39,10h1v1h-1zM43,10h1v1h-1zM44,10h1v1h-1zM48,10h1v1h-1zM2,11h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM29,11h1v1h-1zM33,11h1v1h-1zM35,11h1v1h-1zM46,11h1v1h-1zM47,11h1v1h-1zM48,11h1v1h-1zM49,11h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM16,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM33,12h1v1h-1zM34,12h1v1h-1zM35,12h1v1h-1zM37,12h1v1h-1zM38,12h1v1h-1zM42,12h1v1h-1zM45,12h1v1h-1zM47,12h1v1h-1zM48,12h1v1h-1zM49,12h1v1h-1zM50,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM12,13h1v1h-1zM14,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM25,13h1v1h-1zM28,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM34,13h1v1h-1zM35,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM38,13h1v1h-1zM40,13h1v1h-1zM41,13h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM34,14h1v1h-1zM35,14h1v1h-1zM37,14h1v1h-1zM38,14h1v1h-1zM41,14h1v1h-1zM45,14h1v1h-1zM46,14h1v1h-1zM48,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM13,15h1v1h-1zM18,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM29,15h1v1h-1zM30,15h1v1h-1zM34,15h1v1h-1zM38,15h1v1h-1zM39,15h1v1h-1zM41,15h1v1h-1zM45,15h1v1h-1zM46,15h1v1h-1zM48,15h1v1h-1zM49,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM15,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM31,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM34,16h1v1h-1zM36,16h1v1h-1zM37,16h1v1h-1zM39,16h1v1h-1zM44,16h1v1h-1zM48,16h1v1h-1zM49,16h1v1h-1zM50,16h1v1h-1zM3,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM18,17h1v1h-1zM22,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM34,17h1v1h-1zM35,17h1v1h-1zM36,17h1v1h-1zM40,17h1v1h-1zM41,17h1v1h-1zM42,17h1v1h-1zM44,17h1v1h-1zM45,17h1v1h-1zM46,17h1v1h-1zM47,17h1v1h-1zM50,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM32,18h1v1h-1zM33,18h1v1h-1zM34,18h1v1h-1zM37,18h1v1h-1zM38,18h1v1h-1zM39,18h1v1h-1zM40,18h1v1h-1zM42,18h1v1h-1zM44,18h1v1h-1zM45,18h1v1h-1zM46,18h1v1h-1zM47,18h1v1h-1zM49,18h1v1h-1zM50,18h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM20,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM34,19h1v1h-1zM37,19h1v1h-1zM38,19h1v1h-1zM46,19h1v1h-1zM48,19h1v1h-1zM49,19h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM8,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM33,20h1v1h-1zM41,20h1v1h-1zM46,20h1v1h-1zM49,20h1v1h-1zM50,20h1v1h-1zM2,21h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM16,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM35,21h1v1h-1zM37,21h1v1h-1zM38,21h1v1h-1zM39,21h1v1h-1zM41,21h1v1h-1zM45,21h1v1h-1zM47,21h1v1h-1zM2,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM30,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM35,22h1v1h-1zM37,22h1v1h-1zM38,22h1v1h-1zM40,22h1v1h-1zM41,22h1v1h-1zM43,22h1v1h-1zM44,22h1v1h-1zM46,22h1v1h-1zM47,22h1v1h-1zM50,22h1v1h-1zM2,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM17,23h1v1h-1zM19,23h1v1h-1zM21,23h1v1h-1zM25,23h1v1h-1zM31,23h1v1h-1zM33,23h1v1h-1zM34,23h1v1h-1zM38,23h1v1h-1zM39,23h1v1h-1zM41,23h1v1h-1zM45,23h1v1h-1zM47,23h1v1h-1zM48,23h1v1h-1zM49,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM32,24h1v1h-1zM34,24h1v1h-1zM38,24h1v1h-1zM40,24h1v1h-1zM42,24h1v1h-1zM43,24h1v1h-1zM44,24h1v1h-1zM45,24h1v1h-1zM46,24h1v1h-1zM47,24h1v1h-1zM49,24h1v1h-1zM50,24h1v1h-1zM2,25h1v1h-1zM5,25h1v1h-1zM6,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM33,25h1v1h-1zM34,25h1v1h-1zM35,25h1v1h-1zM36,25h1v1h-1zM37,25h1v1h-1zM39,25h1v1h-1zM42,25h1v1h-1zM46,25h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM16,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM34,26h1v1h-1zM36,26h1v1h-1zM38,26h1v1h-1zM39,26h1v1h-1zM40,26h1v1h-1zM41,26h1v1h-1zM42,26h1v1h-1zM44,26h1v1h-1zM46,26h1v1h-1zM48,26h1v1h-1zM49,26h1v1h-1zM50,26h1v1h-1zM3,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM19,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM34,27h1v1h-1zM42,27h1v1h-1zM46,27h1v1h-1zM47,27h1v1h-1zM48,27h1v1h-1zM49,27h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM13,28h1v1h-1zM16,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM33,28h1v1h-1zM35,28h1v1h-1zM37,28h1v1h-1zM41,28h1v1h-1zM42,28h1v1h-1zM43,28h1v1h-1zM44,28h1v1h-1zM45,28h1v1h-1zM46,28h1v1h-1zM49,28h1v1h-1zM50,28h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM9,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM17,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM27,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM35,29h1v1h-1zM37,29h1v1h-1zM38,29h1v1h-1zM39,29h1v1h-1zM40,29h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM9,30h1v1h-1zM10,30h1v1h-1zM13,30h1v1h-1zM16,30h1v1h-1zM18,30h1v1h-1zM20,30h1v1h-1zM22,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM30,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM35,30h1v1h-1zM36,30h1v1h-1zM37,30h1v1h-1zM38,30h1v1h-1zM42,30h1v1h-1zM44,30h1v1h-1zM47,30h1v1h-1zM48,30h1v1h-1zM49,30h1v1h-1zM3,31h1v1h-1zM7,31h1v1h-1zM9,31h1v1h-1zM13,31h1v1h-1zM18,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM30,31h1v1h-1zM34,31h1v1h-1zM37,31h1v1h-1zM41,31h1v1h-1zM42,31h1v1h-1zM47,31h1v1h-1zM48,31h1v1h-1zM49,31h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM11,32h1v1h-1zM13,32h1v1h-1zM15,32h1v1h-1zM20,32h1v1h-1zM28,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM33,32h1v1h-1zM37,32h1v1h-1zM40,32h1v1h-1zM42,32h1v1h-1zM43,32h1v1h-1zM44,32h1v1h-1zM48,32h1v1h-1zM49,32h1v1h-1zM50,32h1v1h-1zM2,33h1v1h-1zM4,33h1v1h-1zM5,33h1v1h-1zM7,33h1v1h-1zM10,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM15,33h1v1h-1zM16,33h1v1h-1zM18,33h1v1h-1zM19,33h1v1h-1zM22,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM32,33h1v1h-1zM33,33h1v1h-1zM34,33h1v1h-1zM37,33h1v1h-1zM38,33h1v1h-1zM39,33h1v1h-1zM40,33h1v1h-1zM41,33h1v1h-1zM42,33h1v1h-1zM43,33h1v1h-1zM44,33h1v1h-1zM45,33h1v1h-1zM46,33h1v1h-1zM49,33h1v1h-1zM50,33h1v1h-1zM4,34h1v1h-1zM6,34h1v1h-1zM8,34h1v1h-1zM9,34h1v1h-1zM10,34h1v1h-1zM11,34h1v1h-1zM14,34h1v1h-1zM15,34h1v1h-1zM16,34h1v1h-1zM17,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM22,34h1v1h-1zM23,34h1v1h-1zM25,34h1v1h-1zM27,34h1v1h-1zM28,34h1v1h-1zM29,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM34,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM38,34h1v1h-1zM39,34h1v1h-1zM40,34h1v1h-1zM44,34h1v1h-1zM46,34h1v1h-1zM48,34h1v1h-1zM50,34h1v1h-1zM2,35h1v1h-1zM4,35h1v1h-1zM10,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM16,35h1v1h-1zM20,35h1v1h-1zM25,35h1v1h-1zM30,35h1v1h-1zM33,35h1v1h-1zM34,35h1v1h-1zM38,35h1v1h-1zM42,35h1v1h-1zM43,35h1v1h-1zM44,35h1v1h-1zM49,35h1v1h-1zM3,36h1v1h-1zM4,36h1v1h-1zM5,36h1v1h-1zM8,36h1v1h-1zM9,36h1v1h-1zM14,36h1v1h-1zM15,36h1v1h-1zM18,36h1v1h-1zM19,36h1v1h-1zM21,36h1v1h-1zM26,36h1v1h-1zM27,36h1v1h-1zM28,36h1v1h-1zM29,36h1v1h-1zM31,36h1v1h-1zM35,36h1v1h-1zM37,36h1v1h-1zM41,36h1v1h-1zM43,36h1v1h-1zM44,36h1v1h-1zM49,36h1v1h-1zM50,36h1v1h-1zM2,37h1v1h-1zM5,37h1v1h-1zM6,37h1v1h-1zM7,37h1v1h-1zM9,37h1v1h-1zM11,37h1v1h-1zM15,37h1v1h-1zM16,37h1v1h-1zM17,37h1v1h-1zM19,37h1v1h-1zM20,37h1v1h-1zM25,37h1v1h-1zM27,37h1v1h-1zM29,37h1v1h-1zM30,37h1v1h-1zM33,37h1v1h-1zM36,37h1v1h-1zM37,37h1v1h-1zM38,37h1v1h-1zM40,37h1v1h-1zM45,37h1v1h-1zM3,38h1v1h-1zM7,38h1v1h-1zM8,38h1v1h-1zM11,38h1v1h-1zM12,38h1v1h-1zM13,38h1v1h-1zM14,38h1v1h-1zM15,38h1v1h-1zM17,38h1v1h-1zM18,38h1v1h-1zM19,38h1v1h-1zM21,38h1v1h-1zM22,38h1v1h-1zM24,38h1v1h-1zM25,38h1v1h-1zM27,38h1v1h-1zM28,38h1v1h-1zM30,38h1v1h-1zM32,38h1v1h-1zM33,38h1v1h-1zM34,38h1v1h-1zM36,38h1v1h-1zM37,38h1v1h-1zM38,38h1v1h-1zM42,38h1v1h-1zM44,38h1v1h-1zM45,38h1v1h-1zM48,38h1v1h-1zM49,38h1v1h-1zM50,38h1v1h-1zM2,39h1v1h-1zM4,39h1v1h-1zM10,39h1v1h-1zM11,39h1v1h-1zM13,39h1v1h-1zM15,39h1v1h-1zM17,39h1v1h-1zM19,39h1v1h-1zM21,39h1v1h-1zM23,39h1v1h-1zM24,39h1v1h-1zM25,39h1v1h-1zM28,39h1v1h-1zM29,39h1v1h-1zM30,39h1v1h-1zM33,39h1v1h-1zM34,39h1v1h-1zM38,39h1v1h-1zM39,39h1v1h-1zM41,39h1v1h-1zM42,39h1v1h-1zM44,39h1v1h-1zM45,39h1v1h-1zM48,39h1v1h-1zM49,39h1v1h-1zM3,40h1v1h-1zM7,40h1v1h-1zM8,40h1v1h-1zM11,40h1v1h-1zM13,40h1v1h-1zM14,40h1v1h-1zM16,40h1v1h-1zM17,40h1v1h-1zM18,40h1v1h-1zM19,40h1v1h-1zM20,40h1v1h-1zM21,40h1v1h-1zM22,40h1v1h-1zM26,40h1v1h-1zM28,40h1v1h-1zM32,40h1v1h-1zM37,40h1v1h-1zM39,40h1v1h-1zM41,40h1v1h-1zM42,40h1v1h-1zM43,40h1v1h-1zM44,40h1v1h-1zM45,40h1v1h-1zM46,40h1v1h-1zM47,40h1v1h-1zM49,40h1v1h-1zM50,40h1v1h-1zM3,41h1v1h-1zM4,41h1v1h-1zM5,41h1v1h-1zM9,41h1v1h-1zM10,41h1v1h-1zM13,41h1v1h-1zM15,41h1v1h-1zM17,41h1v1h-1zM19,41h1v1h-1zM21,41h1v1h-1zM23,41h1v1h-1zM28,41h1v1h-1zM29,41h1v1h-1zM30,41h1v1h-1zM34,41h1v1h-1zM37,41h1v1h-1zM38,41h1v1h-1zM40,41h1v1h-1zM41,41h1v1h-1zM42,41h1v1h-1zM43,41h1v1h-1zM44,41h1v1h-1zM49,41h1v1h-1zM2,42h1v1h-1zM3,42h1v1h-1zM4,42h1v1h-1zM8,42h1v1h-1zM9,42h1v1h-1zM11,42h1v1h-1zM14,42h1v1h-1zM15,42h1v1h-1zM16,42h1v1h-1zM17,42h1v1h-1zM19,42h1v1h-1zM20,42h1v1h-1zM21,42h1v1h-1zM22,42h1v1h-1zM24,42h1v1h-1zM25,42h1v1h-1zM26,42h1v1h-1zM27,42h1v1h-1zM28,42h1v1h-1zM29,42h1v1h-1zM30,42h1v1h-1zM32,42h1v1h-1zM34,42h1v1h-1zM36,42h1v1h-1zM37,42h1v1h-1zM38,42h1v1h-1zM40,42h1v1h-1zM42,42h1v1h-1zM43,42h1v1h-1zM44,42h1v1h-1zM45,42h1v1h-1zM46,42h1v1h-1zM48,42h1v1h-1zM49,42h1v1h-1zM50,42h1v1h-1zM10,43h1v1h-1zM12,43h1v1h-1zM13,43h1v1h-1zM16,43h1v1h-1zM20,43h1v1h-1zM23,43h1v1h-1zM24,43h1v1h-1zM28,43h1v1h-1zM30,43h1v1h-1zM34,43h1v1h-1zM38,43h1v1h-1zM39,43h1v1h-1zM42,43h1v1h-1zM46,43h1v1h-1zM47,43h1v1h-1zM49,43h1v1h-1zM2,44h1v1h-1zM3,44h1v1h-1zM4,44h1v1h-1zM5,44h1v1h-1zM6,44h1v1h-1zM7,44h1v1h-1zM8,44h1v1h-1zM10,44h1v1h-1zM11,44h1v1h-1zM12,44h1v1h-1zM13,44h1v1h-1zM16,44h1v1h-1zM20,44h1v1h-1zM21,44h1v1h-1zM23,44h1v1h-1zM24,44h1v1h-1zM26,44h1v1h-1zM28,44h1v1h-1zM30,44h1v1h-1zM34,44h1v1h-1zM35,44h1v1h-1zM38,44h1v1h-1zM42,44h1v1h-1zM44,44h1v1h-1zM46,44h1v1h-1zM47,44h1v1h-1zM49,44h1v1h-1zM50,44h1v1h-1zM2,45h1v1h-1zM8,45h1v1h-1zM10,45h1v1h-1zM14,45h1v1h-1zM17,45h1v1h-1zM21,45h1v1h-1zM22,45h1v1h-1zM23,45h1v1h-1zM24,45h1v1h-1zM28,45h1v1h-1zM30,45h1v1h-1zM33,45h1v1h-1zM37,45h1v1h-1zM38,45h1v1h-1zM39,45h1v1h-1zM40,45h1v1h-1zM41,45h1v1h-1zM42,45h1v1h-1zM46,45h1v1h-1zM49,45h1v1h-1zM50,45h1v1h-1zM2,46h1v1h-1zM4,46h1v1h-1zM5,46h1v1h-1zM6,46h1v1h-1zM8,46h1v1h-1zM10,46h1v1h-1zM11,46h1v1h-1zM14,46h1v1h-1zM16,46h1v1h-1zM18,46h1v1h-1zM20,46h1v1h-1zM22,46h1v1h-1zM24,46h1v1h-1zM25,46h1v1h-1zM26,46h1v1h-1zM27,46h1v1h-1zM28,46h1v1h-1zM30,46h1v1h-1zM31,46h1v1h-1zM32,46h1v1h-1zM34,46h1v1h-1zM35,46h1v1h-1zM36,46h1v1h-1zM37,46h1v1h-1zM38,46h1v1h-1zM41,46h1v1h-1zM42,46h1v1h-1zM43,46h1v1h-1zM44,46h1v1h-1zM45,46h1v1h-1zM46,46h1v1h-1zM48,46h1v1h-1zM2,47h1v1h-1zM4,47h1v1h-1zM5,47h1v1h-1zM6,47h1v1h-1zM8,47h1v1h-1zM14,47h1v1h-1zM18,47h1v1h-1zM22,47h1v1h-1zM26,47h1v1h-1zM28,47h1v1h-1zM29,47h1v1h-1zM33,47h1v1h-1zM34,47h1v1h-1zM37,47h1v1h-1zM41,47h1v1h-1zM42,47h1v1h-1zM43,47h1v1h-1zM48,47h1v1h-1zM49,47h1v1h-1zM50,47h1v1h-1zM2,48h1v1h-1zM4,48h1v1h-1zM5,48h1v1h-1zM6,48h1v1h-1zM8,48h1v1h-1zM10,48h1v1h-1zM16,48h1v1h-1zM23,48h1v1h-1zM26,48h1v1h-1zM29,48h1v1h-1zM32,48h1v1h-1zM34,48h1v1h-1zM40,48h1v1h-1zM41,48h1v1h-1zM42,48h1v1h-1zM43,48h1v1h-1zM45,48h1v1h-1zM46,48h1v1h-1zM47,48h1v1h-1zM48,48h1v1h-1zM2,49h1v1h-1zM8,49h1v1h-1zM10,49h1v1h-1zM14,49h1v1h-1zM15,49h1v1h-1zM16,49h1v1h-1zM18,49h1v1h-1zM22,49h1v1h-1zM23,49h1v1h-1zM25,49h1v1h-1zM29,49h1v1h-1zM30,49h1v1h-1zM32,49h1v1h-1zM34,49h1v1h-1zM35,49h1v1h-1zM37,49h1v1h-1zM38,49h1v1h-1zM40,49h1v1h-1zM49,49h1v1h-1zM2,50h1v1h-1zM3,50h1v1h-1zM4,50h1v1h-1zM5,50h1v1h-1zM6,50h1v1h-1zM7,50h1v1h-1zM8,50h1v1h-1zM10,50h1v1h-1zM12,50h1v1h-1zM15,50h1v1h-1zM16,50h1v1h-1zM17,50h1v1h-1zM19,50h1v1h-1zM20,50h1v1h-1zM21,50h1v1h-1zM24,50h1v1h-1zM28,50h1v1h-1zM29,50h1v1h-1zM30,50h1v1h-1zM31,50h1v1h-1zM33,50h1v1h-1zM34,50h1v1h-1zM36,50h1v1h-1zM37,50h1v1h-1zM38,50h1v1h-1zM42,50h1v1h-1zM44,50h1v1h-1zM46,50h1v1h-1zM48,50h1v1h-1zM49,50h1v1h-1zM50,50h1v1h-1z"/></svg>';
+
+      var VCARD_PAYLOAD = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Holcomb;Caleb;TR;;",
+        "FN:Caleb Holcomb — TYR Technical Consulting",
+        "ORG:TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR)",
+        "TITLE:Principal Systems Engineer & Expense Auditor",
+        "TEL;TYPE=WORK,CELL,MSG:+16596669099",
+        "EMAIL;TYPE=WORK,PREF,INTERNET:tyr@tyrprotocol.pro",
+        "EMAIL;TYPE=HOME,INTERNET:colacal43@gmail.com",
+        "URL;TYPE=WORK:https://tyrprotocol.pro",
+        "URL;TYPE=GitHub:https://github.com/kalcola",
+        "X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/tyrs-technical-consulting",
+        "ADR;TYPE=WORK:;;;Northwest Alabama;AL;;United States",
+        "NOTE:Patron Triad Alignment — Tyr (Integrity & Precision) | Freyja (Sovereignty & Custody) | Loki (Adaptability & Zero-Bloat). SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512.",
+        "END:VCARD"
+      ].join("\r\n");
+
+      var qrMode = "url";
+
+      function renderAllQrCodes() {
+        var targets = document.querySelectorAll(".qr-render-target");
+        var captions = document.querySelectorAll(".qr-caption-target");
+        var svgHtml = qrMode === "url" ? QR_URL_SVG : QR_VCARD_SVG;
+        var capText = qrMode === "url" ? "SCAN: tyrprotocol.pro" : "SCAN: Dual-Email .vcf";
+        for (var i = 0; i < targets.length; i++) targets[i].innerHTML = svgHtml;
+        for (var j = 0; j < captions.length; j++) captions[j].textContent = capText;
+      }
+
+      renderAllQrCodes();
+
+      var qrToggles = document.querySelectorAll(".qr-toggle-trigger");
+      for (var q = 0; q < qrToggles.length; q++) {
+        qrToggles[q].addEventListener("click", function(e) {
+          e.stopPropagation();
+          qrMode = qrMode === "url" ? "vcard" : "url";
+          renderAllQrCodes();
+        });
+      }
+
+      var triadContent = {
+        front: {
+          tyr: {
+            cls: "active-tyr", border: "border-tyr", glow: "glow-tyr",
+            attrs: [["Pillar", "ᛏ Tiwaz Spine"], ["Alignment", "Pisces • 1997"], ["Region", "NW Alabama"]],
+            heading: "ᛏ TÝR — UNYIELDING INTEGRITY & KEPT OATHS",
+            body: "Direct, plainspoken candor and technical accountability—standing firmly behind every architecture and word without pretense."
+          },
+          freyja: {
+            cls: "active-freyja", border: "border-freyja", glow: "glow-freyja",
+            attrs: [["Pillar", "ᚠ Fehu Flame"], ["Boundary", "Sovereign Agency"], ["Custody", "Zero-Coercion"]],
+            heading: "ᚠ FREYJA — SOVEREIGN BOUNDARIES & SELF-WORTH",
+            body: "Fierce independence and personal privacy—every relationship and collaboration remains voluntary, transparent, and uncoerced."
+          },
+          loki: {
+            cls: "active-loki", border: "border-loki", glow: "glow-loki",
+            attrs: [["Pillar", "ᚲ Kenaz Wit"], ["Craft", "Bare-Metal Linux"], ["Ethos", "Zero Dogma"]],
+            heading: "ᚲ LOKI — TACTICAL ADAPTABILITY WITHOUT DOGMA",
+            body: "Relentless curiosity across hardware, Windows/Linux internals, and code—solving hard bottlenecks through lateral ingenuity."
+          }
+        },
+        back: {
+          tyr: {
+            cls: "active-tyr", border: "border-tyr", glow: "glow-tyr",
+            attrs: [["NAICS", "541512"], ["Custody", "0-Day Data Purge"], ["Rates", "$65–$545 Flat"]],
+            heading: "ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR",
+            body: "Telemetry-first diagnostics and SHA-384 verifiable engineering. Every deliverable is backed by statutory compliance and clean documentation."
+          },
+          freyja: {
+            cls: "active-freyja", border: "border-freyja", glow: "glow-freyja",
+            attrs: [["Ownership", "100% Client"], ["Billing", "Stripe hosted checkout; TYR SAQ-A questionnaire (not a certification)"], ["Defense", "Schedule C / ISP"]],
+            heading: "ᚠ FREYJA QUALITY — 100% CLIENT CUSTODY & ZERO LOCK-IN",
+            body: "Complete administrative sovereignty. Clients hold full domain, repo, and asset custody outright—never held hostage by SaaS fees."
+          },
+          loki: {
+            cls: "active-loki", border: "border-loki", glow: "glow-loki",
+            attrs: [["Lock-In", "$0/Mo Hosting"], ["Turnaround", "24–72h Turnkey"], ["Delivery", "US Remote + NW AL"]],
+            heading: "ᚲ LOKI QUALITY — LEAN, LOCAL-FIRST & RESILIENT EXECUTION",
+            body: "Eliminating bloated agency retainers to ship fast, low-overhead, durable systems engineered for everyday Main Street & B2B operators."
+          }
+        }
+      };
+
+      function applyFaceAttrs(prefix, attrs, borderCls) {
+        var strip = document.getElementById(prefix + "-attr-strip");
+        if (strip) strip.className = "attr-strip " + borderCls;
+        for (var i = 0; i < 3; i++) {
+          var kEl = document.getElementById(prefix + "-attr-k" + (i + 1));
+          var vEl = document.getElementById(prefix + "-attr-v" + (i + 1));
+          if (kEl && vEl && attrs[i]) {
+            kEl.textContent = attrs[i][0];
+            vEl.textContent = attrs[i][1];
+          }
+        }
+      }
+
+      function selectDeity(deityKey) {
+        var frontInfo = triadContent.front[deityKey];
+        var backInfo = triadContent.back[deityKey];
+        if (!frontInfo || !backInfo) return;
+
+        var allTabs = document.querySelectorAll(".deity-tab");
+        for (var i = 0; i < allTabs.length; i++) {
+          var d = allTabs[i].getAttribute("data-deity");
+          allTabs[i].className = "deity-tab";
+          if (d === deityKey) {
+            allTabs[i].classList.add(frontInfo.cls);
+            allTabs[i].setAttribute("aria-selected", "true");
+          } else {
+            allTabs[i].setAttribute("aria-selected", "false");
+          }
+        }
+
+        var fFace = document.getElementById("face-front");
+        var bFace = document.getElementById("face-back");
+        if (fFace) fFace.className = "omni-face omni-face-front " + frontInfo.glow;
+        if (bFace) bFace.className = "omni-face omni-face-back " + backInfo.glow;
+
+        applyFaceAttrs("front", frontInfo.attrs, frontInfo.border);
+        applyFaceAttrs("back", backInfo.attrs, backInfo.border);
+
+        var fBox = document.getElementById("front-deity-box");
+        var fHead = document.getElementById("front-deity-heading");
+        var fBody = document.getElementById("front-deity-body");
+        if (fBox && fHead && fBody) {
+          fBox.className = "deity-insight-box " + frontInfo.border;
+          fHead.textContent = frontInfo.heading;
+          fBody.textContent = frontInfo.body;
+        }
+
+        var bBox = document.getElementById("back-deity-box");
+        var bHead = document.getElementById("back-deity-heading");
+        var bBody = document.getElementById("back-deity-body");
+        if (bBox && bHead && bBody) {
+          bBox.className = "deity-insight-box " + backInfo.border;
+          bHead.textContent = backInfo.heading;
+          bBody.textContent = backInfo.body;
+        }
+      }
+
+      var deityTabs = document.querySelectorAll(".deity-tab");
+      for (var t = 0; t < deityTabs.length; t++) {
+        deityTabs[t].addEventListener("click", function(e) {
+          e.stopPropagation();
+          selectDeity(this.getAttribute("data-deity"));
+        });
+      }
+
+      var viewport = document.getElementById("omni-viewport");
+      var card3d = document.getElementById("omni-card-3d");
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var initialMode = (urlParams.get("mode") || urlParams.get("face") || "personal").toLowerCase();
+      var rotX = 3;
+      var rotY = initialMode === "business" ? 180 : -4;
+      var isDragging = false;
+      var startX = 0, startY = 0, startRotX = 0, startRotY = 0;
+
+      function applyCardTransform() {
+        if (!card3d) return;
+        card3d.style.transform = "rotateX(" + rotX.toFixed(1) + "deg) rotateY(" + rotY.toFixed(1) + "deg)";
+        var gx = 50 + Math.sin((rotY * Math.PI) / 180) * 35;
+        var gy = 45 - Math.sin((rotX * Math.PI) / 180) * 35;
+        card3d.style.setProperty("--glint-x", Math.round(gx) + "%");
+        card3d.style.setProperty("--glint-back-x", Math.round(100 - gx) + "%");
+        card3d.style.setProperty("--glint-y", Math.round(gy) + "%");
+      }
+
+      applyCardTransform();
+
+      function flipToSide(targetSide) {
+        rotX = 3;
+        rotY = targetSide === "business" ? 180 : 0;
+        applyCardTransform();
+      }
+
+      function toggleFace() {
+        var normY = ((rotY % 360) + 360) % 360;
+        var isBack = (normY > 90 && normY < 270);
+        flipToSide(isBack ? "personal" : "business");
+      }
+
+      function isInteractiveTarget(el) {
+        return Boolean(el && el.closest && el.closest("a, button"));
+      }
+
+      if (viewport && card3d) {
+        viewport.addEventListener("mousedown", function(e) {
+          if (isInteractiveTarget(e.target)) return;
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startRotX = rotX;
+          startRotY = rotY;
+          viewport.classList.add("dragging");
+          card3d.classList.add("no-transition");
+        });
+
+        window.addEventListener("mousemove", function(e) {
+          if (!isDragging) return;
+          rotY = startRotY + (e.clientX - startX) * 0.55;
+          rotX = Math.max(-65, Math.min(65, startRotX - (e.clientY - startY) * 0.45));
+          applyCardTransform();
+        });
+
+        window.addEventListener("mouseup", function() {
+          if (!isDragging) return;
+          isDragging = false;
+          viewport.classList.remove("dragging");
+          card3d.classList.remove("no-transition");
+        });
+
+        viewport.addEventListener("touchstart", function(e) {
+          if (isInteractiveTarget(e.target) || !e.touches || e.touches.length !== 1) return;
+          isDragging = true;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startRotX = rotX;
+          startRotY = rotY;
+          card3d.classList.add("no-transition");
+          if (e.cancelable) e.preventDefault();
+        }, { passive: false });
+
+        window.addEventListener("touchmove", function(e) {
+          if (!isDragging || !e.touches || e.touches.length !== 1) return;
+          if (e.cancelable) e.preventDefault();
+          rotY = startRotY + (e.touches[0].clientX - startX) * 0.65;
+          rotX = Math.max(-65, Math.min(65, startRotX - (e.touches[0].clientY - startY) * 0.5));
+          applyCardTransform();
+        }, { passive: false });
+
+        window.addEventListener("touchend", function() {
+          if (!isDragging) return;
+          isDragging = false;
+          card3d.classList.remove("no-transition");
+        });
+
+        viewport.addEventListener("dblclick", function(e) {
+          if (!isInteractiveTarget(e.target)) toggleFace();
+        });
+      }
+
+      var faceBtns = document.querySelectorAll(".face-switch-btn");
+      for (var fb = 0; fb < faceBtns.length; fb++) {
+        faceBtns[fb].addEventListener("click", function(e) {
+          e.stopPropagation();
+          flipToSide(this.getAttribute("data-target-face"));
+        });
+      }
+
+      var flipBtns = document.querySelectorAll(".flip-card-trigger");
+      for (var f = 0; f < flipBtns.length; f++) {
+        flipBtns[f].addEventListener("click", function(e) {
+          e.stopPropagation();
+          toggleFace();
+        });
+      }
+
+      var vcfTriggers = document.querySelectorAll(".download-vcf-trigger");
+      for (var v = 0; v < vcfTriggers.length; v++) {
+        vcfTriggers[v].addEventListener("click", function(e) {
+          e.stopPropagation();
+          var blob = new Blob([VCARD_PAYLOAD], { type: "text/vcard;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "TYR_Caleb_Holcomb.vcf";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+        });
+      }
+
+      var shareTriggers = document.querySelectorAll(".share-card-trigger");
+      for (var s = 0; s < shareTriggers.length; s++) {
+        shareTriggers[s].addEventListener("click", function(e) {
+          e.stopPropagation();
+          var btn = e.currentTarget;
+          var orig = btn.innerHTML;
+          function showCopied() {
+            btn.innerHTML = "✓ Copied";
+            setTimeout(function() { btn.innerHTML = orig; }, 2000);
+          }
+          var shareUrl = window.location.href;
+          if (navigator.share) {
+            navigator.share({
+              title: "Caleb Holcomb — TYR Personal & Business 3D Card",
+              text: "Nine Realms Personal & Business 3D Card: TYR Technical Consulting",
+              url: shareUrl
+            }).catch(function() {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(showCopied).catch(showCopied);
+          } else {
+            showCopied();
+          }
+        });
+      }
+
+      var guideOverlay = document.getElementById("omni-guide-overlay");
+      if (guideOverlay) {
+        var dismissGuide = function() { guideOverlay.classList.add("faded-out"); };
+        setTimeout(dismissGuide, 3000);
+        if (viewport) {
+          viewport.addEventListener("mousedown", dismissGuide, { once: true });
+          viewport.addEventListener("touchstart", dismissGuide, { once: true });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

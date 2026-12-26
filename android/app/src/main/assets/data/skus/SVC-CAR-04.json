@@ -1,0 +1,28 @@
+{
+  "page": 2,
+  "cardIndex": 0,
+  "realm": "alfheim",
+  "runePill": "ᚨ ALFHEIM",
+  "meaning": "Executive Intellect",
+  "title": "Alfheim Resume & Bid Overhaul",
+  "price": "$165",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚨ Alfheim"
+    ],
+    [
+      "Hosting",
+      "PDF & Markdown Deliverable"
+    ],
+    [
+      "Turnaround",
+      "48h Delivery"
+    ]
+  ],
+  "badge": "Executive Asset",
+  "specTag": "ATS Compliant • Clean Typography",
+  "sku": "SVC-CAR-04",
+  "themeClass": "theme-alfheim"
+}

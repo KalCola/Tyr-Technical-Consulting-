@@ -16,8 +16,29 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-
+        uses: actions/checkout@v5
+      - name: Storefront integrity
+        run: node scripts/storefront-integrity.mjs
+      - name: Prevention checks (undefined functions, syntax, cache, intake stub)
+        run: node scripts/prevention.mjs
+      - name: Headless smoke (homepage + intake, stubbed FormSubmit)
+        run: |
+          npm install --no-save puppeteer-core@23
+          CHROME_PATH=$(command -v google-chrome || command -v chromium || command -v chromium-browser) node scripts/smoke.mjs
+      - name: UI integrity (one card, proof, footer pills, cache)
+        run: node scripts/ui-integrity.mjs
+      - name: Mobile overflow and fresh-refresh screenshots
+        run: |
+          python3 -m http.server 4173 & sleep 2
+          CHROME_PATH=$(command -v google-chrome || command -v chromium) node scripts/mobile-ui.mjs
+        
+      - name: Upload mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          if-no-files-found: ignore
+          name: mobile-screenshots
+          path: artifacts/mobile
       - name: Guard Pages allowlist drift
         run: |
           python3 - <<'PY'
@@ -25,55 +46,36 @@ jobs:
           deploy_yml = open('.github/workflows/jekyll-gh-pages.yml').read()
           m = re.search(r'for f in ([^;]+); do', deploy_yml)
           if not m:
-              print('Could not extract deploy allowlist from jekyll-gh-pages.yml')
+              print('::error::Could not find Pages deploy allowlist in jekyll-gh-pages.yml')
               sys.exit(1)
           deploy = sorted(x.strip() for x in m.group(1).split())
           verify_yml = open('.github/workflows/pages-verify.yml').read()
           m2 = re.search(r'Upload Pages Artifact.*?path: \|\n((?: {12}\S.*\n?)+)', verify_yml, re.S)
           if not m2:
-              print('Could not extract artifact path list from pages-verify.yml')
+              print('::error::Could not find Pages Verify allowlist')
               sys.exit(1)
           verify = sorted(x.strip().rstrip('/') for x in m2.group(1).splitlines() if x.strip())
           if deploy != verify:
-              print('Pages allowlist drift detected:')
-              print('  deploy (jekyll-gh-pages.yml):', deploy)
-              print('  verify (pages-verify.yml):  ', verify)
+              print('::error::Pages allowlist drift: deploy and verify lists must be updated together.')
+              print('Deploy only:', sorted(set(deploy) - set(verify)))
+              print('Verify only:', sorted(set(verify) - set(deploy)))
               sys.exit(1)
-          print('Pages allowlists match:', deploy)
+          print('Pages deploy/verify allowlists match:', len(deploy), 'entries')
           PY
 
-      - name: Set up Node.js 22
-        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
 
       - name: Verify Web Catalog Integrity
         run: |
-          test -f CNAME || exit 1
-          test -f .nojekyll || exit 1
-          test -f robots.txt || exit 1
-          test -f sitemap.xml || exit 1
-          test -f index.html || exit 1
-          test -f 404.html || exit 1
-          test -f manifest.webmanifest || exit 1
-          test -f sw.js || exit 1
-          test -f css/base.css || exit 1
-          test -f css/deck.css || exit 1
-          test -f css/responsive.css || exit 1
-          test -f js/stripe-checkout.js || exit 1
-          test -f js/forensics.js || exit 1
-          test -f js/growth-kit.js || exit 1
-          test -f js/deck.js || exit 1
-          test -f js/app.js || exit 1
-          test -f assets/3d_card.html || exit 1
-          test -f data/catalog.json || exit 1
-          grep -q 'og:title' index.html || exit 1
-          grep -q 'application/ld+json' index.html || exit 1
-          node --check js/stripe-checkout.js js/forensics.js js/growth-kit.js js/deck.js js/app.js
-          node -e "const c = require('./data/catalog.json'); const count = c.pages.reduce((a, p) => a + (p.services ? p.services.length : 0), 0); console.log('Catalog SKU count:', count); if (count < 36 || !c.realms || c.realms.length < 14) process.exit(1);"
+          test -f data/catalog.json
+          node -e "JSON.parse(require('fs').readFileSync('data/catalog.json','utf8'))"
+          echo "Web Catalog Integrity Check Passed"
 
       - name: Upload Pages Artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@v6
         with:
           name: tyr-storefront-pages
           path: |
@@ -81,12 +83,19 @@ jobs:
             .nojekyll
             robots.txt
             sitemap.xml
-            index.html           
+            index.html
+            examples.html
             404.html
             privacy-policy.html
+            terms.html
+            proof-of-work.html
             digital-business-card-qr-code.html
             static-website-development.html
+            small-business-cybersecurity-consulting.html
             tyr-investment-privacy.html
+            tyros-privacy.html
+            career-conversion-privacy.html
+            llms.txt
             manifest.webmanifest
             sw.js
             css/
@@ -95,3 +104,9 @@ jobs:
             assets/
             components/
             public/
+            icons/
+            .well-known/
+            images/
+            fonts/
+            android/
+            

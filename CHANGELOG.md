@@ -1,4 +1,48 @@
+## 2026-12-25 - Microsoft Clarity CSP subdomain fix (`zvty86o3l2`)
+
+- Added `https://c.clarity.ms` to `img-src` and added `https://u.clarity.ms` and `https://report.clarity.ms` to `connect-src` in `index.html` (explicit subdomains, no wildcard) so Clarity sync pixels, session upload beacons, and error reports are not blocked by CSP.
+
+## 2026-12-23 - Unified card, proof, footer pills (20261223a)
+
+- One storefront card component for featured/problem/catalog; original realm theme, no clipping.
+- Proof box only on samples; homepage proof/evidence removed; drawer Proof kept; footer links are pills only.
+- Cache/SW unified to 20261223a; CI overflow/duplicate + mobile screenshots 360/390/412 fresh and refresh.
+
 # Changelog
+
+All notable changes to TYR Technical Consulting are documented here, newest first.
+
+## 2026-12-22 - v4.25 (PRs #16-#23, corrected)
+
+Correction note: an earlier draft of this section omitted PRs #16-#23, left the storefront-spec notes at the bottom out of date order, and described regressions below as theme polish. That was wrong. This section replaces it, newest first.
+
+### What merged
+- #16 feat: frozen TYR storefront spec - featured six, problem filter, catalog rendering.
+- #17 fix: duplicate dollar sign on catalog cards.
+- #18 Storefront Integrity & Messaging Corrections - wording integrity checks.
+- #19 fix: turnaround target, modal wording, footer duplicate.
+- #20 fix(intake): delete undefined updateStatus, add _replyto + prevention CI - kept.
+- #21 Fix Dec 22 mobile cache, proof card, legal duplicates, header Proof, card theme - partial; see regressions.
+- #22 Fix menu Proof link placement on mobile (follow-up to #21) - drawer Proof kept; no desktop header Proof, matching the Dec 21 baseline.
+- #23 Bump homepage asset version so menu Proof placement loads fresh.
+
+### Regressions introduced Dec 22, corrected in v4.25
+- Storefront cards lost the original realm theme: flat navy/red, no realm number, deliverables hidden behind a toggle, generic CTA. Restored per-realm border/gradient/price pill/CTA, realm pill, visible bullet deliverables, and Select & Start Intake.
+- Footer Privacy Policy pill was lost and duplicate legal hyperlink rows remained. Privacy and OPSEC pills restored; duplicate hyperlink rows removed.
+- Sticky mobile Request a Quote covered cards, proof, footer, and modal content. Removed; the bottom tier bar remains.
+- Hero copy garbling (repeated Domain protection; across the United States the US) corrected.
+- Proof box returned to the original gold/navy theme. Sample/fictional labels remain only on the fictional examples page, where they are accurate.
+## 2026-12-21
+- NAICS aligned to SAM.gov record: 541511 (primary), 541512, 541519, 811210; PSC DA01, DJ01, DF01, DE10, DG10. Removed 541611 from site display (not registered; listed only as proposed in README assessment). Capability statement 811212 flagged as not registered, not added. SAM.gov not edited; add/remove recommendations in README await Caleb approval and renewal-lock check.
+
+- Microsoft Clarity is consent-gated: it loads only after Accept in the consent banner; Decline keeps Clarity off. Google Analytics anonymous measurement and consent choices are described in the Privacy Policy.
+- Added the legal disclaimer / legal reference notice and kept its full text on the Privacy Policy, Terms, and proof-of-work pages rather than as a long homepage footer wall; homepage and secondary-page footers now carry short links and a brief notice.
+- Fixed intake-form timeout handling so a slow submission does not leave the form stuck or silently lose the inquiry.
+- Alignment cleanup: service-area and hours are stated consistently (100% remote across the United States; on-site by appointment only, when agreed in writing, within the Northwest Alabama service area; no public storefront or walk-in address; most-active Tuesday-Friday 10 a.m.-6 p.m. and Saturday 10 a.m.-2 p.m. Central Time, not on-call; 24-hour online inquiry intake only, not 24-hour response). Catalog 24-hour SLA/turnaround claims were softened to most-active-hours targets.
+- Privacy Policy clarified FormSubmit delivery, assistant-mailbox copy, browser localStorage, Google Analytics / consent-gated Microsoft Clarity, Stripe, retention, and deletion requests.
+- Added Terms of Service / Service Agreement Disclosure (scope, flat-rate and hourly work, deliverables and outright client ownership with no lock-in, payment, revisions, liability limits in plain English, and not legal/PE advice). By using the website, submitting intake, or engaging TYR services, visitors agree to the Privacy Policy, Terms, and legal disclaimers; if they do not agree, they should not use, submit, or engage. This does not replace a signed agreement or factual declaration where required. Intake acknowledgement references the Privacy Policy, Terms, and disclaimers.
+- Added anonymized proof-of-work page: "When the internet drops every time it rains" (shared POTS+VDSL2 pair; 52 V dry, 46 V wet, 238 ohm loop resistance; generalized FEC/CRC/UAS telemetry; methods, evidence limits, regulatory framework, honest unresolved status), linked from the homepage and sample deliverables, with sitemap, llms.txt, deploy/verify allowlists, and APK mirrors synced.
+
 
 Newest first, short bullets — the TL;DR of what changed in this repo.
 
@@ -26,3 +70,4 @@ Newest first, short bullets — the TL;DR of what changed in this repo.
 
 - 2026-11-28: Pages components and catalog sync merged (PR #11)
 - 2026-11-15/16: React prototype in src/ last worked on (v3.1.0 era) — now archived, see above
+

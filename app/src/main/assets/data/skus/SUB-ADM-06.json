@@ -1,28 +1,28 @@
 {
-  "page": 5,
+  "page": 6,
   "cardIndex": 2,
   "realm": "alfheim",
-  "runePill": "ᚨ ALFHEIM + ᚷ FORGE",
-  "meaning": "Back-Office Steward • On-Demand Quotes & Forms",
-  "title": "Back-Office Admin & Quote Concierge",
-  "price": "$80–$110",
+  "runePill": "ᚨ ALFHEIM",
+  "meaning": "Digital Chancellor",
+  "title": "Back-Office Admin Concierge",
+  "price": "$95-$135 / mo",
   "priceSub": "Per Month",
   "attrs": [
     [
-      "Personal / Biz",
-      "$80 / $110 Mo"
+      "Norse Realm",
+      "ᚨ Alfheim"
     ],
     [
-      "Tasks Included",
-      "Up to 3 / Mo"
+      "Hosting",
+      "Admin Desk"
     ],
     [
-      "Retained File",
-      "Ledger + Report"
+      "Turnaround",
+      "24h Response"
     ]
   ],
-  "badge": "Deliverable: 3 Admin Builds/Mo + Report",
-  "specTag": "NAICS 541611 • 0 Client PII Kept",
+  "badge": "Admin Retainer",
+  "specTag": "Administrative Automation",
   "sku": "SUB-ADM-06",
   "themeClass": "theme-alfheim"
 }

@@ -3,25 +3,25 @@
   "cardIndex": 1,
   "realm": "asgard",
   "runePill": "ᛉ ASGARD",
-  "meaning": "Fortified Citadel • Domain & Email Identity Shield",
-  "title": "Custom Domain & Protected Email",
-  "price": "$165",
-  "priceSub": "One-Time Setup",
+  "meaning": "DNS & Email Armor",
+  "title": "Asgard Domain & Email Shield",
+  "price": "$175",
+  "priceSub": "One-Time",
   "attrs": [
     [
       "Norse Realm",
       "ᛉ Asgard"
     ],
     [
-      "Protection",
-      "Anti-Spoof Lock"
+      "Hosting",
+      "Cloudflare / Registrar DNS"
     ],
     [
       "Turnaround",
-      "24–48 Hours"
+      "24–48h Delivery"
     ]
   ],
-  "badge": "Deliverable: Domain + Locked Email",
+  "badge": "Defensive Security",
   "specTag": "SPF • DKIM • DMARC • DNSSEC",
   "sku": "SVC-DOM-02",
   "themeClass": "theme-asgard"

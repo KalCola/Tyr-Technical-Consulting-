@@ -1,28 +1,28 @@
 {
-  "page": 4,
+  "page": 5,
   "cardIndex": 1,
   "realm": "asgard",
-  "runePill": "ᛉ ASGARD WATCHTOWER",
-  "meaning": "Bifröst Shield • Continuous Domain & Inbox Watch",
-  "title": "Domain & Email Shield Plan",
-  "price": "$65–$85",
+  "runePill": "ᛉ ASGARD",
+  "meaning": "Citadel Watchman",
+  "title": "Domain & Email Shield Retainer",
+  "price": "$75-$95 / mo",
   "priceSub": "Per Month",
   "attrs": [
     [
-      "Personal Tier",
-      "$65 / Month"
+      "Norse Realm",
+      "ᛉ Asgard"
     ],
     [
-      "Business Tier",
-      "$85 / Month"
+      "Hosting",
+      "Security Sentinel"
     ],
     [
-      "Protection",
-      "Monthly Scan"
+      "Turnaround",
+      "Same-Day SLA"
     ]
   ],
-  "badge": "Deliverability & Breach Scan",
-  "specTag": "NAICS 541512 • DNS Shield",
+  "badge": "Security Retainer",
+  "specTag": "DMARC Analysis • DNS Sentinel",
   "sku": "SUB-DOM-02",
   "themeClass": "theme-asgard"
 }

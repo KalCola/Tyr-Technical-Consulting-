@@ -1,0 +1,28 @@
+{
+  "page": 5,
+  "cardIndex": 1,
+  "realm": "asgard",
+  "runePill": "ᛉ ASGARD",
+  "meaning": "Citadel Watchman",
+  "title": "Domain & Email Shield Retainer",
+  "price": "$75-$95 / mo",
+  "priceSub": "Per Month",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛉ Asgard"
+    ],
+    [
+      "Hosting",
+      "Security Sentinel"
+    ],
+    [
+      "Turnaround",
+      "Same-Day SLA"
+    ]
+  ],
+  "badge": "Security Retainer",
+  "specTag": "DMARC Analysis • DNS Sentinel",
+  "sku": "SUB-DOM-02",
+  "themeClass": "theme-asgard"
+}

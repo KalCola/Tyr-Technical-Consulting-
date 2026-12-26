@@ -1,0 +1,28 @@
+{
+  "page": 4,
+  "cardIndex": 4,
+  "realm": "ivaldis-workshop",
+  "runePill": "ᛚ ÍVALDI'S WORKSHOP",
+  "meaning": "Ívaldi's Workshop • Modular Web Craft",
+  "title": "Skíðblaðnir 3-Section Starter Landing Page",
+  "price": "$185",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᛚ Ívaldi's Workshop"
+    ],
+    [
+      "Hosting",
+      "$0/Mo Static"
+    ],
+    [
+      "Turnaround",
+      "24–48 Hours"
+    ]
+  ],
+  "badge": "3-Section Site",
+  "specTag": "Responsive • SEO",
+  "sku": "WEB-ST-02",
+  "themeClass": "theme-ivaldis-workshop"
+}

@@ -1,0 +1,28 @@
+{
+  "page": 3,
+  "cardIndex": 2,
+  "realm": "jotunheim",
+  "runePill": "ᚦ JOTUNHEIM",
+  "meaning": "Titan Challenger",
+  "title": "Jotunheim Billing & ISP Dispute Kit",
+  "price": "$195",
+  "priceSub": "One-Time",
+  "attrs": [
+    [
+      "Norse Realm",
+      "ᚦ Jotunheim"
+    ],
+    [
+      "Hosting",
+      "Dispute Dossier"
+    ],
+    [
+      "Turnaround",
+      "48h Delivery"
+    ]
+  ],
+  "badge": "Consumer Defense",
+  "specTag": "Statutory Dispute Package",
+  "sku": "SVC-AUD-09",
+  "themeClass": "theme-jotunheim"
+}

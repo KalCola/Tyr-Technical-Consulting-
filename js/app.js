@@ -39,7 +39,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((err) => {
+      navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch((err) => {
         console.log('SW registration skipped:', err);
       });
     });
