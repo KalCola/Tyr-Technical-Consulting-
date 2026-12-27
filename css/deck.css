@@ -1452,3 +1452,16 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .card[data-realm]{border:2px solid var(--card-pri,#d4af37)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--card-pri,#d4af37) 24%,#0a1120),#070d18 55%,color-mix(in srgb,var(--card-sec,#f59e0b) 20%,#0a1120))!important;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 28px color-mix(in srgb,var(--card-pri,#d4af37) 22%,transparent)!important}
 
 .directory-heading{grid-column:1/-1;color:var(--text-gold,#d4af37);margin:1.2rem 0 .2rem;font-size:1.3rem}
+/* Dec 27 audit: mobile realm-tag wrapping & dark FAQ toggle */
+.lower-faq-toggle summary::-webkit-details-marker { display: none; }
+.lower-faq-toggle[open] summary { border-bottom: 1px solid rgba(220, 38, 38, 0.35); border-radius: 12px 12px 0 0; }
+@media (max-width: 640px) {
+  .sku-line { flex-wrap: wrap; gap: 4px; }
+  .rune-pill,
+  .storefront-card .rune-pill {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    line-height: 1.25;
+  }
+}
