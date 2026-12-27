@@ -272,7 +272,7 @@ fun AboutTyrView(
                             val creds = """
                                 Entity: TYR Technical Consulting (Caleb TR Holcomb d/b/a TYR)
                                 Primary NAICS: 541512 (Computer Systems Design Services)
-                                Secondary NAICS: 541611 (Administrative & General Management Consulting)
+                                Secondary NAICS: 541512 (Computer Systems Design), 541519 (Other Computer Related Services)
                                 Federal EIN: ${TyrCatalog.ein}
                                 Service Area: Northwest Alabama & Nationwide Remote
                                 Contact: ${TyrCatalog.email} | ${TyrCatalog.phone}
@@ -291,7 +291,7 @@ fun AboutTyrView(
 
                 CredentialRowItem("Operating Entity", "Caleb TR Holcomb d/b/a TYR")
                 CredentialRowItem("Primary NAICS Code", "541512 — Computer Systems Design Services")
-                CredentialRowItem("Secondary NAICS Code", "541611 — Admin & General Management Consulting")
+                CredentialRowItem("Secondary NAICS Codes", "541512 — Computer Systems Design; 541519 — Other Computer Related Services")
                 CredentialRowItem("Federal Tax ID (EIN)", TyrCatalog.ein)
                 CredentialRowItem("Jurisdiction & Scope", "Northwest Alabama & Nationwide Remote (US)")
                 CredentialRowItem("Cryptographic Standard", "Argon2id + SHA-384 Integrity Verification")
