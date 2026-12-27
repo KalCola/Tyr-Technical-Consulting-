@@ -1,37 +1,56 @@
-# Security Policy & SOC 2 Compliance
+# Security Policy
 
-## 1. Compliance Baseline & Zero-Custody Doctrine
+## Scope & Compliance Statement
 
-**TYR Protocol** is engineered under a strict **Zero-Custody Confidentiality Doctrine** aligned with **AICPA SOC 2 Type II Trust Services Criteria**:
+**TYR Technical Consulting** (EIN: 42-XXX-X843) is a sole-proprietorship technical consulting practice.
 
-- **Security (CC6.1 - CC6.7)**: Strict Transport Security (TLS 1.3 / TLS 1.2) enforced via Android Network Security Configuration (`cleartextTrafficPermitted="false"`). Backup data extraction is explicitly disabled across all application domains (`data-extraction-rules.xml` and `backup_rules.xml`).
-- **Confidentiality (C1.1 - C1.2)**: Zero raw financial statements or customer banking credentials retained. All consultation intake artifacts and client work records are handled in volatile, air-gapped memory and purged upon deliverable acceptance.
-- **Availability (A1.1 - A1.2)**: Core services, the Elder Edda lore vault, and generative prompt synthesis maintain 100% offline fallback capabilities with zero external cloud or network lock-in.
-- **Processing Integrity (PI1.1 - PI1.2)**: Deterministic work order hashing (`WO-YYYYMMDD-XX`). Dynamic Code Loading (DCL) of external executable bytecode (`.dex`, `.jar`, `.so`) is strictly prohibited.
-- **Privacy (P1.1 - P8.1)**: Zero third-party ad networks, tracking beacons, or telemetry harvesting SDKs. The application provides an interactive, one-tap local cache and metric purge mechanism.
+> **Important:** TYR Technical Consulting is **NOT SOC 2 certified, SOC 2 audited, SOC 2 compliant, or SOC 2 attested** (Type I or Type II). We do not hold ISO 27001 or other third-party security certifications. Statements on this page describe our actual, evidence-based operational controls and third-party service dependencies across our active surfaces.
 
 ---
 
-## 2. Google Play & Android Security Hygiene
+## 1. Surface (a): Website (`tyrprotocol.pro`)
 
-- **Least-Privilege Permissions**: The application requests only the install-time `INTERNET` permission. Invasive runtime permissions (such as `READ_EXTERNAL_STORAGE`, `SEND_SMS`, or `READ_CALL_LOG`) are completely absent.
-- **Zero Advertising SDKs**: Compliant with the Google Play Creator Program.
-- **Clean Metadata**: App titles and descriptors adhere to Google Play Developer Program policies ($\le 30$ characters, no prohibited buzzwords or misleading claims).
-- **Universal Multi-Architecture Verification**: Compiled and verified for `arm64-v8a`, `armeabi-v7a`, and `x86_64` native architectures in a single universal binary.
+- **Hosting & DNS**: Static site hosted on **GitHub Pages** with DNS managed via **Dynadot**. TLS/HTTPS is enforced by GitHub Pages.
+- **Content Security Policy (CSP)**: Meta CSP restricts script, style, font, image, and connect sources to approved origins (including Google Tag/Analytics, Microsoft Clarity, FormSubmit, and Stripe).
+- **Forms & Intake**: Contact and intake forms submit via **FormSubmit** (`formsubmit.co`). Intake details are transmitted to `tyr@tyrprotocol.pro` for manual review. Do not submit passwords, payment card numbers, or SSNs through website forms.
+- **Payments**: All payments are processed externally through **Stripe Hosted Checkout**. TYR Technical Consulting does not collect, process, or store raw payment card details on `tyrprotocol.pro`.
+- **Browser Storage (`localStorage`)**: Used solely for client-side convenience (such as local work-order drafts/history capped at 50 entries and UI preferences). Users may clear site storage in their browser at any time.
+- **Analytics & Consent**: Uses Google tag / GA4 & Google Ads (`GT-PZZMQNH9` / `G-15V05RL7XF`) and **Microsoft Clarity** (`zvty86o3l2`) configured with **Google Consent Mode v2**. Third-party analytics and session telemetry services are therefore active subject to consent settings and browser controls.
 
 ---
 
-## 3. Reporting a Vulnerability
+## 2. Surface (b): Android Apps (Closed Testing under TYR Dev)
 
-We take the security and integrity of our codebase seriously. If you identify a potential security vulnerability:
+Two Android applications are maintained under the **TYR Dev** developer account in closed testing:
+
+1. **Career Conversion** (`pro.tyrprotocol.careerconversion`)
+2. **TYR Investment**
+
+- **WebView & Transport Hygiene**: Apps enforce HTTPS (`cleartextTrafficPermitted="false"`) via Android Network Security Configuration and disable automatic backup extraction where configured (`data-extraction-rules.xml` and `backup_rules.xml`).
+- **Permissions**: Kept to minimum required install-time permissions (such as `INTERNET`). Dynamic Code Loading (DCL) of external executable bytecode (`.dex`, `.jar`, `.so`) is not used.
+- **Third-Party Services**: Because apps may load web assets or link to external services (such as Stripe Hosted Checkout or FormSubmit), standard web/third-party service disclosures apply.
+
+---
+
+## 3. Surface (c): Shared Operational Security Controls
+
+- **Key Platforms**: Source code, CI/CD, and hosting run on **GitHub**; business email and documents run on **Microsoft 365 (M365)**; payments run on **Stripe**; domain registration and DNS run on **Dynadot**.
+- **Access & MFA**: Multi-factor authentication (MFA) and offline recovery codes are maintained on primary administrative accounts across GitHub, M365, Stripe, and Dynadot.
+- **CI/CD Hygiene**: GitHub Actions workflows pin third-party actions to full commit SHAs where applicable, and dependency updates are rate-limited and reviewed via Renovate before merging.
+- **Client File Handling**: Any client files provided during an engagement are used for temporary review and retained only as approved by the client, then deleted upon project completion or request.
+
+---
+
+## 4. Reporting a Vulnerability
+
+If you identify a potential security vulnerability in `tyrprotocol.pro`, this repository, or either TYR Dev Android application:
 
 1. **Do NOT open a public GitHub issue.**
-2. Email full technical details and reproduction steps directly to:
-   **tyr@tyrprotocol.pro**
+2. Email full technical details and reproduction steps directly to: **tyr@tyrprotocol.pro**
 3. Include:
-   - Affected file, component, or endpoint
+   - Affected surface, file, component, or URL
    - Step-by-step reproduction instructions or proof-of-concept
-   - Impact assessment
-4. **Response SLA**:
+   - Potential impact assessment
+4. **Response Target**:
    - Initial acknowledgement: within 24 hours.
-   - Remediation and release: within 72 hours for critical issues.
+   - Triage and remediation plan: within 72 hours for critical issues.
