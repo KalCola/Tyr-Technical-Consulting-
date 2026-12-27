@@ -321,7 +321,7 @@ object GrowthMarketingManager {
         "URL;TYPE=WORK:https://tyrprotocol.pro",
         "URL;TYPE=GitHub:https://github.com/kalcola/tyrs-technical-consultation-",
         "ADR;TYPE=WORK:;;;Northwest Alabama;AL;;United States",
-        "NOTE:NAICS 541512 & 541611. 100% Remote & Northwest Alabama. Zero-Custody 0-Day Data Purge.",
+        "NOTE:NAICS 541511, 541512 & 541519. 100% Remote & Northwest Alabama. Zero-Custody 0-Day Data Purge.",
         "END:VCARD"
     ).joinToString("\r\n")
 
@@ -414,7 +414,7 @@ object GrowthMarketingManager {
             id = "gbp_cats",
             title = "Primary Category: Computer Support & IT Consultant",
             cost = "$0",
-            detail = "Add Web Designer & Management Consultant (NAICS 541512 & 541611) + add all 31 SKUs under Products."
+            detail = "Add Web Designer & Management Consultant (NAICS 541511, 541512 & 541519) + add all 31 SKUs under Products."
         ),
         GbpChecklistItem(
             id = "apple_connect",
@@ -529,7 +529,7 @@ object GrowthMarketingManager {
 
         return when (channel) {
             GrowthChannel.NEXTDOOR -> buildString {
-                appendLine("Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or creeping vendor bills, I run TYR Technical Consulting (NAICS 541512 & 541611).")
+                appendLine("Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or creeping vendor bills, I run TYR Technical Consulting (NAICS 541511, 541512 & 541519).")
                 appendLine()
                 appendLine("Featured offer: $title ($price) — zero recurring platform hostage fees and 100% master code ownership.")
                 if (refLine.isNotBlank()) appendLine(refLine)
@@ -550,7 +550,7 @@ object GrowthMarketingManager {
             GrowthChannel.EMAIL -> buildString {
                 appendLine("Subject: TYR Technical Consulting — $title ($price)")
                 appendLine()
-                appendLine("Sharing a direct brief for $title ($price, NAICS 541512 / 541611). Every deliverable ships with 100% client master ownership, SHA-384 receipts, and zero mandatory recurring platform fees.")
+                appendLine("Sharing a direct brief for $title ($price, NAICS 541511 / 541512 / 541519). Every deliverable ships with 100% client master ownership, SHA-384 receipts, and zero mandatory recurring platform fees.")
                 if (refLine.isNotBlank()) {
                     appendLine()
                     appendLine(refLine)
@@ -595,7 +595,7 @@ object GrowthMarketingManager {
             <div class="sheet">
               <div class="top">
                 <div><div class="brand">ᛏ TYR TECHNICAL CONSULTING</div><div class="sub">CALEB TR HOLCOMB d/b/a TYR • Northwest Alabama &amp; Remote</div></div>
-                <div style="font-family:monospace;font-size:10px;font-weight:800;">NAICS 541512 / 541611</div>
+                <div style="font-family:monospace;font-size:10px;font-weight:800;">NAICS 541511 / 541512 / 541519</div>
               </div>
               <div class="grid">
                 <div style="flex:1;">
