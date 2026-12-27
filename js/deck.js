@@ -2154,7 +2154,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
   function saveOrder(order) {
     const orders = getStoredOrders();
     orders.unshift(order);
-    localStorage.setItem('tyr_work_orders', JSON.stringify(orders));
+    localStorage.setItem('tyr_work_orders', JSON.stringify(orders.slice(0, 50)));
   }
 
   function buildOrderDispatchLinks(order) {

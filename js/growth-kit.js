@@ -26,7 +26,7 @@
     'URL;TYPE=WORK:https://tyrprotocol.pro',
     'URL;TYPE=GitHub:https://github.com/kalcola/tyrs-technical-consultation-',
     'ADR;TYPE=WORK:;;;Northwest Alabama;AL;;United States',
-    'NOTE:SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512. 100% Remote & Northwest Alabama. 24-hour inquiry intake only (not 24-hour response or on-call) SMS/Email; Voice By Appointment Only. Zero-Custody 0-Day Data Purge.',
+    'NOTE:SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210. 100% Remote & Northwest Alabama. 24-hour inquiry intake only (not 24-hour response or on-call) SMS/Email; Voice By Appointment Only. Temporary review with client-approved retention.',
     'END:VCARD'
   ].join('\r\n');
 
@@ -362,7 +362,7 @@
     const refSnippet = includeRef ? `Use referral code ${getOwnReferralCode()} for a 10% Welcome Credit.` : '';
 
     if (channel === 'NEXTDOOR') {
-      return `Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or bloated vendor bills, I run TYR Technical Consulting (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512).\n\nFeatured offer: ${title} (${price}) — zero recurring platform hostage fees and 100% master code ownership.\n${refSnippet}\n\nInspect full transparent pricing & run a free 60s audit here: ${link} or text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call); voice by appt).`;
+      return `Hey Northwest Alabama neighbors — if you're a local tradesperson, small business, or independent contractor tired of $30–$100/mo website builders or bloated vendor bills, I run TYR Technical Consulting (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210).\n\nFeatured offer: ${title} (${price}) — zero recurring platform hostage fees and 100% master code ownership.\n${refSnippet}\n\nInspect full transparent pricing & run a free 60s audit here: ${link} or text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call); voice by appt).`;
     }
     if (channel === 'FACEBOOK') {
       return `[Northwest Alabama & Remote] Hardened Technical & Admin Deliverables — Zero Monthly Hostage Fees\n\n⚡ ${title} — ${price}\n✓ 100% client ownership of code & master files\n✓ Zero-Custody guarantee (0-day raw statement purge)\n✓ Optional 50% deposit / milestone split via Stripe\n${refSnippet ? '✓ ' + refSnippet + '\n' : ''}\nTap to view specs, instant quote cart, or 60s self-audit: ${link}\n💬 Text (659) 666-9099 (24-hour inquiry intake only (not 24-hour response or on-call) • Voice By Appt)`;
@@ -409,7 +409,7 @@
       options: [
         { label: 'Over a year ago — paying mystery creeping vendor fees', scorePenalty: 25, skus: ['SVC-AUD-09', 'SVC-CMD-07'] },
         { label: 'Need organized tax-ready Schedule C & legacy vault', scorePenalty: 15, skus: ['SVC-TAX-13', 'SVC-VLT-08'] },
-        { label: 'Audited quarterly with 0-day statement hygiene', scorePenalty: 0, skus: [] }
+        { label: 'Audited quarterly with temporary review and client-approved retention', scorePenalty: 0, skus: [] }
       ]
     }
   ];
@@ -464,8 +464,8 @@
       headline: 'Clawed Back $74/mo in ISP/SaaS Creep + Clean Schedule C Ledger',
       sku: 'SVC-AUD-09 + SVC-TAX-13',
       beforeState: 'Unchecked telecom surcharges & uncategorized receipts causing tax-season friction.',
-      deliverable: 'ISP fee dispute escalation script + offline CSV/MD Schedule C ledger (0-day statement purge).',
-      verifiedOutcome: '$888/yr recurring overhead cut • Zero raw bank files retained on disk.'
+      deliverable: 'ISP fee dispute escalation script + offline CSV/MD Schedule C ledger (temporary review with client-approved retention).',
+      verifiedOutcome: '$888/yr recurring overhead cut • No permanent raw bank statement archive retained.'
     },
     {
       id: 'CS-NWA-04',
@@ -490,7 +490,7 @@
       id: 'gbp_cats',
       title: 'Set Primary Category: Computer Support & Services / IT Consultant',
       cost: '$0',
-      detail: 'Add secondary categories "Web Designer" & "Business Management Consultant" (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210 & 541512) + paste all 31 SKUs into Products.'
+      detail: 'Add secondary categories "Web Designer" & "Business Management Consultant" (SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210) + paste all 31 SKUs into Products.'
     },
     {
       id: 'apple_connect',
@@ -574,7 +574,7 @@
       <div class="offer">${skuTitle || 'Zero-Lock-In Websites, Domain Shield & Expense Audits'} ${skuPrice ? '— ' + skuPrice : ''}</div>
       <ul>
         <li><strong>$0/mo Platform Lock-In:</strong> 100% client master code &amp; file ownership.</li>
-        <li><strong>Zero-Custody Guarantee:</strong> Raw statements purged (0-Day). SHA-384 receipts.</li>
+        <li><strong>Zero-Custody Guarantee:</strong> Temporary review with client-approved retention. SHA-384 receipts.</li>
         <li><strong>Flexible Settlement:</strong> 100%, 50% Deposit, or Milestone splits via Stripe.</li>
       </ul>
       <div class="badge">${refLine}</div>
