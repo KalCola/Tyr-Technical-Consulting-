@@ -5,6 +5,9 @@
   ],
   "prConcurrentLimit": 3,
   "prHourlyLimit": 2,
+  "ignoreDeps": [
+    "arm64-v8a:armeabi-v7a"
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": ["major"],
