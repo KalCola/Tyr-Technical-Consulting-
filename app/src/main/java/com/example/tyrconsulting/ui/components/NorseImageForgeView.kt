@@ -1066,7 +1066,7 @@ fun NorseImageForgeView(
                     Text(
                         "• Týr (ᛏ Tiwaz): Eldest son of sky father traditions, Týr pledged his right hand into the jaws of the wolf Fenrir on the desolate isle of Lyngvi so the gods could test the silken chain Gleipnir. When Fenrir found he was bound forever, he bit off Týr's hand. Týr represents the supreme law of inviolable oaths: true justice requires personal sacrifice and moral fortitude.\n\n" +
                                 "• Freyja (ᚠ Fehu): Chief goddess of the Vanir clan and Lady of Fólkvangr ('Field of the Folk'). She commands the feathered falcon cloak (Valshamr), enabling inter-realm flight, and wears Brísingamen, the blazing solar torc crafted by the four Alfrigg smiths. As recipient of half of all fallen heroes, Freyja harmonizes martial bravery with generative abundance, wealth (Fehu), and love.\n\n" +
-                                "• Syncretic Alliance: In the historic peace between the Aesir and Vanir, Týr's lawful integrity and Freyja's boundless prosperity unite. In our consulting practice, this informs our dual mandate: rock-solid defensive governance (NAICS 541512) paired with active administrative and operational growth (NAICS 541611).",
+                                "• Syncretic Alliance: In the historic peace between the Aesir and Vanir, Týr's lawful integrity and Freyja's boundless prosperity unite. In our consulting practice, this informs our dual mandate: rock-solid defensive governance (NAICS 541512) paired with custom engineering and related IT services (NAICS 541511, 541519).",
                         color = TextSecondary,
                         fontSize = 11.sp,
                         lineHeight = 17.sp
