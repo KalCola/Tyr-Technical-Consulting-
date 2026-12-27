@@ -129,7 +129,7 @@ data class StripeTransactionRecord(
     val gatewayMode: String,
     val pciComplianceBadge: String = "PCI-DSS v4.0 SAQ-A • Zero Raw PAN/CVV Stored",
     val sha384IntegrityHash: String,
-    val scheduleCCategory: String = "NAICS 541512 & 541611 • Gross Receipts (Line 1)",
+    val scheduleCCategory: String = "NAICS 541511, 541512 & 541519 • Gross Receipts (Line 1)",
     val intrusionStatus: String = "VERIFIED_AUTHORIZED"
 ) {
     val formattedTotalToday: String
@@ -965,7 +965,7 @@ object StripePaymentManager {
             appendLine("====================================================")
             appendLine("Merchant:      ${TyrCatalog.legalName}")
             appendLine("Organization:  ${TyrCatalog.organizationName}")
-            appendLine("NAICS / EIN:   541512 & 541611 | ${TyrCatalog.ein}")
+            appendLine("NAICS / EIN:   541511, 541512 & 541519 | ${TyrCatalog.ein}")
             appendLine("Location:      ${TyrCatalog.location}")
             appendLine("----------------------------------------------------")
             appendLine("Receipt No:    ${record.receiptNumber}")
@@ -1010,7 +1010,7 @@ object StripePaymentManager {
             appendLine("# TYR Protocol — Commercial Transaction & Digital Receipt Audit Ledger ($year)")
             appendLine()
             appendLine("- **Entity:** ${TyrCatalog.legalName} (${TyrCatalog.organizationName})")
-            appendLine("- **NAICS Codes:** 541512 & 541611 | **EIN:** ${TyrCatalog.ein}")
+            appendLine("- **NAICS Codes:** 541511, 541512 & 541519 | **EIN:** ${TyrCatalog.ein}")
             appendLine("- **Cryptographic Baseline:** Deterministic `SHA-384` (96-char hex digest)")
             appendLine("- **PCI-DSS Posture:** v4.0 SAQ-A Tokenized Gateway (0 Raw PAN/CVV Stored)")
             appendLine()
