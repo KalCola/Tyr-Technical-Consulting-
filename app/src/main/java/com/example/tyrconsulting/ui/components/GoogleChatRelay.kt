@@ -406,7 +406,7 @@ class GoogleChatRelayViewModel : ViewModel() {
         val covenantWidget = JSONObject()
         val covDecorated = JSONObject()
         covDecorated.put("topLabel", "Statutory & Privacy Safeguard")
-        covDecorated.put("text", "0 Raw Financial Data Stored • 0-Day Purge • NAICS 541512 & 541611")
+        covDecorated.put("text", "0 Raw Financial Data Stored • 0-Day Purge • NAICS 541511, 541512 & 541519")
         covenantWidget.put("decoratedText", covDecorated)
         widgets.put(covenantWidget)
 

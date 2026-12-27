@@ -105,7 +105,7 @@ fun OmniBusinessCard(
             )
             putExtra(
                 ContactsContract.Intents.Insert.NOTES,
-                "TYR Protocol (NAICS 541512 & 541611) • Northwest Alabama & Nationwide Remote • Zero-Custody 0-Day Data Purge"
+                "TYR Protocol (NAICS 541511, 541512 & 541519) • Northwest Alabama & Nationwide Remote • Zero-Custody 0-Day Data Purge"
             )
         }
         safeStartActivity(context, contactIntent, fallbackCopyText = GrowthMarketingManager.vCardPayload)
@@ -115,7 +115,7 @@ fun OmniBusinessCard(
         val modeQuery = if (showingBackFace) "business" else "personal"
         val shareText = buildString {
             appendLine("TYR Technical Consulting — Caleb TR Holcomb")
-            appendLine("NAICS 541512 & 541611 • Northwest Alabama & US Remote")
+            appendLine("NAICS 541511, 541512 & 541519 • Northwest Alabama & US Remote")
             appendLine("Direct Line: ${TyrCatalog.phone}")
             appendLine("Work: ${TyrCatalog.email} | Personal: colacal43@gmail.com")
             appendLine("Storefront & 3D Card: https://tyrprotocol.pro/?mode=$modeQuery")

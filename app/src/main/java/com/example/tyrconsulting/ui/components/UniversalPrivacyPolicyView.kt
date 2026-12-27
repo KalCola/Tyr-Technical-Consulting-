@@ -61,7 +61,7 @@ fun UniversalPrivacyPolicyView(
                 bullets = listOf(
                     "This Master Privacy Policy governs all digital properties, mobile applications, web storefronts, and software engineering services operated by Caleb TR Holcomb d/b/a TYR Technical Consulting ('TYR', 'we', 'our').",
                     "Covered Platforms: (a) The TYR Protocol Business Storefront Website (https://tyrprotocol.pro and associated subdomains), (b) The TYR Protocol Android & Google Play Store Application (package ID: pro.tyrprotocol.storefront and related mobile releases), and (c) Custom software development, scripts, automation pipelines, and technical consulting engagements.",
-                    "Jurisdiction & Entity: Operated from Northwest Alabama with 100% remote digital delivery nationwide across the United States (NAICS 541512 & 541611)."
+                    "Jurisdiction & Entity: Operated from Northwest Alabama with 100% remote digital delivery nationwide across the United States (NAICS 541511, 541512 & 541519)."
                 )
             ),
             PrivacyPolicySection(
@@ -142,7 +142,7 @@ fun UniversalPrivacyPolicyView(
         appendLine("# MASTER PRIVACY POLICY — TYR TECHNICAL CONSULTING")
         appendLine("**Effective Date:** $effectiveDate")
         appendLine("**Canonical Policy URL:** $canonicalPolicyUrl")
-        appendLine("**Entity:** Caleb TR Holcomb d/b/a TYR Technical Consulting (NAICS 541512 & 541611)")
+        appendLine("**Entity:** Caleb TR Holcomb d/b/a TYR Technical Consulting (NAICS 541511, 541512 & 541519)")
         appendLine("**Covered Platforms:** Business Storefront Website, Android & Google Play Apps (`pro.tyrprotocol.storefront`), and Custom Software / AI Development")
         appendLine()
         sections.forEach { sec ->
@@ -165,7 +165,7 @@ fun UniversalPrivacyPolicyView(
         appendLine("</head><body>")
         appendLine("<h1>Master Privacy Policy — TYR Technical Consulting</h1>")
         appendLine("<p><strong>Effective Date:</strong> $effectiveDate<br>")
-        appendLine("<strong>Entity:</strong> Caleb TR Holcomb d/b/a TYR Technical Consulting (NAICS 541512 &amp; 541611)<br>")
+        appendLine("<strong>Entity:</strong> Caleb TR Holcomb d/b/a TYR Technical Consulting (NAICS 541511, 541512 &amp; 541519)<br>")
         appendLine("<strong>Applies To:</strong> Storefront Website (tyrprotocol.pro), Android App (pro.tyrprotocol.storefront), and Custom Software / AI Development.</p>")
         sections.forEach { sec ->
             appendLine("<section><h2>${escapeHtmlEntities(sec.title)}</h2><ul>")

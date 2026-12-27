@@ -78,7 +78,7 @@ private val personalTriadSpecs = listOf(
 private val businessTriadSpecs = listOf(
     TriadSpec(
         tabLabel = "ᛏ Týr",
-        attrs = listOf("NAICS" to "541512 • 541611", "Custody" to "0-Day Purge", "Rates" to "$65–$495 Flat"),
+        attrs = listOf("NAICS" to "541511 • 541512 • 541519", "Custody" to "0-Day Purge", "Rates" to "$65–$495 Flat"),
         heading = "ᛏ TÝR QUALITY — ROOT-CAUSE PRECISION & VERIFIABLE RIGOR",
         body = "Telemetry-first diagnostics and SHA-384 verifiable engineering backed by statutory compliance and clean documentation.",
         accent = MidgardMain
@@ -376,7 +376,7 @@ internal fun BackBusinessCardFace(
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        "NAICS 541512 & 541611 • EIN: ${TyrCatalog.ein}",
+                        "NAICS 541511, 541512 & 541519 • EIN: ${TyrCatalog.ein}",
                         color = TextMuted,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 9.sp

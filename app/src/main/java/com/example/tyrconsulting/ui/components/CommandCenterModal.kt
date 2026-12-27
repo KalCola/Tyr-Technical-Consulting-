@@ -258,7 +258,7 @@ fun CommandCenterModal(
                 icon = "🏛️",
                 title = "About TYR & Principal Architect",
                 category = "OPERATIONS",
-                description = "Principal Systems Architect bio, Indivisible Patron Triad ethos, NAICS 541512/541611 credentials.",
+                description = "Principal Systems Architect bio, Indivisible Patron Triad ethos, NAICS 541511/541512/541519 credentials.",
                 badge = "Sovereign Bio",
                 badgeColor = Color(0xFF7C3AED)
             ),

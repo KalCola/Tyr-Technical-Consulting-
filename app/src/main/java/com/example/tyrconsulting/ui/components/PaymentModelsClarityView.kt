@@ -865,7 +865,7 @@ private fun SowDefenseAndFaqSection(
         buildString {
             appendLine("==================================================")
             appendLine("TYR TECHNICAL CONSULTING — SOW DEFENSE CLAUSE")
-            appendLine("CALEB TR HOLCOMB d/b/a TYR • NAICS 541512 / 541611")
+            appendLine("CALEB TR HOLCOMB d/b/a TYR • NAICS 541511 / 541512 / 541519")
             appendLine("==================================================")
             appendLine("SERVICE SKU: ${currentService.sku}")
             appendLine("NAME: ${currentService.title}")
