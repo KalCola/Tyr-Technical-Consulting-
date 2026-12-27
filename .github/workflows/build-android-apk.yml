@@ -34,8 +34,14 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
         with:
-          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
-      - name: Set up Gradle 9.6.0
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0'
+      - name: Ensure Android 37 SDK path alias
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -n "$SDK_DIR" ] && [ -d "$SDK_DIR/platforms/android-37.0" ] && [ ! -e "$SDK_DIR/platforms/android-37" ]; then
+            ln -s "$SDK_DIR/platforms/android-37.0" "$SDK_DIR/platforms/android-37"
+          fi
+      - name: Set up Gradle 9.9.4
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           gradle-version: '9.9.4'

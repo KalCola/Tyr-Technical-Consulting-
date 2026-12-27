@@ -1,3 +1,7 @@
+## 2026-12-26 - compileSdk 37 and SDK Build Tools 37.0.0 alignment for PR #52
+
+- **PR #52 follow-up (`fix/compile-sdk-37-pr52`):** Bumped `compileSdk` to `37` in `android/app/build.gradle` (keeping `targetSdk 36` and `minSdk 29`) and `app/build.gradle.kts`, and updated `.github/workflows/build-android-apk.yml` to install `platforms;android-37` and `build-tools;37.0.0` (keeping Java 21 and `gradle-version: '9.9.4'`) to align with PR #52's AndroidX bumps (`androidx.core 1.20.0`, `androidx.core-ktx 1.20.0`, `androidx.activity 1.13.1`, `androidx.webkit 1.18.0`).
+  
 ## 2026-12-26 - Renovate dependency rules, AGP 9.5.3 / Gradle 9.6.0, and security/cleanup updates
 
 - **Renovate dependency rules (`fix/renovate-deps-rules`):** Split `abiFilters` into separate `abiFilters.add("arm64-v8a")`, `abiFilters.add("armeabi-v7a")`, and `abiFilters.add("x86_64")` calls in `app/build.gradle.kts` to fix the root cause of the Maven Central 429 false-positive ABI lookup error (`arm64-v8a:armeabi-v7a`) on Dependency Dashboard #31 while keeping `prConcurrentLimit: 3`, `prHourlyLimit: 2`, grouped minor/patch updates, and major updates disabled.
