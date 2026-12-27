@@ -1,6 +1,6 @@
 ## 2026-12-26 - Renovate dependency rules, AGP 9.5.3 / Gradle 9.6.0, and security/cleanup updates
 
-- **Renovate dependency rules (`fix/renovate-deps-rules`)**: Added `"ignoreDeps": ["arm64-v8a:armeabi-v7a"]` to `renovate.json` to resolve the Maven Central 429 false-positive ABI lookup error on Dependency Dashboard #31 while keeping `prConcurrentLimit: 3`, `prHourlyLimit: 2`, grouped minor/patch updates, and major updates disabled.
+- **Renovate dependency rules (`fix/renovate-deps-rules`):** Split `abiFilters` into separate `abiFilters.add("arm64-v8a")`, `abiFilters.add("armeabi-v7a")`, and `abiFilters.add("x86_64")` calls in `app/build.gradle.kts` to fix the root cause of the Maven Central 429 false-positive ABI lookup error (`arm64-v8a:armeabi-v7a`) on Dependency Dashboard #31 while keeping `prConcurrentLimit: 3`, `prHourlyLimit: 2`, grouped minor/patch updates, and major updates disabled.
 - **PR #49**: Upgraded Android Gradle Plugin to `9.5.3`, migrated to `plugins` DSL and `layout.buildDirectory`, bumped `compileSdk`/`targetSdk` to `36` with `tools:targetApi="36"`, updated SDK Build Tools to `36.0.0`, SHA-pinned `gradle/actions/setup-gradle` v6.5.0 locked to Gradle `9.6.0`, and removed deprecation opt-outs.
 - **PR #48**: Rewrote `SECURITY.md`, synced business hours, added `https://*.clarity.ms` CSP wildcard, configured `renovate.json` limits, SHA-pinned `pages-verify.yml`, added a 50-record cap in `js/deck.js`, cleaned up phrasing/NAICS entries in `js/growth-kit.js`, and fixed typos.
 
