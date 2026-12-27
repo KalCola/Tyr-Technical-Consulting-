@@ -26,7 +26,7 @@
     'URL;TYPE=WORK:https://tyrprotocol.pro',
     'URL;TYPE=GitHub:https://github.com/kalcola/tyrs-technical-consultation-',
     'ADR;TYPE=WORK:;;;Northwest Alabama;AL;;United States',
-    'NOTE:SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210. 100% Remote & Northwest Alabama. 24-hour inquiry intake only (not 24-hour response or on-call) SMS/Email; Voice By Appointment Only. Zero-Custody 0-Day Data Purge.',
+    'NOTE:SAM.gov NAICS 541511 (primary) · 541512 · 541519 · 811210. 100% Remote & Northwest Alabama. 24-hour inquiry intake only (not 24-hour response or on-call) SMS/Email; Voice By Appointment Only. Temporary review with client-approved retention.',
     'END:VCARD'
   ].join('\r\n');
 
@@ -409,7 +409,7 @@
       options: [
         { label: 'Over a year ago — paying mystery creeping vendor fees', scorePenalty: 25, skus: ['SVC-AUD-09', 'SVC-CMD-07'] },
         { label: 'Need organized tax-ready Schedule C & legacy vault', scorePenalty: 15, skus: ['SVC-TAX-13', 'SVC-VLT-08'] },
-        { label: 'Audited quarterly with temporary review with client-approved retention', scorePenalty: 0, skus: [] }
+        { label: 'Audited quarterly with temporary review and client-approved retention', scorePenalty: 0, skus: [] }
       ]
     }
   ];
