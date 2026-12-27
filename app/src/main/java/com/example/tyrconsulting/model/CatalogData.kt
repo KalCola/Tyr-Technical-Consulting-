@@ -73,7 +73,7 @@ object TyrCatalog {
     val phone = "(659) 257-8043"
     val phoneRaw = "+16592578043"
     val email = "tyr@tyrprotocol.pro"
-    val naicsCodes = listOf("541512 (Computer Systems Design)", "541611 (Admin & Mgmt Consulting)")
+    val naicsCodes = listOf("541511 (Custom Computer Programming)", "541512 (Computer Systems Design)", "541519 (Other Computer Related Services)")
     val region = "Northwest Alabama & Nationwide Remote"
     val website = "https://tyrprotocol.pro"
 
@@ -451,7 +451,7 @@ object TyrCatalog {
                 "Strict Zero-Custody Guarantee: All client banking statements destroyed within 24 hours of report delivery."
             ),
             badge = "Deliverable: Monthly Savings & Cut Report",
-            specTag = "NAICS 541611 • 0 Raw Data Kept"
+            specTag = "NAICS 541519 • 0 Raw Data Kept"
         ),
         ServiceItem(
             sku = "SUB-BIL-05",
@@ -470,7 +470,7 @@ object TyrCatalog {
                 "Zero raw statement retention — ephemeral audits ensuring complete financial confidentiality."
             ),
             badge = "Deliverable: Rate-Defense Report + Scripts",
-            specTag = "NAICS 541611 • Ephemeral Audit"
+            specTag = "NAICS 541519 • Ephemeral Audit"
         ),
         ServiceItem(
             sku = "SUB-ADM-06",
@@ -489,7 +489,7 @@ object TyrCatalog {
                 "Empowers solo operators to look like high-powered corporate enterprises without hiring full-time staff."
             ),
             badge = "Deliverable: 3 Admin Builds/Mo + Report",
-            specTag = "NAICS 541611 • 0 Client PII Kept"
+            specTag = "NAICS 541519 • 0 Client PII Kept"
         ),
 
         // Page 7: B2B Procurement & Corporate Governance Services
