@@ -1,3 +1,9 @@
+## 2026-12-27 - Full-scope audit remediation (hours, NAICS, mobile realm tags, consent banner, FAQ toggle)
+
+- Synced remaining `Tue–Fri` / `Sat` hours copy across `index.html`, `404.html`, `career-conversion-privacy.html`, `digital-business-card-qr-code.html`, `small-business-cybersecurity-consulting.html`, `static-website-development.html`, `tyr-investment-privacy.html`, `llms.txt`, and `README.md` to canonical `"7 days a week, 9:00 a.m.–5:00 p.m. CT as needed"` (24/7 online intake, 24–72-hour target turnaround).
+- Removed unlisted `541611` and retired `811212` references across Kotlin source files and `README.md`, aligning to active SAM.gov codes (`541511`, `541512`, `541519`).
+- Reworded the homepage Sample pill to `"Samples / Proof of Work"` (service card names untouched), fixed mobile realm-tag wrapping in `css/deck.css`, shrunk the cookie consent banner copy to one plain-English line while preserving all ConsentV2/Clarity hooks, and tucked the lower FAQ and catalog count note under a dark `#060609`/`#dc2626` expandable `<details>` toggle.
+
 ## 2026-12-26 - compileSdk 37 and SDK Build Tools 37.0.0 alignment for PR #52
 
 - **PR #52 follow-up (`fix/compile-sdk-37-pr52`):** Bumped `compileSdk` to `37` in `android/app/build.gradle` (keeping `targetSdk 36` and `minSdk 29`) and `app/build.gradle.kts`, and updated `.github/workflows/build-android-apk.yml` to install `platforms;android-37` and `build-tools;37.0.0` (keeping Java 21 and `gradle-version: '9.9.4'`) to align with PR #52's AndroidX bumps (`androidx.core 1.20.0`, `androidx.core-ktx 1.20.0`, `androidx.activity 1.13.1`, `androidx.webkit 1.18.0`).
