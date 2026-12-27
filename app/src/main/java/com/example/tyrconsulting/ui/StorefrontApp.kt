@@ -1213,7 +1213,7 @@ fun StorefrontApp(initialDeepLinkUri: String? = null) {
                             fontSize = 10.sp
                         )
                         Text(
-                            "NAICS 541512 • 541611 • Zero-Custody Guarantee",
+                            "NAICS 541511 • 541512 • 541519 • Zero-Custody Guarantee",
                             color = TextMuted,
                             fontSize = 9.sp
                         )
