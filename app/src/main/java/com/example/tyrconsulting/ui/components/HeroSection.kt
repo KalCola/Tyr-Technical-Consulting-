@@ -209,7 +209,7 @@ fun HeroSection(
             ) {
                 if (isBusinessMode) {
                     AttrPill("ENTITY", "TYR CONSULTING", AsgardLight, Modifier.weight(1f))
-                    AttrPill("NAICS", "541512 • 541611", VanaheimLight, Modifier.weight(1f))
+                    AttrPill("NAICS", "541511 • 541512 • 541519", VanaheimLight, Modifier.weight(1f))
                     AttrPill("CUSTODY", "0-Day Purge SLA", MidgardMain, Modifier.weight(1f))
                 } else {
                     AttrPill("LEGAL", "CALEB TR HOLCOMB", MidgardMain, Modifier.weight(1f))
