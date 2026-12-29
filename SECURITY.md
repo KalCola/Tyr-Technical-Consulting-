@@ -10,7 +10,7 @@
 
 ## 1. Surface (a): Website (`tyrprotocol.pro`)
 
-- **Hosting & DNS**: Static site hosted on **GitHub Pages** with DNS managed via **Dynadot**. TLS/HTTPS is enforced by GitHub Pages.
+- **Hosting & DNS**: Static site hosted on **Cloudflare Pages** with DNS/proxy via **Cloudflare** (Dynadot registrar only). TLS/HTTPS is enforced by Cloudflare.
 - **Content Security Policy (CSP)**: Meta CSP restricts script, style, font, image, and connect sources to approved origins (including Google Tag/Analytics, Microsoft Clarity, FormSubmit, and Stripe).
 - **Forms & Intake**: Contact and intake forms submit via **FormSubmit** (`formsubmit.co`). Intake details are transmitted to `tyr@tyrprotocol.pro` for manual review. Do not submit passwords, payment card numbers, or SSNs through website forms.
 - **Payments**: All payments are processed externally through **Stripe Hosted Checkout**. TYR Technical Consulting does not collect, process, or store raw payment card details on `tyrprotocol.pro`.
@@ -34,7 +34,7 @@ Two Android applications are maintained under the **TYR Dev** developer account 
 
 ## 3. Surface (c): Shared Operational Security Controls
 
-- **Key Platforms**: Source code, CI/CD, and hosting run on **GitHub**; business email and documents run on **Microsoft 365 (M365)**; payments run on **Stripe**; domain registration and DNS run on **Dynadot**.
+- **Key Platforms**: Source code and CI/CD run on **GitHub**, hosting on **Cloudflare Pages**; business email and documents run on **Microsoft 365 (M365)**; payments run on **Stripe**; domain registration runs on **Dynadot**, DNS/proxy on **Cloudflare**.
 - **Access & MFA**: Multi-factor authentication (MFA) and offline recovery codes are maintained on primary administrative accounts across GitHub, M365, Stripe, and Dynadot.
 - **CI/CD Hygiene**: GitHub Actions workflows pin third-party actions to full commit SHAs where applicable, and dependency updates are rate-limited and reviewed via Renovate before merging.
 - **Client File Handling**: Any client files provided during an engagement are used for temporary review and retained only as approved by the client, then deleted upon project completion or request.
