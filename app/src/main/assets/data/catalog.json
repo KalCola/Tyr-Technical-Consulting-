@@ -188,7 +188,7 @@
           "bullets": [
             "Hand-coded static storefront. Fits all screens. No bloated CMS. No weak plugins.",
             "Loads in under 0.6s. Full access for all (WCAG AA). SEO tags built in.",
-            "Live on GitHub Pages or Cloudflare. Your domain linked. TLS set up for you."
+            "Live on Cloudflare Pages. Your domain linked. TLS set up for you."
           ],
           "badge": "Fixed-Scope Core",
           "spec": "HTML5 / Vanilla CSS / JS"
@@ -262,7 +262,7 @@
           "turnaround": "Quoted After Inquiry",
           "bullets": [
             "Built like the live card on tyrprotocol.pro: flip between faces, with tap-to-text, tap-to-email, and save-contact actions.",
-            "Works as an add-on to a website build (Midgard, Skíðblaðnir, or Gullinbursti), or as a standalone card hosted free on GitHub Pages or Cloudflare Pages ($0/mo hosting).",
+            "Works as an add-on to a website build (Midgard, Skíðblaðnir, or Gullinbursti), or as a standalone card hosted free on Cloudflare Pages ($0/mo hosting).",
             "Priced by inquiry only — the quote depends on the card's complexity and the content attached to it, Terms are agreed in plain words before work starts."
           ],
           "badge": "Add-On or Standalone",
@@ -534,7 +534,7 @@
           "bullets": [
             "Fast, mobile-first single-page digital business card and link hub",
             "Direct tap-to-call, SMS, email, and payment links with custom QR code",
-            "Hosted free on GitHub Pages or Cloudflare Pages ($0/mo hosting)"
+            "Hosted free on Cloudflare Pages ($0/mo hosting)"
           ],
           "badge": "Single-Page Hub",
           "spec": "HTML5 • QR • $0/Mo"
