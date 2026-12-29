@@ -14,7 +14,7 @@
     var s = document.createElement("script");
     s.type = "module";
     s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    s.setAttribute("data-cf-beacon", '{"token": "2bcf1ec8dfcf40819e33a0a57264d012"}');
+    s.setAttribute("data-cf-beacon", '{"token": "2bcf1ec8dfcf40819e33a0a57264d012"}'); // ggignore
     document.head.appendChild(s);
   }
   load();
