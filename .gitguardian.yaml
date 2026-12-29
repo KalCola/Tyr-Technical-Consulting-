@@ -1,0 +1,7 @@
+version: 2
+secret:
+  ignored_matches:
+    # Cloudflare Web Analytics beacon token: public site identifier
+    # embedded in every page by design, not a credential.
+    - name: Cloudflare Web Analytics public beacon token
+      match: 2bcf1ec8dfcf40819e33a0a57264d012
