@@ -36,7 +36,7 @@ try {
     else req.abort();
   });
   await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForFunction(() => document.querySelectorAll('#deck-grid > .storefront-card').length >= 6, { timeout: 30000 });
+  await page.waitForFunction(() => document.querySelectorAll('#deck-grid > .storefront-card').length === 5, { timeout: 30000 });
   const featured = await page.evaluate(() => ({ count: document.querySelectorAll('#deck-grid > .storefront-card').length, text: document.body.innerText }));
   check(featured.count === 5, 'featured renders exactly five cards (got ' + featured.count + ')');
   check(!featured.text.includes('undefined'), 'homepage shows no undefined text');
