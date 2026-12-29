@@ -21,6 +21,8 @@ A React prototype of a future client-ops portal is archived under the tag `archi
 
 ## Key Storefront Features (v4.25)
 
+Cache/SW 20261228b: homepage primary CTA + From $65 anchor moved under hero heading for mobile first-viewport visibility.
+
 1. **Welcome & About Us Landing (`#welcome-landing`)**:
    - Plain-English storefront introduction detailing flat-rate deliverables, zero-lock-in ownership, and service coverage.
 2. **Dual-Filter Catalog**:

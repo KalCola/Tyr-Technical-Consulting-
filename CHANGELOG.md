@@ -1,3 +1,7 @@
+## 2026-12-28 - Homepage mobile CTA/pricing leak fix (cache 20261228b)
+
+- Moved existing "Browse Services (From $65)" primary CTA from bottom of welcome section to directly under hero heading so pricing anchor + CTA are in first mobile viewport; no copy/pricing/hours changes, no duplicate controls. Synced both APK asset mirrors; cache/SW bumped to 20261228b.
+
 ## 2026-12-28 - Removed inactive secondary phone line (cache 20261228a)
 
 - Removed secondary line (T-Mobile account no longer active) from homepage schema/footer/order modal, privacy policy, 404, catalog data, Play listing, and native app contact surfaces; primary (659) 666-9099 only. Synced both APK asset mirrors; cache/SW bumped to 20261228a. Hours unchanged (7 days, 9 a.m.–5 p.m. CT).
