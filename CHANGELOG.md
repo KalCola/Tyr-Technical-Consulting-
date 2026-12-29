@@ -1,3 +1,7 @@
+## 2026-12-29 - Cloudflare Web Analytics beacon (cache 20261229c)
+
+- Installed Cloudflare Web Analytics beacon (token 2bcf1ec8dfcf40819e33a0a57264d012) on all 22 root HTML pages + both APK mirrors via new js/cloudflare-analytics.js. Consent-gated like Clarity: beacon loads only after the Accept choice (tyr_gtag_consent=granted), declining/no choice keeps it off; pages without the banner count only visitors who previously accepted. CSP script-src/connect-src extended for static.cloudflareinsights.com / cloudflareinsights.com where a CSP meta exists. Privacy policy analytics disclosure updated. Cache/SW bumped to 20261229c; mirrors synced identical to root.
+
 ## 2026-12-29 - Featured five + hash filter (cache 20261229b)
 
 - Featured five (monthly excluded): SVC-DOM-02, SVC-WEB-01, SVC-SOP-11, SVC-BCK-14, SVC-TAX-13 via new js/featured-filter.js (deck.js untouched, size gate avoided). Fragment hash filter #services-<category>, invalid hash shows all. Synced both APK mirrors.

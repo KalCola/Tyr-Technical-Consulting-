@@ -21,7 +21,7 @@ A React prototype of a future client-ops portal is archived under the tag `archi
 
 ## Key Storefront Features (v4.26)
 
-Cache/SW 20261229b. Dec 29, 2026: Cloudflare Pages + DNS/proxy hosting; 10 SEO landing pages + [/card](https://tyrprotocol.pro/card) live (PR #55). Landing pages: [domain/email setup](https://tyrprotocol.pro/domain-email-setup), [website design NW Alabama](https://tyrprotocol.pro/website-design-northwest-alabama), [DMARC fix](https://tyrprotocol.pro/dmarc-fix) and 7 more linked from homepage.
+Cache/SW 20261229c. Dec 29, 2026: Cloudflare Pages + DNS/proxy hosting; 10 SEO landing pages + [/card](https://tyrprotocol.pro/card) live (PR #55). Landing pages: [domain/email setup](https://tyrprotocol.pro/domain-email-setup), [website design NW Alabama](https://tyrprotocol.pro/website-design-northwest-alabama), [DMARC fix](https://tyrprotocol.pro/dmarc-fix) and 7 more linked from homepage.
 
 1. **Welcome & About Us Landing (`#welcome-landing`)**:
    - Plain-English storefront introduction detailing flat-rate simple-job deliverables (hourly by complexity for larger work), zero-lock-in ownership, and service coverage.
