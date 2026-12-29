@@ -4,7 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Zero-Custody • 0-Day Purge](https://img.shields.io/badge/Zero--Custody-0--Day_Purge-emerald.svg)](SECURITY.md)
 
-**TYR Technical Consulting** (`CALEB TR HOLCOMB d/b/a TYR`, Northwest Alabama & 100% Remote US) delivers flat-rate static websites, domain/email protection, billing/expense audits, and ongoing retainers starting at **$65** with **24–72h** delivery and **$0/mo** platform lock-in.
+**TYR Technical Consulting** (`CALEB TR HOLCOMB d/b/a TYR`, Northwest Alabama & 100% Remote US) delivers flat-rate simple jobs (hourly by complexity for larger work): static websites, domain/email protection, billing/expense audits, and ongoing retainers starting at **$65** with **24–72h** delivery and **$0/mo** platform lock-in.
 
 A React prototype of a future client-ops portal is archived under the tag `archive/react-prototype-v3.1` — see docs/archive-react-prototype.md.
 
@@ -19,12 +19,12 @@ A React prototype of a future client-ops portal is archived under the tag `archi
 
 ---
 
-## Key Storefront Features (v4.25)
+## Key Storefront Features (v4.26)
 
-Cache/SW 20261228b: homepage primary CTA + From $65 anchor moved under hero heading for mobile first-viewport visibility.
+Cache/SW 20261228b. Dec 29, 2026: Cloudflare Pages + DNS/proxy hosting; 10 SEO landing pages + [/card](https://tyrprotocol.pro/card) live (PR #55). Landing pages: [domain/email setup](https://tyrprotocol.pro/domain-email-setup), [website design NW Alabama](https://tyrprotocol.pro/website-design-northwest-alabama), [DMARC fix](https://tyrprotocol.pro/dmarc-fix) and 7 more linked from homepage.
 
 1. **Welcome & About Us Landing (`#welcome-landing`)**:
-   - Plain-English storefront introduction detailing flat-rate deliverables, zero-lock-in ownership, and service coverage.
+   - Plain-English storefront introduction detailing flat-rate simple-job deliverables (hourly by complexity for larger work), zero-lock-in ownership, and service coverage.
 2. **Dual-Filter Catalog**:
    - Top tier bar (`Personal`, `Business`, `Monthly Ongoing`) paired with a static category bottom bar (`All`, `Web & Intake`, `Network & Security`, `Admin & Finance`), displaying **37 SKUs** sorted **$65–$545** low-to-high.
 3. **Streamlined Intake & Checkout**:
@@ -42,7 +42,7 @@ Cache/SW 20261228b: homepage primary CTA + From $65 anchor moved under hero head
 | :--- | :--- | :--- |
 | **Data Custody** | Zero-Custody • 0-Day Purge after engagement | `SECURITY.md` |
 | **Payments** | Stripe Hosted Checkout (no cardholder data stored locally) | `tyrprotocol.pro` |
-| **Static Hosting** | GitHub Pages with custom domain (`CNAME`) and HTTPS | `CNAME` |
+| **Static Hosting** | Cloudflare Pages + Cloudflare DNS/proxy, custom domains apex + www, HTTPS | Cloudflare dashboard |
 | **Entity & Tax** | CALEB TR HOLCOMB d/b/a TYR (NAICS `541512`, `541511`) | `OPSEC & Legal Vault` |
 
 ---
@@ -82,7 +82,7 @@ cd Tyr-Technical-Consulting-
 | `css/`, `js/`, `components/`, `data/` | Storefront styles, catalog logic, UI components, and SKU data |
 | `app/`, `android/`, `gradle/` | Android application source and Gradle build configuration |
 | `.github/workflows/` | CI/CD build, test, and deployment workflows |
-| `CNAME`, `.nojekyll`, `404.html` | GitHub Pages custom domain and static routing configuration |
+| `404.html`, `_redirects`, `_headers` | Cloudflare Pages static routing, redirects and headers |
 
 ## Legal & Entity
 
@@ -96,7 +96,7 @@ cd Tyr-Technical-Consulting-
 ## Repository overview
 
 - **What this repo is:** the source for [tyrprotocol.pro](https://tyrprotocol.pro) (TYR Technical Consulting) plus its Android companion app.
-- **What ships:** the live website is the root-level plain HTML/CSS/JS, deployed to GitHub Pages by `.github/workflows/jekyll-gh-pages.yml` from an explicit file list. The shipping Android app is the WebView wrapper in `android/`, built by the APK workflow (`.github/workflows/build-android-apk.yml`), which bundles the website into the APK; `app/` is a next-generation native project in development.
+- **What ships:** the live website is the root-level plain HTML/CSS/JS, deployed to Cloudflare Pages from this repo (main branch, no build command, root output); nameservers christina/ian.ns.cloudflare.com, Dynadot registrar only. The shipping Android app is the WebView wrapper in `android/`, built by the APK workflow (`.github/workflows/build-android-apk.yml`), which bundles the website into the APK; `app/` is a next-generation native project in development.
 - **Source of truth:** `data/catalog.json` is the canonical catalog. The app embeds mirrors of site files under `app/src/main/assets/` — those copies must be re-copied/reconciled whenever the root files change. `data/skus/*.json` are per-SKU files generated from `data/catalog.json`.
 - **Pointers:** `docs/repo-layout.md` has the full repo map and mirror rules; `CHANGELOG.md` has the recent-changes TL;DR.
 
