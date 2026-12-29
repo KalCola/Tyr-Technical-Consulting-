@@ -1,3 +1,7 @@
+## 2026-12-29 - Stale hosting/hours cleanup
+
+- Fixed stale GitHub Pages hosting claims to Cloudflare Pages on /card, website-design page, catalog data, and SECURITY.md (root + both APK mirrors); synced llms.txt mirror hours to 7 days, 9:00 a.m.–5:00 p.m. CT. Repo grep: no 8043 remains.
+
 ## 2026-12-29 - Cloudflare migration + SEO landing pages (PR #55)
 
 - Migrated hosting/DNS/proxy to Cloudflare Pages + Cloudflare DNS (Free plan); nameservers christina.ns.cloudflare.com / ian.ns.cloudflare.com; Dynadot is registrar only, its DNS records untouched (rollback snapshot retained). Mail records DNS-only, web proxied; Norse subdomains and gemini/bio redirects preserved.
