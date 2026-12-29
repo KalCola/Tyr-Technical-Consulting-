@@ -14,7 +14,7 @@ A React prototype of a future client-ops portal is archived under the tag `archi
 
 - **Live Storefront**: [https://tyrprotocol.pro](https://tyrprotocol.pro)
 - **Email**: [tyr@tyrprotocol.pro](mailto:tyr@tyrprotocol.pro)
-- **Text / SMS**: `(659) 666-9099` *(24-hour inquiry intake only (not 24-hour response or on-call); voice by appointment)*
+- **Text / SMS**: `(659) 666-9099` *(24-hour inquiry intake only (not 24-hour response or on-call); voice by appointment; primary line only — secondary line retired Dec 28, 2026)*
 - **NAICS Codes**: `541511` (Primary), `541512`, `541519`, `811210`
 
 ---

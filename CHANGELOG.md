@@ -1,3 +1,7 @@
+## 2026-12-28 - Removed inactive secondary phone line (cache 20261228a)
+
+- Removed secondary line (T-Mobile account no longer active) from homepage schema/footer/order modal, privacy policy, 404, catalog data, Play listing, and native app contact surfaces; primary (659) 666-9099 only. Synced both APK asset mirrors; cache/SW bumped to 20261228a. Hours unchanged (7 days, 9 a.m.–5 p.m. CT).
+
 ## 2026-12-27 - Full-scope audit remediation (hours, NAICS, mobile realm tags, consent banner, FAQ toggle)
 
 - Synced remaining `Tue–Fri` / `Sat` hours copy across `index.html`, `404.html`, `career-conversion-privacy.html`, `digital-business-card-qr-code.html`, `small-business-cybersecurity-consulting.html`, `static-website-development.html`, `tyr-investment-privacy.html`, `llms.txt`, and `README.md` to canonical `"7 days a week, 9:00 a.m.–5:00 p.m. CT as needed"` (24/7 online intake, 24–72-hour target turnaround).

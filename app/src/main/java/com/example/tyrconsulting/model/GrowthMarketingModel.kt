@@ -306,7 +306,7 @@ object GrowthMarketingManager {
     private const val KEY_OUTBOUND_SHARES = "outbound_shares_count"
 
     const val MECARD_QR_STRING =
-        "MECARD:N:Holcomb,Caleb;TEL:+16592578043;EMAIL:tyr@tyrprotocol.pro;URL:https://tyrprotocol.pro;NOTE:TYR Technical Consulting;;"
+        "MECARD:N:Holcomb,Caleb;TEL:+16596669099;EMAIL:tyr@tyrprotocol.pro;URL:https://tyrprotocol.pro;NOTE:TYR Technical Consulting;;"
 
     val vCardPayload: String = listOf(
         "BEGIN:VCARD",
@@ -315,7 +315,7 @@ object GrowthMarketingManager {
         "FN:Caleb Holcomb — TYR Technical Consulting",
         "ORG:TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR)",
         "TITLE:Principal Systems Engineer & Expense Auditor",
-        "TEL;TYPE=WORK,VOICE,CELL,MSG:+16592578043",
+        "TEL;TYPE=WORK,VOICE,CELL,MSG:+16596669099",
         "EMAIL;TYPE=WORK,PREF,INTERNET:tyr@tyrprotocol.pro",
         "EMAIL;TYPE=HOME,INTERNET:colacal43@gmail.com",
         "URL;TYPE=WORK:https://tyrprotocol.pro",
@@ -420,7 +420,7 @@ object GrowthMarketingManager {
             id = "apple_connect",
             title = "Apple Business Connect (Apple Maps, Siri & Spotlight)",
             cost = "$0",
-            detail = "Claim CALEB TR HOLCOMB d/b/a TYR with Service-Area posture, tyrprotocol.pro, and +1-659-257-8043."
+            detail = "Claim CALEB TR HOLCOMB d/b/a TYR with Service-Area posture, tyrprotocol.pro, and +1-659-666-9099."
         ),
         GbpChecklistItem(
             id = "bing_places",
@@ -438,7 +438,7 @@ object GrowthMarketingManager {
             id = "nap_audit",
             title = "NAP + GitHub Citation Consistency Audit",
             cost = "$0",
-            detail = "Match verbatim: \"TYR Technical Consulting\", \"(659) 257-8043\", \"tyr@tyrprotocol.pro\", \"https://tyrprotocol.pro\"."
+            detail = "Match verbatim: \"TYR Technical Consulting\", \"(659) 666-9099\", \"tyr@tyrprotocol.pro\", \"https://tyrprotocol.pro\"."
         ),
         GbpChecklistItem(
             id = "review_qr",
@@ -534,7 +534,7 @@ object GrowthMarketingManager {
                 appendLine("Featured offer: $title ($price) — zero recurring platform hostage fees and 100% master code ownership.")
                 if (refLine.isNotBlank()) appendLine(refLine)
                 appendLine()
-                append("Inspect full transparent pricing & run a free 60s audit: $link or call/text (659) 257-8043.")
+                append("Inspect full transparent pricing & run a free 60s audit: $link or call/text (659) 666-9099.")
             }
             GrowthChannel.FACEBOOK -> buildString {
                 appendLine("[Northwest Alabama & Remote] Hardened Technical & Admin Deliverables — Zero Monthly Hostage Fees")
@@ -545,7 +545,7 @@ object GrowthMarketingManager {
                 appendLine("✓ Optional 50% deposit / milestone split via Stripe")
                 if (refLine.isNotBlank()) appendLine("✓ $refLine")
                 appendLine()
-                append("Tap to inspect specs or run a 60s self-audit: $link | 📞 (659) 257-8043")
+                append("Tap to inspect specs or run a 60s self-audit: $link | 📞 (659) 666-9099")
             }
             GrowthChannel.EMAIL -> buildString {
                 appendLine("Subject: TYR Technical Consulting — $title ($price)")
@@ -556,10 +556,10 @@ object GrowthMarketingManager {
                     appendLine(refLine)
                 }
                 appendLine()
-                append("Review scope & schedule: $link | Direct: (659) 257-8043 | tyr@tyrprotocol.pro")
+                append("Review scope & schedule: $link | Direct: (659) 666-9099 | tyr@tyrprotocol.pro")
             }
             GrowthChannel.SMS ->
-                "TYR Technical Consulting (NW Alabama & Remote): $title is $price with $0/mo hosting lock-in. $refLine Specs & 60s audit: $link or call (659) 257-8043.".trim()
+                "TYR Technical Consulting (NW Alabama & Remote): $title is $price with $0/mo hosting lock-in. $refLine Specs & 60s audit: $link or call (659) 666-9099.".trim()
         }
     }
 
@@ -609,7 +609,7 @@ object GrowthMarketingManager {
                 </div>
                 <div class="qr">$qrSvg<div style="font-family:monospace;font-size:8px;font-weight:700;margin-top:3px;">SCAN TO LAUNCH</div></div>
               </div>
-              <div class="foot"><span>📞 (659) 257-8043</span><span>✉️ tyr@tyrprotocol.pro</span><span>🌐 tyrprotocol.pro</span></div>
+              <div class="foot"><span>📞 (659) 666-9099</span><span>✉️ tyr@tyrprotocol.pro</span><span>🌐 tyrprotocol.pro</span></div>
             </div></body></html>
         """.trimIndent()
     }

@@ -442,7 +442,7 @@ fun EstimateCalculator(
                                     appendLine("--------------------------------------------------")
                                     appendLine("Delivery Window: 24–48 Hours Asynchronous")
                                     appendLine("Zero-Custody Guarantee: All raw client working files purged Day 0")
-                                    appendLine("Inquiries: tyr@tyrprotocol.pro • +1 (659) 257-8043")
+                                    appendLine("Inquiries: tyr@tyrprotocol.pro • +1 (659) 666-9099")
                                 }
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 val clip = ClipData.newPlainText("TYR Estimate Summary", summary)

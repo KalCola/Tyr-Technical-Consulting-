@@ -4,7 +4,7 @@
 **Developer:** Caleb TR Holcomb d/b/a TYR  
 **Website:** https://tyrprotocol.pro  
 **Contact Email:** tyr@tyrprotocol.pro  
-**Support Phone:** +1 (659) 257-8043  
+**Support Phone:** +1 (659) 666-9099  
 
 ---
 

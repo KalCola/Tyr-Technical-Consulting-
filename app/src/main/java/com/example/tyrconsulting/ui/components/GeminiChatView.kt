@@ -86,7 +86,7 @@ You embody the Norse ethos of:
 
 Organization Details:
 - Name: TYR Technical Consulting (CALEB TR HOLCOMB d/b/a TYR)
-- Phone: (659) 257-8043
+- Phone: (659) 666-9099
 - Email: tyr@tyrprotocol.pro
 - NAICS Codes: 541511 (Custom Computer Programming, primary), 541512 (Computer Systems Design), 541519 (Other Computer Related Services)
 - Zero-Custody Privacy Rule: We NEVER keep raw financial/bank statements or client credentials. Complete master files are delivered to the client, and all source working files are purged on day 0 after verified client handover. Zero ongoing SaaS lock-in or platform extortion.

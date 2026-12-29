@@ -70,8 +70,8 @@ object TyrCatalog {
     val legalName = "CALEB TR HOLCOMB d/b/a TYR"
     val ein = "42-XXX-X843 (CP 575 G)"
     val location = "Northwest Alabama & Nationwide Remote"
-    val phone = "(659) 257-8043"
-    val phoneRaw = "+16592578043"
+    val phone = "(659) 666-9099"
+    val phoneRaw = "+16596669099"
     val email = "tyr@tyrprotocol.pro"
     val naicsCodes = listOf("541511 (Custom Computer Programming)", "541512 (Computer Systems Design)", "541519 (Other Computer Related Services)")
     val region = "Northwest Alabama & Nationwide Remote"

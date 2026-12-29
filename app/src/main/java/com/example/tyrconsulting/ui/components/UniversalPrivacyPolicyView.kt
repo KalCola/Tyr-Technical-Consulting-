@@ -127,7 +127,7 @@ fun UniversalPrivacyPolicyView(
                 bullets = listOf(
                     "Right to Access, Correct & Delete: You have the right to request confirmation of any active work order records, request immediate erasure of intake correspondence, or clear all local app data on your device.",
                     "Children's Privacy (COPPA): Our B2B and commercial consulting services and applications are intended for adults and business operators (18+) and do not knowingly collect data from children under 13.",
-                    "Direct Privacy Officer Contact: Caleb TR Holcomb d/b/a TYR Technical Consulting • Email: tyr@tyrprotocol.pro • Phone: +1 (659) 257-8043 • Region: Northwest Alabama & Nationwide Remote."
+                    "Direct Privacy Officer Contact: Caleb TR Holcomb d/b/a TYR Technical Consulting • Email: tyr@tyrprotocol.pro • Phone: +1 (659) 666-9099 • Region: Northwest Alabama & Nationwide Remote."
                 )
             )
         )
@@ -153,7 +153,7 @@ fun UniversalPrivacyPolicyView(
             appendLine()
         }
         appendLine("---")
-        appendLine("Contact: tyr@tyrprotocol.pro | +1 (659) 257-8043 | Northwest Alabama & Nationwide Remote")
+        appendLine("Contact: tyr@tyrprotocol.pro | +1 (659) 666-9099 | Northwest Alabama & Nationwide Remote")
     }
 
     fun generateHtmlPolicy(): String = buildString {
@@ -174,7 +174,7 @@ fun UniversalPrivacyPolicyView(
             }
             appendLine("</ul></section>")
         }
-        appendLine("<footer><p>Contact: <a href=\"mailto:tyr@tyrprotocol.pro\" style=\"color:#38bdf8\">tyr@tyrprotocol.pro</a> | +1 (659) 257-8043 | Northwest Alabama &amp; Nationwide Remote</p></footer>")
+        appendLine("<footer><p>Contact: <a href=\"mailto:tyr@tyrprotocol.pro\" style=\"color:#38bdf8\">tyr@tyrprotocol.pro</a> | +1 (659) 666-9099 | Northwest Alabama &amp; Nationwide Remote</p></footer>")
         appendLine("</body></html>")
     }
 

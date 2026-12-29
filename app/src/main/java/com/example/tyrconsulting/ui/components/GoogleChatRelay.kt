@@ -305,7 +305,7 @@ class GoogleChatRelayViewModel : ViewModel() {
 
                 addManagementAcknowledgment(
                     customerLabel,
-                    "Inquiry registered in local management buffer. Under Zero-Custody rules, raw financial data was scrubbed and purged. You can also dispatch via direct email or call (659) 257-8043."
+                    "Inquiry registered in local management buffer. Under Zero-Custody rules, raw financial data was scrubbed and purged. You can also dispatch via direct email or call (659) 666-9099."
                 )
                 onComplete(true, "Inquiry dispatched to management queue")
             }

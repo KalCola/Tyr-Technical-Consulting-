@@ -1056,7 +1056,7 @@ private fun SowDefenseAndFaqSection(
                 HorizontalDivider(color = BorderSubtle)
                 BillingFaqItem(
                     q = "How do clients cancel an ongoing monthly subscription?",
-                    a = "Zero friction. Send a simple 30-day written notice via email (tyr@tyrprotocol.pro) or text to (659) 257-8043. Recurring billing stops cleanly with zero penalty fees or hostage traps."
+                    a = "Zero friction. Send a simple 30-day written notice via email (tyr@tyrprotocol.pro) or text to (659) 666-9099. Recurring billing stops cleanly with zero penalty fees or hostage traps."
                 )
                 HorizontalDivider(color = BorderSubtle)
                 BillingFaqItem(

@@ -127,7 +127,7 @@ fun SupportContactView(
             ),
             SupportFaqItem(
                 "Can I call or text directly instead of filling out a form?",
-                "Absolutely. Tap 'Call Direct' or 'Send SMS' at the top of this screen to reach +1 (659) 257-8043, or use the Google Chat Relay bridge for real-time sanitized messaging."
+                "Absolutely. Tap 'Call Direct' or 'Send SMS' at the top of this screen to reach +1 (659) 666-9099, or use the Google Chat Relay bridge for real-time sanitized messaging."
             )
         )
     }
@@ -256,7 +256,7 @@ fun SupportContactView(
                     SupportQuickChannelBtn(
                         icon = "📞",
                         title = "Call Direct",
-                        sub = "(659) 257-8043",
+                        sub = "(659) 666-9099",
                         accent = MidgardLight,
                         modifier = Modifier
                             .weight(1f)

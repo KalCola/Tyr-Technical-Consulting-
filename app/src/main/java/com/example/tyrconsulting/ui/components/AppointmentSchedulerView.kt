@@ -286,7 +286,7 @@ fun AppointmentSchedulerView(
         ) {
             Icon(Icons.Default.Phone, contentDescription = null, tint = AsgardLight, modifier = Modifier.size(14.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Or Call Immediately: (659) 257-8043", color = AsgardLight, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+            Text("Or Call Immediately: (659) 666-9099", color = AsgardLight, fontWeight = FontWeight.Bold, fontSize = 11.sp)
         }
     }
 }

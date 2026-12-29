@@ -910,7 +910,7 @@ fun CustomQuoteBuilderView(
                                 appendLine("Combined Estimated Total: $${grandTotal.toInt()}")
                                 appendLine("Notice: Client confirmed custom tailored scope request.")
                                 appendLine("Delivery Window: Asynchronous (24–48 Hours standard)")
-                                appendLine("Contact: tyr@tyrprotocol.pro • +1 (659) 257-8043")
+                                appendLine("Contact: tyr@tyrprotocol.pro • +1 (659) 666-9099")
                             }
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
                                 data = "mailto:${TyrCatalog.email}".toUri()

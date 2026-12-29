@@ -62,7 +62,7 @@ class ExampleRobolectricTest {
             clientName = "Caleb Holcomb",
             businessName = "TYR Protocol",
             email = "tyr@tyrprotocol.pro",
-            phone = "(659) 257-8043",
+            phone = "(659) 666-9099",
             domain = "https://tyrprotocol.pro"
         )
         assertTrue(profile.hasData)
