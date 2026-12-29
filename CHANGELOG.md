@@ -1,3 +1,7 @@
+## 2026-12-29 - Featured five + hash filter (cache 20261229b)
+
+- Featured five (monthly excluded): SVC-DOM-02, SVC-WEB-01, SVC-SOP-11, SVC-BCK-14, SVC-TAX-13 via new js/featured-filter.js (deck.js untouched, size gate avoided). Fragment hash filter #services-<category>, invalid hash shows all. Synced both APK mirrors.
+
 ## 2026-12-29 - Stale hosting/hours cleanup
 
 - Fixed stale GitHub Pages hosting claims to Cloudflare Pages on /card, website-design page, catalog data, and SECURITY.md (root + both APK mirrors); synced llms.txt mirror hours to 7 days, 9:00 a.m.–5:00 p.m. CT. Repo grep: no 8043 remains.
@@ -8,9 +12,9 @@
 - SEO landing structure live (PR #55 merged): 10 plain-English single-service landing pages + /card digital business card page, homepage static links, sitemap updated, checks green.
 - Gap pending: featured-five / fragment hash-filter homepage JS did not land (deck.js push size gate); follow-up PR pending.
 
-## 2026-12-28 - Homepage mobile CTA/pricing leak fix (cache 20261228b)
+## 2026-12-28 - Homepage mobile CTA/pricing leak fix (cache 20261229b)
 
-- Moved existing "Browse Services (From $65)" primary CTA from bottom of welcome section to directly under hero heading so pricing anchor + CTA are in first mobile viewport; no copy/pricing/hours changes, no duplicate controls. Synced both APK asset mirrors; cache/SW bumped to 20261228b.
+- Moved existing "Browse Services (From $65)" primary CTA from bottom of welcome section to directly under hero heading so pricing anchor + CTA are in first mobile viewport; no copy/pricing/hours changes, no duplicate controls. Synced both APK asset mirrors; cache/SW bumped to 20261229b.
 
 ## 2026-12-28 - Removed inactive secondary phone line (cache 20261228a)
 
