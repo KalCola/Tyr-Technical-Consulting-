@@ -1,3 +1,9 @@
+## 2026-12-29 - Cloudflare migration + SEO landing pages (PR #55)
+
+- Migrated hosting/DNS/proxy to Cloudflare Pages + Cloudflare DNS (Free plan); nameservers christina.ns.cloudflare.com / ian.ns.cloudflare.com; Dynadot is registrar only, its DNS records untouched (rollback snapshot retained). Mail records DNS-only, web proxied; Norse subdomains and gemini/bio redirects preserved.
+- SEO landing structure live (PR #55 merged): 10 plain-English single-service landing pages + /card digital business card page, homepage static links, sitemap updated, checks green.
+- Gap pending: featured-five / fragment hash-filter homepage JS did not land (deck.js push size gate); follow-up PR pending.
+
 ## 2026-12-28 - Homepage mobile CTA/pricing leak fix (cache 20261228b)
 
 - Moved existing "Browse Services (From $65)" primary CTA from bottom of welcome section to directly under hero heading so pricing anchor + CTA are in first mobile viewport; no copy/pricing/hours changes, no duplicate controls. Synced both APK asset mirrors; cache/SW bumped to 20261228b.
