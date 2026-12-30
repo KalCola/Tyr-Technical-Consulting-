@@ -1,3 +1,8 @@
+## 2026-12-30 - Homepage brand logo now links to the business card (cache 20261230e)
+
+- The homepage top-left brand logo + brand text (img#header-brand-logo in .brand-block) was not a link — Clarity recorded dead clicks on it (7.84% of sessions). It is now wrapped in <a class="brand-link" href="/card" aria-label="View digital business card">, per Caleb's decision that the logo should open the business card page. New .brand-link rule in css/deck.css mirrors .brand-block's flex layout, so there is no visual change; the h1 stays inside the brand text.
+- Cache/SW bumped to 20261230e on all pages; both APK mirrors synced identical to root.
+
 ## 2026-12-30 - Audit fixes A4/A5/A6/B1/B2 (cache 20261230d)
 
 - A4: homepage no-JS fallback list — fixed double-encoded entities (&amp;amp; -> &amp;) in 20 service names so they render "&" with JavaScript off.
