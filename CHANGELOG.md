@@ -1,3 +1,9 @@
+## 2026-12-30 - QR business card page expanded to a full landing page (cache 20261230a)
+
+- Rewrote digital-business-card-qr-code.html in the Dec 29 landing pattern: plain-English H1 "Digital Business Card with QR Code" (catalog name Draupnir), $85 price up front for MOD-FRM-05, catalog deliverables and scope, how-it-works steps, questions, Service schema, main SKU line by the CTA, intake pre-tagged to MOD-FRM-05, pill-back to /#services-websites.
+- Added a full Custom 3D Business Card section (WEB-CARD-03, Inquire - no set price, clear quote before work starts) with its own SKU line and intake link pre-tagged to WEB-CARD-03.
+- Cache/SW bumped to 20261230a on all pages; both APK mirrors synced identical to root.
+
 ## 2026-12-29 - Cloudflare Web Analytics beacon (cache 20261229c)
 
 - Installed Cloudflare Web Analytics beacon (public site token) on all 22 root HTML pages + both APK mirrors via new js/cloudflare-analytics.js. Consent-gated like Clarity: beacon loads only after the Accept choice (tyr_gtag_consent=granted), declining/no choice keeps it off; pages without the banner count only visitors who previously accepted. CSP script-src/connect-src extended for static.cloudflareinsights.com / cloudflareinsights.com where a CSP meta exists. Privacy policy analytics disclosure updated. Cache/SW bumped to 20261229c; mirrors synced identical to root.
