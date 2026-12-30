@@ -370,7 +370,7 @@
   window.addEventListener('deviceorientation', function(e){
     if (e.beta == null || e.gamma == null) return;
     gyroRY = clamp(e.gamma * 0.55, -18, 18);
-    gyroRX = clamp((45 - e.beta) * 0.5, -16, 16);
+    gyroRX = clamp((90 - e.beta) * 0.5, -16, 16);
     lastGyro = performance.now();
   });
   apply(0, 0); loop();
