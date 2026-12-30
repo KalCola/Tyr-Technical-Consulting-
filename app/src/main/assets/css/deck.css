@@ -1388,7 +1388,7 @@
 .evidence-card:focus-visible,.problem-btn:focus-visible,.card-cta:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .evidence-thumb{display:block;font-size:2rem}.evidence-label{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
 .trust-strip{text-align:center;font-weight:700;margin:1rem}
-.engagement-process{max-width:72rem;margin:1.5rem auto;padding:0 1rem}.engagement-process ol{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.engagement-process{max-width:72rem;margin:1.5rem auto;padding:0 1rem}.engagement-process ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.engagement-process li{min-width:0;overflow-wrap:break-word}
 .catalog-header{max-width:72rem;margin:1.5rem auto;padding:0 1rem}
 .problem-row,.catalog-actions{display:flex;flex-wrap:wrap;gap:.75rem}
 .problem-btn,.catalog-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem 1rem;border:1px solid #d4af37;border-radius:999px;background:rgba(212,175,55,.10);color:#f4f5f8;font-weight:700;cursor:pointer;text-decoration:none}
@@ -1396,7 +1396,7 @@
 .welcome-trust a.footer-pill{color:#f4f5f8!important;text-decoration:none!important;background:rgba(212,175,55,.10)}
 .storefront-card{border:1px solid currentColor;border-radius:1rem;padding:1rem}
 .card-price{font-size:1.5rem;font-weight:800}.card-details{margin:.75rem 0}
-@media (max-width:640px){.evidence-row,.engagement-process ol{grid-template-columns:1fr}}
+@media (max-width:640px){.evidence-row,.engagement-process ol{grid-template-columns:1fr}.engagement-process ol{row-gap:.9rem}}
 
 /* Storefront integrity theme polish: navy/cyan/gold/red, focus, tap targets */
 .storefront-card{background:linear-gradient(160deg,#0a1628,#050b16);border:1px solid rgba(34,211,238,.45);border-radius:14px;box-shadow:0 0 0 1px rgba(212,175,55,.12),0 10px 28px rgba(0,0,0,.45)}
