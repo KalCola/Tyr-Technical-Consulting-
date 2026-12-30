@@ -35,6 +35,14 @@
   gap: 10px;
 }
 
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
 .brand-icon {
   width: 38px;
   height: 38px;
