@@ -10,7 +10,7 @@
   .col { max-width:400px; margin:0 auto; }
   .mocktag { text-align:center; font-family:ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:.18em; color:#8f8a9c; text-transform:uppercase; margin-bottom:6px; }
   .hint { text-align:center; font-size:11.5px; color:#7d7690; font-style:italic; margin-bottom:16px; }
-  .scene { perspective:1100px; }
+  .scene { perspective:1100px; touch-action:none; }
   .card3d {
     position:relative; border-radius:18px; overflow:hidden;
     background:#0c0b10; /* off-black */
@@ -294,7 +294,7 @@
   var card = document.getElementById('card'),
       shim = document.getElementById('shimmer'),
       gloss = document.getElementById('gloss'),
-      scene = card.parentElement, t = 0, idle = true;
+      scene = card.parentElement, t = 0;
   function apply(rx, ry){
     card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
     var mag = Math.min(1, Math.sqrt(rx*rx + ry*ry) / 13);
@@ -320,17 +320,61 @@
       if (bBL) bBL.style.opacity = (0.82 + trade * 0.18).toFixed(2);
     }
   }
-  function sway(){ if(!idle) return; t += 0.008;
-    apply(Math.sin(t) * 7.5, Math.cos(t * 0.8) * 10); requestAnimationFrame(sway); }
-  scene.addEventListener('pointermove', function(e){
-    idle = false;
-    var r = scene.getBoundingClientRect(),
-        px = (e.clientX - r.left) / r.width - 0.5,
-        py = (e.clientY - r.top) / r.height - 0.5;
-    apply(py * -16, px * 18);
+  // ---- interaction: drag to tilt (relative, like grabbing the card),
+  //      mouse hover follows, gyroscope when the phone provides it,
+  //      gentle idle sway only when nothing else is driving ----
+  var tRX = 0, tRY = 0, cRX = 0, cRY = 0,
+      dragging = false, hovering = false,
+      dragSX = 0, dragSY = 0, dragSRX = 0, dragSRY = 0,
+      lastPointer = 0, gyroRX = 0, gyroRY = 0, lastGyro = 0, gyroAsked = false;
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function loop(){
+    t += 0.008;
+    var now = performance.now();
+    if (!dragging) {
+      if (now - lastGyro < 600 && now - lastPointer > 1200) { tRX = gyroRX; tRY = gyroRY; }
+      else if (!hovering) { tRX = Math.sin(t) * 7.5; tRY = Math.cos(t * 0.8) * 10; }
+    }
+    cRX += (tRX - cRX) * 0.09;
+    cRY += (tRY - cRY) * 0.09;
+    apply(cRX, cRY);
+    requestAnimationFrame(loop);
+  }
+  scene.addEventListener('pointerdown', function(e){
+    dragging = true; lastPointer = performance.now();
+    dragSX = e.clientX; dragSY = e.clientY; dragSRX = tRX; dragSRY = tRY;
+    try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+    if (!gyroAsked && typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function') {
+      gyroAsked = true;
+      DeviceOrientationEvent.requestPermission().catch(function(){});
+    }
   });
-  scene.addEventListener('pointerleave', function(){ idle = true; sway(); });
-  apply(0, 0); sway();
+  scene.addEventListener('pointermove', function(e){
+    lastPointer = performance.now();
+    if (dragging) {
+      tRY = clamp(dragSRY + (e.clientX - dragSX) * 0.09, -18, 18);
+      tRX = clamp(dragSRX - (e.clientY - dragSY) * 0.09, -16, 16);
+    } else if (e.pointerType === 'mouse') {
+      hovering = true;
+      var r = scene.getBoundingClientRect(),
+          px = (e.clientX - r.left) / r.width - 0.5,
+          py = (e.clientY - r.top) / r.height - 0.5;
+      tRY = px * 18; tRX = py * -16;
+    }
+  });
+  function endDrag(){ dragging = false; lastPointer = performance.now(); }
+  scene.addEventListener('pointerup', endDrag);
+  scene.addEventListener('pointercancel', endDrag);
+  scene.addEventListener('pointerleave', function(){ hovering = false; });
+  window.addEventListener('deviceorientation', function(e){
+    if (e.beta == null || e.gamma == null) return;
+    gyroRY = clamp(e.gamma * 0.55, -18, 18);
+    gyroRX = clamp((45 - e.beta) * 0.5, -16, 16);
+    lastGyro = performance.now();
+  });
+  apply(0, 0); loop();
 })();
+
 </script>
 </body></html>
