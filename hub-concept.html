@@ -23,8 +23,7 @@
       0 0 22px rgba(150,40,160,.14),
       0 24px 50px rgba(0,0,0,.6);
   }
-  /* oil-slick opalescent shimmer — high lightness, low saturation.
-     Sits UNDER the stitch layer, so the thread never shimmers. */
+  /* oil-slick opalescent shimmer — high lightness, low saturation. */
   .shimmer {
     position:absolute; inset:-60%;
     background:
@@ -39,7 +38,7 @@
   }
   /* blood-red metallic gloss over the magenta — 25% opacity.
      A hard light streak between two deep-red shadows is what makes it
-     read as metal rather than a red wash. Still under the stitches. */
+     read as metal rather than a red wash. */
   .gloss {
     position:absolute; inset:-20%;
     background:radial-gradient(ellipse 72% 44% at 50% 30%,
@@ -82,10 +81,6 @@
       hsla(328,88%,70%,.036) 60%,
       transparent 78%);
   }
-  /* fracture hairlines (the break, beneath the thread) */
-  .cracks { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
-  /* stitch layer — matte, always visible, above the shimmer */
-  .stitches { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
   .content { position:relative; z-index:4; text-align:center; }
   .photo-ph { width:96px; height:96px; margin:2px auto 10px; border:2px dashed #7a7387; border-radius:50%;
     display:flex; align-items:center; justify-content:center; text-align:center;
@@ -141,7 +136,7 @@
 </style></head>
 <body>
 <div class="col">
-  <div class="mocktag">Sanitized mockup v2 · no real photo · no live links</div>
+  <div class="mocktag">Template mockup · no real photo · no live links</div>
   <div class="hint">move your pointer / tilt across the card — the shimmer is angle-dependent</div>
 
   <div class="scene">
@@ -153,55 +148,27 @@
       <div class="bloom bloom-tr" id="bloomTR"></div>
       <div class="bloom bloom-bl" id="bloomBL"></div>
 
-      <!-- the break: fine dark fracture lines under the thread -->
-      <svg class="cracks" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-10,120 L90,190 L150,175 L235,255 L300,240 L410,320" stroke="#000" stroke-width="2.6" fill="none" opacity=".85"/>
-        <path d="M150,175 L168,235" stroke="#000" stroke-width="1.6" fill="none" opacity=".7"/>
-        <path d="M235,255 L222,318" stroke="#000" stroke-width="1.6" fill="none" opacity=".7"/>
-        <path d="M-10,520 L110,470 L205,505 L300,462 L410,505" stroke="#000" stroke-width="2.2" fill="none" opacity=".8"/>
-        <path d="M110,470 L126,420" stroke="#000" stroke-width="1.4" fill="none" opacity=".65"/>
-      </svg>
-
-      <!-- the mending: generated stitch-by-stitch in the script below —
-           individual black thread segments with entry holes, cast shadow
-           and fibre sheen, laid along the fracture guides. Matte, above
-           the shimmer layer. -->
-      <svg class="stitches" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.1"/>
-          </filter>
-        </defs>
-        <path id="guide1" d="M-10,120 L90,190 L150,175 L235,255 L300,240 L410,320" fill="none" stroke="none"/>
-        <path id="guide2" d="M-10,520 L110,470 L205,505 L300,462 L410,505" fill="none" stroke="none"/>
-        <g id="stShadow" filter="url(#soft)"></g>
-        <g id="stHoles"></g>
-        <g id="stThread"></g>
-        <g id="stSheen"></g>
-        <g id="stKnots"></g>
-      </svg>
-
       <div class="content">
         <div class="photo-ph">[ PHOTO<br>PLACEHOLDER ]</div>
         <h1 class="name">[&nbsp;Creator&nbsp;Name&nbsp;]</h1>
-        <div class="tag">your favorite circus psycho <span class="x">✕</span> cracked, stitched, still standing</div>
-        <div class="welcome">Welcome to the <span class="red">Late Night Circus</span></div>
-        <div class="badges"><span class="badge age">18+</span><span class="badge">BOOKTOK</span><span class="badge">DARK ROMANCE</span></div>
+        <div class="tag">[ Tagline ]</div>
+        <div class="welcome">[ Welcome <span class="red">Heading ]</span></div>
+        <div class="badges"><span class="badge age">[ Rating ]</span><span class="badge">[ Niche ]</span><span class="badge">[ Genre ]</span></div>
 
         <div class="board">
-          <div class="bhead">From the whiteboard</div>
-          <div class="bnote">[ tonight's note goes here ]</div>
+          <div class="bhead">Note from the creator</div>
+          <div class="bnote">[ your note goes here ]</div>
         </div>
 
         <div class="links">
-          <a class="ticket" href="#"><div class="t-main">[ Social Link 1 ]</div><div class="t-sub">TikTok — the main stage</div></a>
-          <a class="ticket" href="#"><div class="t-main">[ Social Link 2 ]</div><div class="t-sub">Instagram — the gallery</div></a>
-          <a class="ticket featured" href="#"><div class="t-main">[ Spotify Playlist ]</div><div class="t-sub">The Circus Psycho Playlist — her live soundtrack</div></a>
-          <a class="ticket" href="#"><div class="t-main">[ Reading Shelf ]</div><div class="t-sub">what she's reading in the dark</div></a>
-          <a class="ticket" href="#"><div class="t-main">[ Live Schedule ]</div><div class="t-sub">late night circus hours</div></a>
+          <a class="ticket" href="#"><div class="t-main">[ Social Link 1 ]</div><div class="t-sub">TikTok — your main channel</div></a>
+          <a class="ticket" href="#"><div class="t-main">[ Social Link 2 ]</div><div class="t-sub">Instagram — your photo feed</div></a>
+          <a class="ticket featured" href="#"><div class="t-main">[ Playlist ]</div><div class="t-sub">your featured playlist</div></a>
+          <a class="ticket" href="#"><div class="t-main">[ Favorites ]</div><div class="t-sub">things you recommend</div></a>
+          <a class="ticket" href="#"><div class="t-main">[ Live Schedule ]</div><div class="t-sub">when you go live</div></a>
         </div>
 
-        <div class="trust"><b>Official links only.</b> This is her only account — anyone else wearing the makeup is a copy.</div>
+        <div class="trust"><b>Official links only.</b> This page collects the creator's official links in one place.</div>
         <div class="foot">Single-sided interactive card · mockup only<br><span class="tyr">Hosted hub concept · TYR Technical Consulting</span></div>
       </div>
     </div>
@@ -212,83 +179,6 @@
   </div>
 </div>
 
-<script>
-(function(){
-  // ---- build the stitching, one physical stitch at a time ----
-  var NS = 'http://www.w3.org/2000/svg';
-  var seed = 7; // fixed seed: same hand-sewn irregularity every load
-  function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function el(name, attrs, parent){
-    var e = document.createElementNS(NS, name);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    parent.appendChild(e); return e;
-  }
-  var gShadow = document.getElementById('stShadow'),
-      gHoles  = document.getElementById('stHoles'),
-      gThread = document.getElementById('stThread'),
-      gSheen  = document.getElementById('stSheen'),
-      gKnots  = document.getElementById('stKnots');
-
-  function sew(guideId, stitchLen, gap, width){
-    var path = document.getElementById(guideId), L = path.getTotalLength();
-    for (var d = 4; d + stitchLen < L - 2; d += stitchLen + gap){
-      var p0 = path.getPointAtLength(d), p1 = path.getPointAtLength(d + stitchLen),
-          pm = path.getPointAtLength(d + stitchLen / 2),
-          pa = path.getPointAtLength(Math.max(0, d - 2)), pb = path.getPointAtLength(Math.min(L, d + stitchLen + 2));
-      var dx = pb.x - pa.x, dy = pb.y - pa.y, len = Math.hypot(dx, dy) || 1;
-      var nx = -dy / len, ny = dx / len, j = (rnd() - 0.5) * 3.2;
-      var mx = pm.x + nx * j, my = pm.y + ny * j; // slight wander off the seam line
-      var dAttr = 'M' + p0.x.toFixed(1) + ',' + p0.y.toFixed(1) +
-                  ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) +
-                  ' ' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1);
-      // cast shadow, offset down-right
-      el('path', {d: dAttr, stroke: 'rgba(0,0,0,.6)', 'stroke-width': width, fill: 'none',
-                  'stroke-linecap': 'round', transform: 'translate(1.3,2)'}, gShadow);
-      // the thread itself — pure black, faintly bowed like thread under tension
-      el('path', {d: dAttr, stroke: '#000000', 'stroke-width': width, fill: 'none',
-                  'stroke-linecap': 'round'}, gThread);
-      // fibre sheen: a hair-thin catch of light along the thread's top edge
-      el('path', {d: dAttr, stroke: 'rgba(235,230,255,.10)', 'stroke-width': width * 0.34, fill: 'none',
-                  'stroke-linecap': 'round', transform: 'translate(-.7,-.9)'}, gSheen);
-      // needle holes where the thread dives in and out
-      [p0, p1].forEach(function(p){
-        el('ellipse', {cx: p.x, cy: p.y, rx: 2.6, ry: 1.9, fill: '#000000',
-                       stroke: 'rgba(235,230,255,.06)', 'stroke-width': .7}, gHoles);
-      });
-    }
-    // cross ties: thread wrapped over the seam at intervals, slight sag
-    for (var t = 46; t < L - 30; t += 92 + rnd() * 26){
-      var c = path.getPointAtLength(t),
-          q0 = path.getPointAtLength(Math.max(0, t - 3)), q1 = path.getPointAtLength(Math.min(L, t + 3));
-      var ux = q1.x - q0.x, uy = q1.y - q0.y, ul = Math.hypot(ux, uy) || 1;
-      var vx = -uy / ul, vy = ux / ul, half = 10 + rnd() * 2.5, sag = (rnd() - 0.5) * 4;
-      var ax = c.x - vx * half, ay = c.y - vy * half, bx = c.x + vx * half, by = c.y + vy * half,
-          cxp = c.x + ux / ul * sag, cyp = c.y + uy / ul * sag;
-      var tie = 'M' + ax.toFixed(1) + ',' + ay.toFixed(1) + ' Q' + cxp.toFixed(1) + ',' + cyp.toFixed(1) +
-                ' ' + bx.toFixed(1) + ',' + by.toFixed(1);
-      el('path', {d: tie, stroke: 'rgba(0,0,0,.6)', 'stroke-width': 2.6, fill: 'none',
-                  'stroke-linecap': 'round', transform: 'translate(1.1,1.7)'}, gShadow);
-      el('path', {d: tie, stroke: '#000000', 'stroke-width': 2.6, fill: 'none',
-                  'stroke-linecap': 'round'}, gThread);
-      el('path', {d: tie, stroke: 'rgba(235,230,255,.09)', 'stroke-width': .9, fill: 'none',
-                  'stroke-linecap': 'round', transform: 'translate(-.6,-.8)'}, gSheen);
-    }
-  }
-  sew('guide1', 13, 9, 3.5);
-  sew('guide2', 12, 8, 3.1);
-
-  // two knotted ✕ ties — small wound-thread blobs
-  [[192, 211], [57, 492]].forEach(function(k){
-    el('ellipse', {cx: k[0], cy: k[1], rx: 5.2, ry: 4.4, fill: '#000000',
-                   stroke: 'rgba(0,0,0,.7)', 'stroke-width': 2,
-                   transform: 'translate(1.2,1.8)'}, gShadow);
-    var g = el('g', {stroke: '#000000', 'stroke-width': 3, 'stroke-linecap': 'round'}, gKnots);
-    el('path', {d: 'M' + (k[0]-6) + ',' + (k[1]-6) + ' l12,12'}, g);
-    el('path', {d: 'M' + (k[0]+6) + ',' + (k[1]-6) + ' l-12,12'}, g);
-    el('ellipse', {cx: k[0] - 1.4, cy: k[1] - 1.6, rx: 1.5, ry: 1.1, fill: 'rgba(235,230,255,.13)'}, gKnots);
-  });
-})();
-</script>
 <script>
 (function(){
   var card = document.getElementById('card'),
