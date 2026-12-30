@@ -1,3 +1,12 @@
+## 2026-12-30 - Audit fixes A4/A5/A6/B1/B2 (cache 20261230d)
+
+- A4: homepage no-JS fallback list — fixed double-encoded entities (&amp;amp; -> &amp;) in 20 service names so they render "&" with JavaScript off.
+- A5: homepage footer service links — "Dmarc Fix" -> "DMARC Fix", "Sop Blueprint" -> "SOP Blueprint".
+- A6: Terms section 13 — "TYR's total liability" and "TYR's intentional misconduct" (possessives restored in the liability clause).
+- B1: catalog.json githubUrl corrected to https://github.com/KalCola/Tyr-Technical-Consulting- (old kalcola/tyrs-technical-consultation- slug 404'd); homepage Catalog tool "GitHub Raw" preset now uses the same real slug.
+- B2: Privacy Policy "Last Updated" bumped to December 30, 2026 (page carries the Dec 29 Cloudflare Web Analytics disclosure).
+- Cache/SW bumped to 20261230d on all pages; both APK mirrors synced identical to root.
+
 ## 2026-12-30 - /card expanded to a full page + homepage steps spacing fix (cache 20261230c)
 
 - Rewrote card.html as a full landing page in the Dec 29 pattern: plain-English intro (what a digital business card is), the live interactive 3D card embedded at the top as the demo (assets/3d_card.html, fullscreen link kept), full Custom 3D Business Card section (WEB-CARD-03) with the catalog description verbatim — including "Creator pricing is negotiable and is not listed — ask and we'll agree a price before any work starts." — full deliverables and scope, how-it-works steps, questions, Service schema, SKU line by both intake CTAs (pre-tagged to WEB-CARD-03), and a flat QR card section (MOD-FRM-05, $85) linking to the full digital-business-card-qr-code page. Pill-back to /#services-websites kept.
