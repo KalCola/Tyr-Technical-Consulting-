@@ -1,13 +1,19 @@
-## 2026-12-30 - 3D business card: creator pricing negotiable, not listed (cache 20261230b)
+## 2026-12-30 - /card expanded to a full page + homepage steps spacing fix (cache 20261230c)
+
+- Rewrote card.html as a full landing page in the Dec 29 pattern: plain-English intro (what a digital business card is), the live interactive 3D card embedded at the top as the demo (assets/3d_card.html, fullscreen link kept), full Custom 3D Business Card section (WEB-CARD-03) with the catalog description verbatim — including "Creator pricing is negotiable and is not listed — ask and we'll agree a price before any work starts." — full deliverables and scope, how-it-works steps, questions, Service schema, SKU line by both intake CTAs (pre-tagged to WEB-CARD-03), and a flat QR card section (MOD-FRM-05, $85) linking to the full digital-business-card-qr-code page. Pill-back to /#services-websites kept.
+- Fixed the homepage "How it works" steps jamming together at phone width: .engagement-process ol now uses minmax(0,1fr) columns with break-word list items (long words like "scope/pricing" can no longer overflow into the next step), plus row spacing when stacked on small screens. Step wording unchanged.
+- Cache/SW bumped to 20261230c on all pages; both APK mirrors synced identical to root.
+
+## 2026-12-30 - 3D business card: creator pricing negotiable, not listed (cache 20261230c)
 
 - Added to the WEB-CARD-03 Custom 3D Business Card description (catalog.json outcomeSummary, card.html, and the 3D section of digital-business-card-qr-code.html): "Creator pricing is negotiable and is not listed — ask and we'll agree a price before any work starts." Existing Inquire / no-set-price / clear-quote language unchanged.
-- Cache/SW bumped to 20261230b on all pages; both APK mirrors synced identical to root.
+- Cache/SW bumped to 20261230c on all pages; both APK mirrors synced identical to root.
 
-## 2026-12-30 - QR business card page expanded to a full landing page (cache 20261230b)
+## 2026-12-30 - QR business card page expanded to a full landing page (cache 20261230c)
 
 - Rewrote digital-business-card-qr-code.html in the Dec 29 landing pattern: plain-English H1 "Digital Business Card with QR Code" (catalog name Draupnir), $85 price up front for MOD-FRM-05, catalog deliverables and scope, how-it-works steps, questions, Service schema, main SKU line by the CTA, intake pre-tagged to MOD-FRM-05, pill-back to /#services-websites.
 - Added a full Custom 3D Business Card section (WEB-CARD-03, Inquire - no set price, clear quote before work starts) with its own SKU line and intake link pre-tagged to WEB-CARD-03.
-- Cache/SW bumped to 20261230b on all pages; both APK mirrors synced identical to root.
+- Cache/SW bumped to 20261230c on all pages; both APK mirrors synced identical to root.
 
 ## 2026-12-29 - Cloudflare Web Analytics beacon (cache 20261229c)
 
