@@ -1,13 +1,18 @@
-## 2026-12-30 - /card audit corrections + card off homepage onto standalone /card (cache 20261230f)
+## 2026-12-30 - 3D card personal face adds Tyr Production YouTube button (cache 20261230g)
+
+- Added one button to the personal face of assets/3d_card.html: "▶ Tyr Production" linking to https://www.youtube.com/@Tyr-Production, placed after the GitHub button, matching the existing card-btn pattern. Business face untouched; no other card content changed.
+- Cache/SW bumped to 20261230g on all pages; both APK mirrors synced identical to root.
+
+## 2026-12-30 - /card audit corrections + card off homepage onto standalone /card (cache 20261230g)
 
 - Audit corrections on the full /card page: FAQ "How long does it take?" rewritten as a full sentence (timeline quoted after inquiry, depends on content/customization) instead of the bare "Quoted After Inquiry"; comma splice fixed in card.html copy ("…the content attached to it. Terms are agreed in plain words before work starts."); MOD-FRM-05 service-code line added to the flat QR card section. FAQ "What does it cost?" already carried the full plain-English answer (no set price, quote before work, creator pricing negotiable and not listed).
 - The business card now lives on its own standalone page (/card) only: the homepage's embedded 3D card render (storefront page 0) is retired — the hero "View Digital Business Card" button now links straight to /card, ?page=0 deep links redirect to /card, and in-app navigation to page 0 routes to /card via new small js/card-redirect.js (deck.js itself untouched, so the 37-service deck, featured five, and filters are unchanged).
-- Cache/SW bumped to 20261230f on all pages; both APK mirrors synced identical to root.
+- Cache/SW bumped to 20261230g on all pages; both APK mirrors synced identical to root.
 
-## 2026-12-30 - Homepage brand logo now links to the business card (cache 20261230f)
+## 2026-12-30 - Homepage brand logo now links to the business card (cache 20261230g)
 
 - The homepage top-left brand logo + brand text (img#header-brand-logo in .brand-block) was not a link — Clarity recorded dead clicks on it (7.84% of sessions). It is now wrapped in <a class="brand-link" href="/card" aria-label="View digital business card">, per Caleb's decision that the logo should open the business card page. New .brand-link rule in css/deck.css mirrors .brand-block's flex layout, so there is no visual change; the h1 stays inside the brand text.
-- Cache/SW bumped to 20261230f on all pages; both APK mirrors synced identical to root.
+- Cache/SW bumped to 20261230g on all pages; both APK mirrors synced identical to root.
 
 ## 2026-12-30 - Audit fixes A4/A5/A6/B1/B2 (cache 20261230d)
 
