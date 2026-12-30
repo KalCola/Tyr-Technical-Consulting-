@@ -84,6 +84,7 @@ jobs:
             robots.txt
             sitemap.xml
             index.html
+            hub-concept.html
             examples.html
             404.html
             privacy-policy.html
