@@ -3,6 +3,7 @@
 - FAQ "How long does it take?" on card.html rewritten as a full sentence (timeline quoted after inquiry, depends on content/customization) instead of the bare "Quoted After Inquiry."
 - Fixed a comma splice carried over from the catalog scope bullet in card.html copy: "…the content attached to it. Terms are agreed in plain words before work starts."
 - Added the MOD-FRM-05 service-code line to the flat QR card section of card.html. (FAQ "What does it cost?" already carried the full plain-English answer from the full-page rewrite — no set price, quote before work, creator pricing negotiable and not listed.)
+- The business card now lives on its own standalone page (/card) only: the homepage's embedded 3D card render (storefront page 0) is retired — the hero "View Digital Business Card" button now links straight to /card, ?page=0 deep links redirect to /card, and in-app navigation to page 0 routes to /card via new small js/card-redirect.js (deck.js itself untouched, so the 37-service deck, featured five, and filters are unchanged).
 - Cache/SW bumped to 20261230d on all pages; both APK mirrors synced identical to root.
 
 ## 2026-12-30 - /card expanded to a full page + homepage steps spacing fix (cache 20261230d)
