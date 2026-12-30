@@ -1,11 +1,17 @@
-## 2026-12-30 - Audit fixes A4/A5/A6/B1/B2 (cache 20261230d)
+## 2026-12-30 - /card audit corrections + card off homepage onto standalone /card (cache 20261230e)
+
+- Audit corrections on the full /card page: FAQ "How long does it take?" rewritten as a full sentence (timeline quoted after inquiry, depends on content/customization) instead of the bare "Quoted After Inquiry"; comma splice in the scope bullet fixed in card.html copy ("…the content attached to it. Terms are agreed in plain words before work starts."); MOD-FRM-05 service-code line added to the flat QR card section. FAQ "What does it cost?" already carried the full plain-English answer (no set price, quote before work, creator pricing negotiable and not listed).
+- The business card now lives on its own standalone page (/card) only: the homepage's embedded 3D card render (storefront page 0) is retired — the hero "View Digital Business Card" button now links straight to /card, ?page=0 deep links redirect to /card, and in-app navigation to page 0 routes to /card via new small js/card-redirect.js (deck.js itself untouched, so the 37-service deck, featured five, and filters are unchanged).
+- Cache/SW bumped to 20261230e on all pages; both APK mirrors synced identical to root.
+
+## 2026-12-30 - Audit fixes A4/A5/A6/B1/B2 (cache 20261230e)
 
 - A4: homepage no-JS fallback list — fixed double-encoded entities (&amp;amp; -> &amp;) in 20 service names so they render "&" with JavaScript off.
 - A5: homepage footer service links — "Dmarc Fix" -> "DMARC Fix", "Sop Blueprint" -> "SOP Blueprint".
 - A6: Terms section 13 — "TYR's total liability" and "TYR's intentional misconduct" (possessives restored in the liability clause).
 - B1: catalog.json githubUrl corrected to https://github.com/KalCola/Tyr-Technical-Consulting- (old kalcola/tyrs-technical-consultation- slug 404'd); homepage Catalog tool "GitHub Raw" preset now uses the same real slug.
 - B2: Privacy Policy "Last Updated" bumped to December 30, 2026 (page carries the Dec 29 Cloudflare Web Analytics disclosure).
-- Cache/SW bumped to 20261230d on all pages; both APK mirrors synced identical to root.
+- Cache/SW bumped to 20261230e on all pages; both APK mirrors synced identical to root.
 
 ## 2026-12-30 - /card expanded to a full page + homepage steps spacing fix (cache 20261230c)
 
