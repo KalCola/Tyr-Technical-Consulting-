@@ -114,6 +114,30 @@
   .foot .tyr { color:#9fb7a8; }
   .notes { margin-top:18px; font-size:12px; color:#9d94b3; line-height:1.55; }
   .notes b { color:#e8e2f2; }
+
+  /* desktop / PC view: scale the whole card up proportionally so it
+     doesn't sit small in a wide window; mobile is untouched */
+  @media (min-width: 820px) {
+    .col { max-width:560px; }
+    .mocktag { font-size:11.5px; }
+    .hint { font-size:13px; margin-bottom:20px; }
+    .card3d { padding:30px 28px 24px; border-radius:22px; }
+    .photo-ph { width:118px; height:118px; font-size:10px; }
+    h1.name { font-size:36px; }
+    .tag { font-size:15.5px; }
+    .welcome { font-size:20px; margin-top:12px; }
+    .badge { font-size:11px; padding:4px 11px; }
+    .board { padding:12px 15px 11px; margin-top:18px; }
+    .board .bhead { font-size:10px; }
+    .board .bnote { font-size:21px; }
+    .links { gap:11px; margin-top:17px; }
+    a.ticket { padding:13px 14px; border-radius:13px; }
+    .t-main { font-size:16px; }
+    .t-sub { font-size:13px; }
+    .trust { font-size:13px; margin-top:17px; }
+    .foot { font-size:10.5px; margin-top:15px; }
+    .notes { font-size:14px; margin-top:22px; }
+  }
 </style></head>
 <body>
 <div class="col">
