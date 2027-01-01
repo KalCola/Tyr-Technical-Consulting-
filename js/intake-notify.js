@@ -87,7 +87,9 @@ function submit(prefix) {
       phone: d.phone, serviceSku: d.service, timeline: d.timeline,
       description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
-    try { if (window.closeClientIntakeModal) window.closeClientIntakeModal(); } catch (e) {} trackSafe('intake_attempt', {
+    // The modal must stay open until the outcome is known: the status element
+    // lives inside it, so closing here would hide the result of the fetch below.
+    trackSafe('intake_attempt', {
 
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
       dispatch_channel: 'firestore_rest'
@@ -127,7 +129,7 @@ function submit(prefix) {
       });
       setStatus(prefix, 'Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.', '#34d399');
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
-      try { if (window.navigateToPage) window.navigateToPage(14); } catch (e) {}
+      try { if (prefix !== 'modal-intake' && window.navigateToPage) window.navigateToPage(14); } catch (e) {}
     }).catch(function (err) {clearTimeout(timer);done();
       var failMsg = 'Direct submission failed' + (err && err.message ? ': ' + err.message : '') + ' — opening your email app as a backup so your request still reaches TYR.';
       setStatus(prefix, failMsg, '#f87171');
