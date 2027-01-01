@@ -29,7 +29,9 @@ try {
   await page.setRequestInterception(true);
   page.on('request', (req) => {
     const url = req.url();
-    if (url.includes('firestore.googleapis.com')) {
+    let host = '';
+    try { host = new URL(url).hostname; } catch (e) { /* non-URL request */ }
+    if (host === 'firestore.googleapis.com') {
       if (req.method() === 'POST') submissions.push({ url, body: req.postData() || '' });
       req.respond({ status: mode === 'success' ? 200 : 500, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept' }, body: JSON.stringify({ name: 'projects/x/databases/(default)/documents/intake/test' }) });
     } else if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) req.continue();
