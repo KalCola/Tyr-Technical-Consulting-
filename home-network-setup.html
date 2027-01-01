@@ -113,6 +113,7 @@
   <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
     <button type="submit" id="hn-submit" class="btn-primary" style="flex: 1; padding: 10px;">Request a Network Setup Quote — No Payment Now</button>
   </div>
+  <p id="hn-status" role="status" aria-live="polite" style="display: none; font-size: 12px; line-height: 1.5; margin: 2px 0 0;"></p>
   <p class="intake-agreement-note">No payment at intake. TYR confirms scope and price in writing first; a deposit or balance payment link follows only after you approve the quote.</p>
   <p class="intake-agreement-note" style="font-size:.9rem;line-height:1.6">By submitting, you agree to the <a class="footer-pill" href="privacy-policy.html">Privacy Policy</a>, <a class="footer-pill" href="terms.html">Terms of Service</a>, and legal disclaimers. If you do not agree, do not submit.</p>
 </form>
@@ -120,21 +121,31 @@
 <footer><p>TYR Technical Consulting · tyr@tyrprotocol.pro · <a class="footer-pill" href="tel:+16596669099">(659) 666-9099</a> · <a class="footer-pill" href="/privacy-policy">Privacy</a> · <a class="footer-pill" href="/terms">Terms</a></p></footer>
 </main><script defer src="./js/cloudflare-analytics.js?v=20261230g"></script><script>
 // Home Network questionnaire — same FormSubmit AJAX pattern as js/intake-notify.js:
-// POSTs to tyr@tyrprotocol.pro with clover97@muse.ai cc'd, local copy saved,
+// POSTs to tyr@tyrprotocol.pro with colacal43@gmail.com and clover97@muse.ai cc'd,
 // mailto fallback if the POST fails.
 (function () {
   var ENDPOINT = 'https://formsubmit.co/ajax/tyr@tyrprotocol.pro';
   function val(id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; }
+  function setStatus(msg, color) {
+    try {
+      var el = document.getElementById('hn-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      el.style.color = color || '';
+    } catch (err) { /* status display is best-effort */ }
+  }
   var inFlight = false;
   window.handleHomeNetworkSubmit = function (e) {
     e.preventDefault();
     if (inFlight) return;
     var name = val('hn-name'), email = val('hn-email');
-    if (!name || !email) { alert('Please fill out your full name and email first.'); return; }
-    if (!val('hn-town') || !val('hn-property') || !val('hn-needs')) { alert('Please answer the required questions: town, property type, and what the network needs to do.'); return; }
+    if (!name || !email) { setStatus('Please fill out your full name and email first.', '#f87171'); alert('Please fill out your full name and email first.'); return; }
+    if (!val('hn-town') || !val('hn-property') || !val('hn-needs')) { setStatus('Please answer the required questions: town, property type, and what the network needs to do.', '#f87171'); alert('Please answer the required questions: town, property type, and what the network needs to do.'); return; }
     inFlight = true;
     var btn = document.getElementById('hn-submit');
     var btnText = btn.textContent; btn.disabled = true; btn.textContent = 'Sending...';
+    setStatus('Sending your request to TYR...', 'var(--text-secondary)');
     function done() { inFlight = false; btn.disabled = false; btn.textContent = btnText; }
     var id = 'HN-' + Date.now().toString(36).toUpperCase();
     var size = val('hn-size'), floors = val('hn-floors');
@@ -168,7 +179,7 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(Object.assign({
         _subject: 'Home Network Questionnaire — ' + name,
-        _cc: 'clover97@muse.ai', _replyto: email, _template: 'table', _captcha: 'false',
+        _cc: 'colacal43@gmail.com,clover97@muse.ai', _replyto: email, _template: 'table', _captcha: 'false',
         'Request ID': id, 'Service': 'Home Network / Wi-Fi Setup'
       }, fields))
     }).then(function (res) {
@@ -176,15 +187,18 @@
       return res.json();
     }).then(function (data) {
       clearTimeout(timer); done();
-      if (!(data && (data.success === true || data.success === 'true'))) throw new Error('not activated');
+      if (!(data && (data.success === true || data.success === 'true'))) throw new Error(data && data.message ? data.message : 'not activated');
+      setStatus('Request ' + id + ' received! TYR has been notified by email and will reply to ' + email + ' with a quote for the setup before any work begins.', '#34d399');
       alert('Request ' + id + ' received! TYR has been notified by email and will reply to ' + email + ' with a quote for the setup before any work begins.');
       document.getElementById('hn-form').reset();
-    }).catch(function () {
+    }).catch(function (err) {
       clearTimeout(timer); done();
-      alert('Direct submission failed — opening your email app as a backup so your request still reaches TYR.');
+      var failMsg = 'Direct submission failed' + (err && err.message ? ': ' + err.message : '') + ' — opening your email app as a backup so your request still reaches TYR.';
+      setStatus(failMsg, '#f87171');
+      alert(failMsg);
       var lines = ['Request ID: ' + id, 'Service: Home Network / Wi-Fi Setup'];
       Object.keys(fields).forEach(function (k) { lines.push(k + ': ' + fields[k]); });
-      window.location.href = 'mailto:tyr@tyrprotocol.pro?cc=clover97@muse.ai'
+      window.location.href = 'mailto:tyr@tyrprotocol.pro?cc=colacal43@gmail.com,clover97@muse.ai'
         + '&subject=' + encodeURIComponent('Home Network Questionnaire — ' + name)
         + '&body=' + encodeURIComponent(lines.join('\n'));
     });
