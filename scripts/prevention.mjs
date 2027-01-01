@@ -155,7 +155,7 @@ async function runIntake(mode) {
 const okRun = await runIntake('success');
 if (okRun) {
   if (okRun.fetches.length !== 1) fail('intake success: fetch called ' + okRun.fetches.length + ' times, expected 1');
-  else { const body = JSON.parse(okRun.fetches[0].opts.body); if (body._replyto !== 'test@example.com') fail('intake success: _replyto missing/wrong: ' + body._replyto); }
+  else { const body = JSON.parse(okRun.fetches[0].opts.body); if (!body.fields || !body.fields.email || body.fields.email.stringValue !== 'test@example.com') fail('intake success: Firestore email field missing/wrong: ' + JSON.stringify(body).slice(0, 200)); }
   if (!okRun.events.some((e) => e.name === 'generate_lead')) fail('intake success: generate_lead not tracked: ' + JSON.stringify(okRun.events));
   if ([...okRun.els.values()].some((e) => e.disabled)) fail('intake success: a button stayed disabled');
 }
