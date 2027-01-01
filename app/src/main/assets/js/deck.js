@@ -583,6 +583,7 @@ card.style.setProperty('--card-sec', realmColors[1]);
       <ul class="card-bullets">${bulletsHtml}</ul>
       <div class="card-footer">
         <button type="button" class="btn-primary order-trigger card-primary-cta" data-sku="${escapeHtml(svc.sku)}">Select &amp; Start Intake</button>
+        <button type="button" class="btn-secondary order-brief-trigger" data-sku="${escapeHtml(svc.sku)}">Order Brief by Email / Text</button>
       </div>
     `;
       deckGrid.appendChild(card);
@@ -591,6 +592,12 @@ card.style.setProperty('--card-sec', realmColors[1]);
     document.querySelectorAll('.order-trigger').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.openClientIntakeModal(btn.getAttribute('data-sku'));
+      });
+    });
+
+    document.querySelectorAll('.order-brief-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.openOrderModal(btn.getAttribute('data-sku'));
       });
     });
   }
@@ -2731,6 +2738,25 @@ Monthly Cloud Fee: $185.00</textarea>
     if (m) m.style.display = 'none';
   };
 
+  window.openOrderModal = function (sku) {
+    const m = document.getElementById('order-modal');
+    if (!m) return;
+    let svc = null;
+    if (catalogData && Array.isArray(catalogData.pages)) {
+      for (const p of catalogData.pages) {
+        const hit = (p.services || []).find((x) => x.sku === sku);
+        if (hit) { svc = hit; break; }
+      }
+    }
+    const skuEl = document.getElementById('modal-sku');
+    const titleEl = document.getElementById('modal-title');
+    const priceEl = document.getElementById('modal-price');
+    if (skuEl) skuEl.textContent = sku || 'SKU Order';
+    if (titleEl) titleEl.textContent = svc ? (PLAIN_TITLES[svc.sku] || svc.title || '') : '';
+    if (priceEl) priceEl.textContent = svc ? (svc.price || '') : '';
+    m.style.display = 'flex';
+  };
+
   document.addEventListener('DOMContentLoaded', loadCatalog);
 })(); 
 window.openCookieConsentBanner = function () {
@@ -2785,7 +2811,9 @@ const rn=(String(s.realm||'1').match(/^\d+/)||['1'])[0].replace(/^0/,''); return
 + '<p>' + esc(s.spec) + '</p>' + listHtml(s.bullets)
 + '<h4>Deliverables</h4>' + listHtml(s.deliverables) + '</details>'
 + '<button type="button" class="card-cta" data-intake-sku="'
-+ esc(s.sku) + '">Select &amp; Start Intake</button></article>'; }
++ esc(s.sku) + '">Select &amp; Start Intake</button>'
++ '<button type="button" class="card-cta" data-order-sku="'
++ esc(s.sku) + '">Order Brief by Email / Text</button></article>'; }
 function currentList() {
 if (mode === 'all') return services;
 if (mode === 'problem') return bySku(PROBLEMS[problem]);
@@ -2850,7 +2878,9 @@ var grid = document.getElementById('deck-grid');
 if (grid) grid.addEventListener('click', function (ev) {
 var b = ev.target.closest('[data-intake-sku]');
 if (b) openIntake('service:' + b.dataset.intakeSku,
-b.dataset.intakeSku); });
+b.dataset.intakeSku);
+var ob = ev.target.closest('[data-order-sku]');
+if (ob && window.openOrderModal) window.openOrderModal(ob.dataset.orderSku); });
 }
 function init() {
 if (!document.getElementById('deck-grid')) return;
