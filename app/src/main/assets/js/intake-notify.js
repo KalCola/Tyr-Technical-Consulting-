@@ -1,7 +1,7 @@
 // TYR intake notification backend (FormSubmit AJAX).
 // Replaces the mailto-only dispatch: submissions POST directly and email
-// tyr@tyrprotocol.pro with clover97@muse.ai cc'd, so Caleb and Clover
-// are both notified without the visitor needing a mail app.
+// tyr@tyrprotocol.pro with colacal43@gmail.com and clover97@muse.ai cc'd,
+// so Caleb and Clover are both notified without the visitor needing a mail app.
 // Falls back to the original mailto link if the POST fails.
 (function () {
   var ENDPOINT = 'https://formsubmit.co/ajax/tyr@tyrprotocol.pro';
@@ -31,6 +31,16 @@
     } catch (e) { /* local save is best-effort */ }
   }
 
+  function setStatus(prefix, msg, color) {
+    try {
+      var el = document.getElementById(prefix + '-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      el.style.color = color || '';
+    } catch (e) { /* status display is best-effort */ }
+  }
+
   function mailtoFallback(d, id) {
     var body = [
       'Work Order ID: ' + id,
@@ -42,7 +52,7 @@
       'Timeline: ' + d.timeline,
       'Description: ' + d.description
     ].join('\n');
-    window.location.href = 'mailto:tyr@tyrprotocol.pro?cc=clover97@muse.ai'
+    window.location.href = 'mailto:tyr@tyrprotocol.pro?cc=colacal43@gmail.com,clover97@muse.ai'
       + '&subject=' + encodeURIComponent('Work Order ' + id + ' — ' + d.service + ' (' + d.name + ')')
       + '&body=' + encodeURIComponent(body);
   }
@@ -55,8 +65,9 @@ function submit(prefix) {
  btns.forEach(function(b){b.dataset.tyrText=b.textContent;b.disabled=true;b.textContent='Sending...';});
  function done(){intakeInFlight=false;btns.forEach(function(b){b.disabled=false;if(b.dataset.tyrText)b.textContent=b.dataset.tyrText;});}
     var d = gather(prefix);
-    if (!d.service) { alert('Please choose a service — or pick "I\'m not sure what I need".'); done(); return; }
+    if (!d.service) { setStatus(prefix, 'Please choose a service — or pick "I\'m not sure what I need".', '#f87171'); alert('Please choose a service — or pick "I\'m not sure what I need".'); done(); return; }
     if (!d.name || !d.email) {
+      setStatus(prefix, 'Please fill out Client Full Name and Email first.', '#f87171');
       alert('Please fill out Client Full Name and Email first.'); done();
       return;
     }
@@ -72,6 +83,7 @@ function submit(prefix) {
       dispatch_channel: 'formsubmit_ajax'
     });
 
+    setStatus(prefix, 'Sending your request to TYR...', 'var(--text-secondary)');
     var ctrl=new AbortController();
  var timer=setTimeout(function(){ctrl.abort();},15000);
  fetch(ENDPOINT, {signal:ctrl.signal,
@@ -79,7 +91,7 @@ function submit(prefix) {
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: 'TYR Work Order ' + id + ' — ' + d.service + ' (' + d.name + ')',
-        _cc: 'clover97@muse.ai', _replyto: d.email,
+        _cc: 'colacal43@gmail.com,clover97@muse.ai', _replyto: d.email,
         _template: 'table',
         _captcha: 'false',
         'Work Order ID': id,
@@ -101,10 +113,13 @@ function submit(prefix) {
         work_order_id: id, service_sku: d.service, timeline: d.timeline,
         dispatch_channel: 'formsubmit_ajax'
       });
+      setStatus(prefix, 'Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.', '#34d399');
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
       try { if (window.navigateToPage) window.navigateToPage(14); } catch (e) {}
-    }).catch(function () {clearTimeout(timer);done();
-      alert('Direct submission failed — opening your email app as a backup so your request still reaches TYR.');
+    }).catch(function (err) {clearTimeout(timer);done();
+      var failMsg = 'Direct submission failed' + (err && err.message ? ': ' + err.message : '') + ' — opening your email app as a backup so your request still reaches TYR.';
+      setStatus(prefix, failMsg, '#f87171');
+      alert(failMsg);
       mailtoFallback(d, id);
     });
   }
