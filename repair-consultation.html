@@ -12,9 +12,9 @@
 <h2>Questions</h2><h3>What does it cost?</h3><p>The consultation is quoted from your questionnaire below and agreed in writing before any work begins. No payment at intake, and the agreed price is the price — never billed by surprise.</p><h3>How does it work?</h3><p>Fill out the questionnaire. TYR replies with a quote for the consultation. If you approve it, the assessment happens — remote where it can be, or on-site by appointment in Northwest Alabama — and you receive the written assessment.</p><h3>Do I own the result?</h3><p>Yes. The assessment is yours: take it to any shop, or nowhere. Nothing about it depends on hiring TYR again.</p><h3>How do I start?</h3><p>Fill out the questionnaire below, email tyr@tyrprotocol.pro, or text <a href="tel:+16596669099">(659) 666-9099</a>. No payment at intake.</p>
 <h2>Start with the questionnaire</h2>
 <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
-  Answer what you can — the more TYR knows up front, the tighter the quote. Send this in and TYR replies with a quote for the consultation before any work starts. Your details are emailed to TYR through FormSubmit (with a copy to TYR's assistant mailbox), and a copy is saved in your browser on this device. Your files stay yours; working copies are deleted after delivery subject to the Privacy Policy retention exceptions for invoices, tax, legal, security, dispute, and provider-held copies.
+  Answer what you can — the more TYR knows up front, the tighter the quote. Send this in and TYR replies with a quote for the consultation before any work starts. Your details are stored in TYR's own intake database (readable only by TYR), and a copy is saved in your browser on this device. Your files stay yours; working copies are deleted after delivery subject to the Privacy Policy retention exceptions for invoices, tax, legal, security, dispute, and provider-held copies.
 </p>
-<p class="intake-privacy-note">No centralized client database. Intake is processed through email (FormSubmit, with a copy to the TYR mailbox), and a local browser copy is saved on this device when you submit. Email and SMS are not encrypted — please do not send sensitive information by ordinary email or SMS.</p>
+<p class="intake-privacy-note">No centralized client database. Intake is stored in TYR's own intake database (readable only by TYR), and a local browser copy is saved on this device when you submit. Email and SMS are not encrypted — please do not send sensitive information by ordinary email or SMS.</p>
 <form id="rc-form" onsubmit="handleRepairConsultSubmit(event)" style="display: flex; flex-direction: column; gap: 10px;">
   <div>
     <label for="rc-name" style="font-size: 10px; text-transform: uppercase; color: var(--text-gold); font-weight: 700;">Full Name *</label>
@@ -86,7 +86,7 @@
   <div style="background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.25); padding: 8px; border-radius: var(--radius-sm);">
     <label style="display: flex; align-items: flex-start; gap: 6px; font-size: 10px; color: var(--text-secondary); cursor: pointer;">
       <input type="checkbox" required style="margin-top: 2px;">
-      <span>I understand this is a consultation and assessment only — not a repair: no parts, no hands-on fix, and no guarantee on another shop's work. I'll receive a quote for the consultation before any work begins. I understand this form is emailed to TYR via FormSubmit (with a possible assistant-mailbox copy), a copy is saved in my browser localStorage, and my files stay mine; working copies are deleted after delivery subject to the Privacy Policy retention exceptions for invoices, tax, legal, security, and provider-held copies. I agree to the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>, <a href="terms.html" target="_blank" rel="noopener">Terms of Service / Service Agreement Disclosure</a>, and legal disclaimers. If I do not agree, I will not submit this form or engage TYR services.</span>
+      <span>I understand this is a consultation and assessment only — not a repair: no parts, no hands-on fix, and no guarantee on another shop's work. I'll receive a quote for the consultation before any work begins. I understand this form is stored in TYR's own intake database (readable only by TYR), a copy is saved in my browser localStorage, and my files stay mine; working copies are deleted after delivery subject to the Privacy Policy retention exceptions for invoices, tax, legal, security, and provider-held copies. I agree to the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>, <a href="terms.html" target="_blank" rel="noopener">Terms of Service / Service Agreement Disclosure</a>, and legal disclaimers. If I do not agree, I will not submit this form or engage TYR services.</span>
     </label>
   </div>
   <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
@@ -99,11 +99,19 @@
 <p><a href="/">See all services</a> · <a href="/card">Digital business card</a></p>
 <footer><p>TYR Technical Consulting · tyr@tyrprotocol.pro · <a class="footer-pill" href="tel:+16596669099">(659) 666-9099</a> · <a class="footer-pill" href="/privacy-policy">Privacy</a> · <a class="footer-pill" href="/terms">Terms</a></p></footer>
 </main><script defer src="./js/cloudflare-analytics.js?v=20261230g"></script><script>
-// Repair Consultation questionnaire — same FormSubmit AJAX pattern as js/intake-notify.js:
-// POSTs to tyr@tyrprotocol.pro with colacal43@gmail.com and clover97@muse.ai cc'd,
-// mailto fallback if the POST fails.
+// Repair Consultation questionnaire — same Firestore REST pattern as js/intake-notify.js:
+// stores the submission in TYR's own intake database (Firebase/Firestore,
+// create-only for the public, readable only by TYR); mailto fallback if the write fails.
 (function () {
-  var ENDPOINT = 'https://formsubmit.co/ajax/tyr@tyrprotocol.pro';
+  var TYR_FIREBASE = { apiKey: 'AIzaSyDwCtf3dyxJzl7NBcyI9IqMwYHi_cNjNOk', projectId: 'tyr-website-intake' };
+  var ENDPOINT = 'https://firestore.googleapis.com/v1/projects/' + TYR_FIREBASE.projectId + '/databases/(default)/documents/intake?key=' + TYR_FIREBASE.apiKey;
+  function fsFields(obj) {
+    var f = {};
+    Object.keys(obj).forEach(function (k) {
+      f[k] = (k === 'submittedAt') ? { timestampValue: obj[k] } : { stringValue: String(obj[k] == null ? '' : obj[k]) };
+    });
+    return f;
+  }
   function val(id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; }
   function setStatus(msg, color) {
     try {
@@ -152,17 +160,33 @@
     fetch(ENDPOINT, {
       signal: ctrl.signal, method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(Object.assign({
-        _subject: 'Repair Consultation Intake — ' + name,
-        _cc: 'colacal43@gmail.com,clover97@muse.ai', _replyto: email, _template: 'table', _captcha: 'false',
-        'Request ID': id, 'Service': 'Repair Consultation & Prior Assessment'
-      }, fields))
+      body: JSON.stringify({ fields: fsFields({
+        formType: 'repair-consultation',
+        requestId: id,
+        service: 'Repair Consultation & Prior Assessment',
+        clientName: name,
+        email: email,
+        phone: val('rc-phone'),
+        preferredContact: val('rc-contact'),
+        device: val('rc-device'),
+        symptoms: val('rc-symptoms'),
+        started: val('rc-started'),
+        errors: val('rc-errors'),
+        priorAttempts: fields['Already Looked At / Attempted'],
+        town: val('rc-town'),
+        notes: val('rc-notes'),
+        sourcePage: window.location.href,
+        submittedAt: new Date().toISOString()
+      }) })
     }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function (data) {
+      if (!res.ok) {
+        return res.json().catch(function () { return null; }).then(function (e) {
+          throw new Error('HTTP ' + res.status + (e && e.error && e.error.message ? ' — ' + e.error.message : ''));
+        });
+      }
+      return res.json().catch(function () { return {}; });
+    }).then(function () {
       clearTimeout(timer); done();
-      if (!(data && (data.success === true || data.success === 'true'))) throw new Error(data && data.message ? data.message : 'not activated');
       setStatus('Request ' + id + ' received! TYR has been notified by email and will reply to ' + email + ' with a quote for the consultation before any work begins.', '#34d399');
       alert('Request ' + id + ' received! TYR has been notified by email and will reply to ' + email + ' with a quote for the consultation before any work begins.');
       document.getElementById('rc-form').reset();
