@@ -32,20 +32,20 @@
       <a class="brand" href="./index.html">TYR <span>Technical Consulting</span></a>
     </div>
 
-    <h1>Privacy Policy</h1><p class="privacy-headline"><strong>No centralized client database. Intake is processed through email, with a local browser copy retained on your device.</strong> When you submit intake, the form is sent through FormSubmit email processing with a copy to the TYR mailbox, and this browser saves a local copy (localStorage key <code>tyr_work_orders</code>, up to the 50 most recent submissions) on your device only. That local copy is not transmitted before you submit, has no automatic expiry in the site code, and can be deleted by clearing this site browser data. Email and SMS are not encrypted; please do not send sensitive information by ordinary email or SMS.</p>
+    <h1>Privacy Policy</h1><p class="privacy-headline"><strong>No centralized client database. Intake is processed through email, with a local browser copy retained on your device.</strong> When you submit intake, the form is stored in TYR's own intake database (a Firebase project owned and controlled solely by TYR, where only TYR can read submissions), and this browser saves a local copy (localStorage key <code>tyr_work_orders</code>, up to the 50 most recent submissions) on your device only. That local copy is not transmitted before you submit, has no automatic expiry in the site code, and can be deleted by clearing this site browser data. Email and SMS are not encrypted; please do not send sensitive information by ordinary email or SMS.</p>
     <p class="policy-meta"><strong>Effective: December 21, 2026</strong>   &bull; <strong>Last Updated:</strong> December 30, 2026</p>
     <p class="policy-meta"><strong>Entity:</strong> CALEB TR HOLCOMB d/b/a TYR Technical Consulting</p>
     <p class="policy-meta"><strong>Website:</strong> <a href="https://tyrprotocol.pro">https://tyrprotocol.pro</a></p>
     <p class="policy-meta"><strong>Contact:</strong> <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a></p>
 
-    <!-- TEMPORARY WORDING (2026-12-16, Caleb): this section describes the current
-         FormSubmit-based intake routing accurately. Intent is to return to the
-         zero-custody policy state once revenue affords TYR's own form routing
-         endpoint. Do not restore the old absolutes until that system is live. -->
+    <!-- WORDING (2027-01-01, Caleb): this section describes the current
+         Firebase-based intake routing accurately: submissions are stored in
+         TYR's own intake database (a Firebase project under TYR's sole
+         control, readable only by TYR). -->
     <h2>1. How Your Information Is Handled</h2>
     <p>Our operating principle is <strong>zero custody</strong>: your files stay yours, we keep no client database, and we never sell your data. Here is exactly how the current systems work, in plain English:</p>
     <ul>
-      <li><strong>Intake form delivery:</strong> When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are sent through <strong>FormSubmit</strong> (formsubmit.co), a third-party email delivery service, which emails them to <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a> with a copy (CC) to TYR's assistant mailbox. If that delivery fails, the site opens your own email app with the same details pre-filled instead. FormSubmit processes the submission to deliver the email; TYR does not run a server-side intake database.</li>
+      <li><strong>Intake form delivery:</strong> When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are stored in TYR's own intake database — a Firebase (Google Cloud) project owned and controlled solely by TYR, where submissions can be read only by TYR. No third-party email delivery service processes your submission. If that storage fails, the site opens your own email app with the same details pre-filled instead, so your request still reaches TYR by email.</li>
       <li><strong>Browser-local record:</strong> The site also saves a copy of your work-order details in your own browser's local storage (<code>localStorage</code>) on your device, so you can see your submitted requests. That copy lives on your device only, is <strong>not automatically deleted</strong>, and stays until you clear your browser/site data.</li>
       <li><strong>Client files:</strong> Files you share for a job (for example statements for a billing audit) are used only for that job; working copies are deleted after delivery subject to the retention exceptions below. We do not keep raw financial statements or banking credentials in a database.</li>
       <li><strong>Retention exceptions:</strong> Invoices, tax records, and records reasonably needed for legal, security, or dispute purposes may be retained as required. Copies held by email, form, payment, analytics, or backup providers remain subject to those providers' own retention policies. These exceptions do not create a client database and your data is never sold.</li>

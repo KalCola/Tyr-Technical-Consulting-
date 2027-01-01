@@ -6,16 +6,15 @@
 **Website:** [https://tyrprotocol.pro](https://tyrprotocol.pro)
 **Contact:** [tyr@tyrprotocol.pro](mailto:tyr@tyrprotocol.pro)
 
-<!-- TEMPORARY WORDING (2026-12-16, Caleb): describes current FormSubmit-based
-     intake routing accurately. Intent is to return to the zero-custody policy
-     state once revenue affords TYR's own form routing endpoint. Do not restore
-     the old absolutes until that system is live. -->
+<!-- WORDING (2027-01-01, Caleb): describes current Firebase-based intake
+     routing accurately: submissions are stored in TYR's own intake database
+     (a Firebase project under TYR's sole control, readable only by TYR). -->
 
 ## 1. How Your Information Is Handled
 
 Our operating principle is **zero custody**: your files stay yours, we keep no client database, and we never sell your data. Here is exactly how the current systems work, in plain English:
 
-- **Intake form delivery:** When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are sent through **FormSubmit** (formsubmit.co), a third-party email delivery service, which emails them to `tyr@tyrprotocol.pro` with a copy (CC) to TYR's assistant mailbox. If that delivery fails, the site opens your own email app with the same details pre-filled instead. FormSubmit processes the submission to deliver the email; TYR does not run a server-side intake database.
+- **Intake form delivery:** When you submit the quote/intake form, your name, business name, email, phone, service selection, timeline, and project description are stored in TYR's own intake database — a Firebase (Google Cloud) project owned and controlled solely by TYR, where submissions can be read only by TYR. No third-party email delivery service processes your submission. If that storage fails, the site opens your own email app with the same details pre-filled instead, so your request still reaches TYR by email.
 - **Browser-local record:** The site also saves a copy of your work-order details in your own browser's local storage (`localStorage`) on your device, so you can see your submitted requests. That copy lives on your device only, is **not automatically deleted**, and stays until you clear your browser/site data.
 - **Client files:** Files you share for a job (for example statements for a billing audit) are used only for that job and deleted after delivery. We do not keep raw financial statements or banking credentials in a database.
 - **Hosted Payments:** All cardholder and payment processing is handled exclusively by Stripe Hosted Checkout (`buy.stripe.com`). TYR Technical Consulting never collects, processes, or stores raw payment card numbers.

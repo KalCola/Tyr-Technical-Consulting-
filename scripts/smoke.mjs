@@ -1,5 +1,5 @@
-// Headless smoke: homepage featured/problem/see-all + intake with stubbed FormSubmit.
-// No real email is sent: formsubmit.co requests are intercepted and answered locally.
+// Headless smoke: homepage featured/problem/see-all + intake with stubbed Firestore.
+// No real submission is stored: firestore.googleapis.com requests are intercepted and answered locally.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -29,9 +29,11 @@ try {
   await page.setRequestInterception(true);
   page.on('request', (req) => {
     const url = req.url();
-    if (url.includes('formsubmit.co')) {
+    let host = '';
+    try { host = new URL(url).hostname; } catch (e) { /* non-URL request */ }
+    if (host === 'firestore.googleapis.com') {
       if (req.method() === 'POST') submissions.push({ url, body: req.postData() || '' });
-      req.respond({ status: mode === 'success' ? 200 : 500, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept' }, body: JSON.stringify({ success: mode === 'success' ? 'true' : 'false' }) });
+      req.respond({ status: mode === 'success' ? 200 : 500, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept' }, body: JSON.stringify({ name: 'projects/x/databases/(default)/documents/intake/test' }) });
     } else if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) req.continue();
     else req.abort();
   });
@@ -67,14 +69,14 @@ try {
   });
   await page.evaluate(async () => { await window.handleModalIntakeSubmit({ preventDefault() {} }); });
   await new Promise((r) => setTimeout(r, 800));
-  check(submissions.length === 1, 'intake success: FormSubmit fetch called once (got ' + submissions.length + ')');
-  if (submissions.length) { const body = JSON.parse(submissions[0].body); check(body._replyto === 'test@example.com', 'intake success: _replyto is customer email'); }
+  check(submissions.length === 1, 'intake success: Firestore fetch called once (got ' + submissions.length + ')');
+  if (submissions.length) { const body = JSON.parse(submissions[0].body); check(body.fields && body.fields.email && body.fields.email.stringValue === 'test@example.com', 'intake success: Firestore email field is customer email'); }
   const afterOk = await page.evaluate(() => ({ events: window.__events || [], disabled: [...document.querySelectorAll('button')].filter((b) => b.disabled).map((b) => b.id || b.textContent.trim()) }));
   check(afterOk.events.includes('generate_lead'), 'intake success: generate_lead tracked (' + afterOk.events.join(',') + ')');
   mode = 'failure';
   await page.evaluate(async () => { await window.handleModalIntakeSubmit({ preventDefault() {} }); });
   await new Promise((r) => setTimeout(r, 800));
-  check(submissions.length === 2, 'intake failure: FormSubmit fetch called again (got ' + submissions.length + ')');
+  check(submissions.length === 2, 'intake failure: Firestore fetch called again (got ' + submissions.length + ')');
   const afterBad = await page.evaluate(() => ({ saved: localStorage.getItem('tyr_work_orders') || '', disabled: [...document.querySelectorAll('#intake-form button, form button')].filter((b) => b.disabled).length }));
   check(afterBad.saved.includes('test@example.com'), 'intake failure: order preserved in tyr_work_orders');
   check(afterBad.disabled === 0, 'intake failure: submit button re-enabled');

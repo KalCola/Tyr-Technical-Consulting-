@@ -1,10 +1,20 @@
-// TYR intake notification backend (FormSubmit AJAX).
-// Replaces the mailto-only dispatch: submissions POST directly and email
-// tyr@tyrprotocol.pro with colacal43@gmail.com and clover97@muse.ai cc'd,
-// so Caleb and Clover are both notified without the visitor needing a mail app.
-// Falls back to the original mailto link if the POST fails.
+// TYR intake notification backend (Firestore REST — TYR Website Intake project).
+// Submissions are stored in TYR's own intake database (Firebase/Firestore,
+// owned and controlled solely by TYR; public writes are create-only under the
+// project's security rules and only TYR can read them). Falls back to a
+// mailto link (tyr@tyrprotocol.pro, cc colacal43@gmail.com + clover97@muse.ai)
+// if the store write fails.
 (function () {
-  var ENDPOINT = 'https://formsubmit.co/ajax/tyr@tyrprotocol.pro';
+  var TYR_FIREBASE = { apiKey: 'AIzaSyDwCtf3dyxJzl7NBcyI9IqMwYHi_cNjNOk', projectId: 'tyr-website-intake' };
+  var ENDPOINT = 'https://firestore.googleapis.com/v1/projects/' + TYR_FIREBASE.projectId + '/databases/(default)/documents/intake?key=' + TYR_FIREBASE.apiKey;
+
+  function fsFields(obj) {
+    var f = {};
+    Object.keys(obj).forEach(function (k) {
+      f[k] = (k === 'submittedAt') ? { timestampValue: obj[k] } : { stringValue: String(obj[k] == null ? '' : obj[k]) };
+    });
+    return f;
+  }
 
   function trackSafe(name, params) { try { if (window.trackIntakeEvent) window.trackIntakeEvent(name, params); } catch (e) {} } function val(id) {
     var el = document.getElementById(id);
@@ -78,9 +88,9 @@ function submit(prefix) {
       description: d.description, status: 'Pending', createdAt: new Date().toISOString()
     });
     try { if (window.closeClientIntakeModal) window.closeClientIntakeModal(); } catch (e) {} trackSafe('intake_attempt', {
-    
+
       work_order_id: id, service_sku: d.service, timeline: d.timeline,
-      dispatch_channel: 'formsubmit_ajax'
+      dispatch_channel: 'firestore_rest'
     });
 
     setStatus(prefix, 'Sending your request to TYR...', 'var(--text-secondary)');
@@ -89,29 +99,31 @@ function submit(prefix) {
  fetch(ENDPOINT, {signal:ctrl.signal,
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'TYR Work Order ' + id + ' — ' + d.service + ' (' + d.name + ')',
-        _cc: 'colacal43@gmail.com,clover97@muse.ai', _replyto: d.email,
-        _template: 'table',
-        _captcha: 'false',
-        'Work Order ID': id,
-        'Client Name': d.name,
-        'Business Name': d.business,
-        'Email': d.email,
-        'Phone': d.phone,
-        'Service SKU': d.service,
-        'Timeline': d.timeline,
-        'Description': d.description,
-        'Submitted From': window.location.href
-      })
+      body: JSON.stringify({ fields: fsFields({
+        formType: 'homepage-intake',
+        workOrderId: id,
+        name: d.name,
+        business: d.business,
+        email: d.email,
+        phone: d.phone,
+        service: d.service,
+        timeline: d.timeline,
+        description: d.description,
+        sourcePage: window.location.href,
+        submittedAt: new Date().toISOString()
+      }) })
     }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function (data) {
-      clearTimeout(timer);done();if(!(data&&(data.success===true||data.success==='true'))) throw new Error(data.message || 'not activated'); trackSafe('generate_lead', {
-      
+      if (!res.ok) {
+        return res.json().catch(function () { return null; }).then(function (e) {
+          throw new Error('HTTP ' + res.status + (e && e.error && e.error.message ? ' — ' + e.error.message : ''));
+        });
+      }
+      return res.json().catch(function () { return {}; });
+    }).then(function () {
+      clearTimeout(timer);done(); trackSafe('generate_lead', {
+
         work_order_id: id, service_sku: d.service, timeline: d.timeline,
-        dispatch_channel: 'formsubmit_ajax'
+        dispatch_channel: 'firestore_rest'
       });
       setStatus(prefix, 'Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.', '#34d399');
       alert('Work Order ' + id + ' received! TYR has been notified by email and will reply to ' + d.email + ' within one business day.');
