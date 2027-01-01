@@ -1460,3 +1460,53 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .card[data-realm]{border:2px solid var(--card-pri,#d4af37)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--card-pri,#d4af37) 24%,#0a1120),#070d18 55%,color-mix(in srgb,var(--card-sec,#f59e0b) 20%,#0a1120))!important;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 28px color-mix(in srgb,var(--card-pri,#d4af37) 22%,transparent)!important}
 
 .directory-heading{grid-column:1/-1;color:var(--text-gold,#d4af37);margin:1.2rem 0 .2rem;font-size:1.3rem}
+
+/* Service Area header dropdown + drawer links (added 2026-12-31) */
+.service-area-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.service-area-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  z-index: 60;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.service-area-dropdown:hover .service-area-menu,
+.service-area-dropdown:focus-within .service-area-menu,
+.service-area-dropdown.open .service-area-menu {
+  display: block;
+}
+.service-area-menu a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.service-area-menu a:hover,
+.service-area-menu a:focus-visible {
+  background: var(--bg-surface);
+  color: #ffffff;
+}
+.drawer-item-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.drawer-item-link:hover,
+.drawer-item-link:focus-visible {
+  border-color: #dc2626;
+  color: #ffffff;
+}

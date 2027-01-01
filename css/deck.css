@@ -1473,3 +1473,53 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     line-height: 1.25;
   }
 }
+
+/* Service Area header dropdown + drawer links (added 2026-12-31) */
+.service-area-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.service-area-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  z-index: 60;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.service-area-dropdown:hover .service-area-menu,
+.service-area-dropdown:focus-within .service-area-menu,
+.service-area-dropdown.open .service-area-menu {
+  display: block;
+}
+.service-area-menu a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.service-area-menu a:hover,
+.service-area-menu a:focus-visible {
+  background: var(--bg-surface);
+  color: #ffffff;
+}
+.drawer-item-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.drawer-item-link:hover,
+.drawer-item-link:focus-visible {
+  border-color: #dc2626;
+  color: #ffffff;
+}
