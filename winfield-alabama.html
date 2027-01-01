@@ -5,33 +5,90 @@
 <style>
 :root{--town-accent:#8fbf6f}
 .town-hero{border-bottom:2px solid var(--town-accent);padding-bottom:12px}
-.feature-large{background:var(--bg-card);border:1px solid var(--border-subtle);border-left:4px solid var(--town-accent);border-radius:var(--radius-lg);padding:20px;margin:20px 0}
+.feature-large{background:linear-gradient(160deg,color-mix(in srgb,var(--town-accent) 16%,var(--bg-card)),var(--bg-card) 60%);border:2px solid var(--town-accent);border-radius:var(--radius-lg);padding:20px;margin:20px 0;box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 18px color-mix(in srgb,var(--town-accent) 22%,transparent)}
 .feature-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0}
-.feature-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-top:3px solid var(--town-accent);border-radius:var(--radius-md);padding:16px}
+.feature-card{background:linear-gradient(160deg,color-mix(in srgb,var(--town-accent) 12%,var(--bg-card)),var(--bg-card) 60%);border:2px solid var(--town-accent);border-radius:var(--radius-md);padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 14px color-mix(in srgb,var(--town-accent) 18%,transparent)}
 .feature-card h3{margin-top:0}
-.schedule-block{background:var(--bg-card);border:1px solid var(--border-subtle);border-top:3px solid var(--town-accent);border-radius:var(--radius-md);padding:16px;margin:16px 0}
+.schedule-block{background:linear-gradient(160deg,color-mix(in srgb,var(--town-accent) 12%,var(--bg-card)),var(--bg-card) 60%);border:2px solid var(--town-accent);border-radius:var(--radius-md);padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 14px color-mix(in srgb,var(--town-accent) 18%,transparent);margin:16px 0}
 .fair-rule{display:block;width:100%;height:12px;margin-top:10px;color:var(--town-accent)}
 
-.service-area-details{margin:0 0 14px}
-.service-area-details summary{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--radius-sm);background:var(--bg-surface);border:1px solid var(--border-subtle);color:var(--text-main);cursor:pointer;list-style:none}
-.service-area-details summary::-webkit-details-marker{display:none}
-.service-area-details summary:hover,.service-area-details summary:focus-visible{background:var(--bg-card);border-color:var(--town-accent);color:#fff}
-.service-area-details .service-area-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.service-area-details .service-area-list a{padding:6px 10px;border-radius:var(--radius-sm);background:var(--bg-card);border:1px solid var(--border-subtle);border-top:2px solid var(--town-accent);color:var(--text-main);font-size:12px;font-weight:600;text-decoration:none}
-.service-area-details .service-area-list a:hover,.service-area-details .service-area-list a:focus-visible{border-color:var(--town-accent);color:#fff}
-.service-area-details .service-area-list a[aria-current="page"]{border-color:var(--town-accent);background:var(--bg-surface)}
+.app-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(6,6,9,.85);border-bottom:1px solid var(--border-subtle);padding:10px 16px}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-block{display:flex;align-items:center;gap:10px}
+.brand-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-icon{width:38px;height:38px;border-radius:var(--radius-md);border:1.5px solid var(--theme-ring-inner,#fde047);background:#090a10;display:flex;align-items:center;justify-content:center;color:var(--text-gold);font-size:20px;overflow:hidden;padding:0;box-shadow:0 0 0 1.5px var(--theme-ring-outer,#ec4899),0 0 15px rgba(236,72,153,.45);flex-shrink:0}
+.brand-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-text .brand-name{font-size:16px;font-weight:700;letter-spacing:.04em;color:#fff;line-height:1.2}
+.brand-text p{font-size:11px;color:var(--text-muted);line-height:1.2;margin:0}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-cta{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--radius-sm);background:var(--bg-surface);border:1px solid var(--border-subtle);color:var(--text-main);transition:all .2s ease;text-decoration:none;cursor:pointer}
+.icon-cta:hover{background:var(--bg-card);border-color:#dc2626;color:#fff}
+.icon-cta.intake-primary-cta{background:linear-gradient(135deg,rgba(220,38,38,.25) 0%,rgba(153,27,27,.35) 100%);border-color:#dc2626;color:#fff}
+.icon-cta.intake-primary-cta:hover{background:linear-gradient(135deg,#dc2626 0%,#991b1b 100%)}
+.service-area-dropdown{position:relative;display:inline-flex}
+.service-area-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:170px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:6px;z-index:60;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.service-area-dropdown:hover .service-area-menu,.service-area-dropdown:focus-within .service-area-menu,.service-area-dropdown.open .service-area-menu{display:block}
+.service-area-menu a{display:block;padding:7px 10px;border-radius:var(--radius-sm);color:var(--text-main);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.service-area-menu a:hover,.service-area-menu a:focus-visible{background:var(--bg-surface);color:#fff}
+.town-menu{position:relative;display:inline-flex}
+.town-menu summary{list-style:none}
+.town-menu summary::-webkit-details-marker{display:none}
+.town-menu-panel{position:absolute;top:calc(100% + 6px);right:0;min-width:210px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px;z-index:60;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.town-menu-group-title{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-gold);font-weight:800;margin:4px 0 6px}
+.town-menu-links a{display:block;padding:7px 10px;border-radius:var(--radius-sm);color:var(--text-main);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.town-menu-links a:hover,.town-menu-links a:focus-visible{background:var(--bg-surface);color:#fff}
+@media (max-width:640px){.app-header{padding:6px 12px}.header-inner{flex-wrap:wrap}.brand-icon{width:32px;height:32px;font-size:16px}.brand-text .brand-name{font-size:14px}.brand-text p{display:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Business Email and Tech Help in Winfield, Alabama", "provider": {"@type": "LocalBusiness", "name": "TYR Technical Consulting", "telephone": "+1-659-666-9099", "email": "tyr@tyrprotocol.pro", "areaServed": "Winfield, Alabama", "openingHours": "Mo-Su 09:00-17:00"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "description": "Catalog $65 to $545"}}</script></head><body><main style="max-width:760px;margin:0 auto;padding:24px">
-<p><a href="/">TYR Technical Consulting</a> · Northwest Alabama &amp; remote US · 7 days, 9am–5pm CT · <strong><a href="tel:+16596669099">(659) 666-9099</a></strong></p>
-<details class="service-area-details">
-  <summary aria-label="Service Area">📍 Service Area</summary>
-  <nav class="service-area-list" aria-label="Service Area">
-    <a href="/hamilton-alabama">Hamilton</a>
-    <a href="/winfield-alabama" aria-current="page">Winfield</a>
-    <a href="/guin-alabama">Guin</a>
-    <a href="/sulligent-alabama">Sulligent</a>
-  </nav>
-</details>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Business Email and Tech Help in Winfield, Alabama", "provider": {"@type": "LocalBusiness", "name": "TYR Technical Consulting", "telephone": "+1-659-666-9099", "email": "tyr@tyrprotocol.pro", "areaServed": "Winfield, Alabama", "openingHours": "Mo-Su 09:00-17:00"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "description": "Catalog $65 to $545"}}</script></head><body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-block">
+      <a class="brand-link" href="/" aria-label="TYR Technical Consulting — home">
+        <div class="brand-icon">
+          <img src="./assets/logo-240.webp" alt="TYR Technical Consulting 3D Neon Shield Logo" width="38" height="38">
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">TYR TECHNICAL CONSULTING</div>
+          <p>Websites, email security &amp; cost audits — plain English, you own it outright</p>
+        </div>
+      </a>
+    </div>
+    <div class="header-actions">
+      <div class="service-area-dropdown" id="service-area-dropdown">
+        <button type="button" id="service-area-toggle" class="icon-cta" aria-expanded="false" aria-haspopup="true" aria-controls="service-area-menu" title="Service Area">
+          <span>📍 Service Area</span>
+        </button>
+        <div class="service-area-menu" id="service-area-menu" role="menu" aria-label="Service Area">
+          <a href="/hamilton-alabama" role="menuitem">Hamilton</a>
+          <a href="/winfield-alabama" role="menuitem">Winfield</a>
+          <a href="/guin-alabama" role="menuitem">Guin</a>
+          <a href="/sulligent-alabama" role="menuitem">Sulligent</a>
+        </div>
+      </div>
+      <details class="town-menu">
+        <summary class="icon-cta" title="Menu"><span>🧭 Menu</span></summary>
+        <div class="town-menu-panel">
+          <div class="town-menu-group-title">Service Area</div>
+          <nav class="town-menu-links" aria-label="Service Area">
+            <a href="/hamilton-alabama">ᛏ Hamilton</a>
+            <a href="/winfield-alabama">ᛏ Winfield</a>
+            <a href="/guin-alabama">ᛏ Guin</a>
+            <a href="/sulligent-alabama">ᛏ Sulligent</a>
+          </nav>
+          <div class="town-menu-group-title">TYR Technical Consulting</div>
+          <nav class="town-menu-links" aria-label="Site">
+            <a href="/">Home</a>
+            <a href="/#catalog-start">Services &amp; Intake</a>
+            <a href="/examples">Samples / Proof of Work</a>
+            <a href="/card">Digital Business Card</a>
+          </nav>
+        </div>
+      </details>
+      <a class="icon-cta intake-primary-cta" href="/#catalog-start" title="Start Intake"><span>Start Intake</span></a>
+    </div>
+  </div>
+</header>
+<main style="max-width:760px;margin:0 auto;padding:24px">
 <div class="town-hero">
 <h1>Business Email &amp; Tech Help in Winfield, Alabama</h1>
 <p>Every September, Winfield fills up for Mule Day — vendors, visitors, and a town that knows how to put on a weekend. The rest of the year it's shops, realtors, food, and services working a wide rural trade area across Marion and Fayette counties. For a Winfield business, the unglamorous problem is usually email: quotes, bookings, and invoices sent from an address that lands in a customer's spam folder, or never arrives at all.</p>
@@ -50,7 +107,7 @@
 <p><strong>$175</strong> · 24–48h target (not guaranteed)</p>
 <p>Email from your own domain — your name, your business — that lands in the inbox instead of spam. SPF, DKIM, and DMARC are configured strictly and verified, outsiders are blocked from faking your domain, and mail forwards to the inbox you already use. There are no monthly mailbox fees. You receive a post-setup verification report and the records themselves: the setup is yours, documented, and nothing about it depends on hiring TYR again.</p>
 <p>For a shop answering Mule Day vendors, a realtor sending contracts, or anyone whose quotes keep vanishing into spam folders, this is the fix that pays for itself in answered mail.</p>
-<p><a class="btn-primary" href="/domain-email-setup">See email setup</a> · <a href="/?intake=SVC-DOM-02#catalog-start">Start intake</a></p>
+<p><a class="btn-primary" href="/domain-email-setup">See email setup</a> · <a href="/domain-email-setup">Start intake</a></p>
 </section>
 
 <h2>More Winfield businesses ask for</h2>
@@ -59,25 +116,25 @@
 <h3>A website you own, at one flat price</h3>
 <p><strong>Link hub $115 · Starter page $185 · Full launch $265</strong> · 24–72h target (not guaranteed)</p>
 <p>A static website built for your business and owned by you outright — no required monthly plan to keep it, and no multiple of the build price charged later for ownership. Edits after delivery are priced by the complexity of the edit and quoted first.</p>
-<p><a href="/static-website-development">Details</a> · <a href="/#catalog-start">Start intake</a></p>
+<p><a href="/static-website-development">Details</a> · <a href="/static-website-development">Start intake</a></p>
 </div>
 <div class="feature-card">
 <h3>Billing and ISP Dispute Help</h3>
 <p><strong>$195</strong> · 48h delivery</p>
 <p>A line-by-line audit of telecom, utility, or medical charges that should not be there, with a formal written dispute packet and an escalation roadmap — the filing steps for the FCC, CFPB, and the state Attorney General's consumer division, in order.</p>
-<p><a href="/billing-dispute">Details</a> · <a href="/?intake=SVC-AUD-09#catalog-start">Start intake</a></p>
+<p><a href="/billing-dispute">Details</a> · <a href="/billing-dispute">Start intake</a></p>
 </div>
 <div class="feature-card">
 <h3>Privacy Scrub and Freeze Help</h3>
 <p><strong>$115</strong> · 24–48h target (not guaranteed)</p>
 <p>Your phone number and address, removed from the data brokers that sell them. You receive a removal guide covering 25+ major brokers, a step-by-step credit freeze checklist for all five bureaus, and a lock-down reference sheet to keep.</p>
-<p><a href="/privacy-scrub">Details</a> · <a href="/?intake=SVC-GRM-11#catalog-start">Start intake</a></p>
+<p><a href="/privacy-scrub">Details</a> · <a href="/privacy-scrub">Start intake</a></p>
 </div>
 <div class="feature-card">
 <h3>DMARC and SPF Fix</h3>
 <p><strong>$65</strong> · 24h target (not guaranteed)</p>
 <p>If your domain's mail records are broken, your real email bounces and outsiders can fake your address. This fix configures SPF, DKIM, and DMARC on your existing registrar, stops the spoofing, and includes a live propagation verification summary.</p>
-<p><a href="/dmarc-fix">Details</a> · <a href="/?intake=MOD-DNS-03#catalog-start">Start intake</a></p>
+<p><a href="/dmarc-fix">Details</a> · <a href="/dmarc-fix">Start intake</a></p>
 </div>
 </div>
 
@@ -87,4 +144,27 @@
 <p>Email <a href="mailto:tyr@tyrprotocol.pro">tyr@tyrprotocol.pro</a> or call/text <strong><a href="tel:+16596669099">(659) 666-9099</a></strong> with what you need done.</p>
 <p><a href="/website-design-northwest-alabama">Website design in Northwest Alabama</a> · <a href="/card">Digital business card</a></p>
 <footer><p>TYR Technical Consulting · tyr@tyrprotocol.pro · <a class="footer-pill" href="tel:+16596669099">(659) 666-9099</a> · <a class="footer-pill" href="/privacy-policy">Privacy</a> · <a class="footer-pill" href="/terms">Terms</a></p></footer>
-</main><script defer src="./js/cloudflare-analytics.js?v=20261230g"></script></body></html>
+</main><script defer src="./js/cloudflare-analytics.js?v=20261230g"></script><script>
+(function () {
+  var wrap = document.getElementById('service-area-dropdown');
+  var toggle = document.getElementById('service-area-toggle');
+  if (!wrap || !toggle) return;
+  function setOpen(open) {
+    wrap.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(!wrap.classList.contains('open'));
+  });
+  document.addEventListener('click', function (e) {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setOpen(false); toggle.focus(); }
+  });
+  wrap.querySelectorAll('.service-area-menu a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+})();
+</script></body></html>
