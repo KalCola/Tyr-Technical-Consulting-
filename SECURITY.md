@@ -11,8 +11,8 @@
 ## 1. Surface (a): Website (`tyrprotocol.pro`)
 
 - **Hosting & DNS**: Static site hosted on **Cloudflare Pages** with DNS/proxy via **Cloudflare** (Dynadot registrar only). TLS/HTTPS is enforced by Cloudflare.
-- **Content Security Policy (CSP)**: Meta CSP restricts script, style, font, image, and connect sources to approved origins (including Google Tag/Analytics, Microsoft Clarity, FormSubmit, and Stripe).
-- **Forms & Intake**: Contact and intake forms submit via **FormSubmit** (`formsubmit.co`). Intake details are transmitted to `tyr@tyrprotocol.pro` for manual review. Do not submit passwords, payment card numbers, or SSNs through website forms.
+- **Content Security Policy (CSP)**: Meta CSP restricts script, style, font, image, and connect sources to approved origins (including Google Tag/Analytics, Microsoft Clarity, Firebase/Firestore, and Stripe).
+- **Forms & Intake**: Contact and intake forms submit to TYR's own intake database (a Firebase/Firestore project owned and controlled solely by TYR; public submissions are create-only under Firestore security rules and readable only by TYR). Intake details are reviewed manually by TYR. Do not submit passwords, payment card numbers, or SSNs through website forms.
 - **Payments**: All payments are processed externally through **Stripe Hosted Checkout**. TYR Technical Consulting does not collect, process, or store raw payment card details on `tyrprotocol.pro`.
 - **Browser Storage (`localStorage`)**: Used solely for client-side convenience (such as local work-order drafts/history capped at 50 entries and UI preferences). Users may clear site storage in their browser at any time.
 - **Analytics & Consent**: Uses Google tag / GA4 & Google Ads (`GT-PZZMQNH9` / `G-15V05RL7XF`) and **Microsoft Clarity** (`zvty86o3l2`) configured with **Google Consent Mode v2**. Third-party analytics and session telemetry services are therefore active subject to consent settings and browser controls.
@@ -28,7 +28,7 @@ Two Android applications are maintained under the **TYR Dev** developer account 
 
 - **WebView & Transport Hygiene**: Apps enforce HTTPS (`cleartextTrafficPermitted="false"`) via Android Network Security Configuration and disable automatic backup extraction where configured (`data-extraction-rules.xml` and `backup_rules.xml`).
 - **Permissions**: Kept to minimum required install-time permissions (such as `INTERNET`). Dynamic Code Loading (DCL) of external executable bytecode (`.dex`, `.jar`, `.so`) is not used.
-- **Third-Party Services**: Because apps may load web assets or link to external services (such as Stripe Hosted Checkout or FormSubmit), standard web/third-party service disclosures apply.
+- **Third-Party Services**: Because apps may load web assets or link to external services (such as Stripe Hosted Checkout or Firebase), standard web/third-party service disclosures apply.
 
 ---
 
